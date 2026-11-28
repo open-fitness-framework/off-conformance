@@ -1,5 +1,21 @@
 # off-conformance
 
-Language-neutral conformance suite for the [Open Fitness Framework (OFF)](https://github.com/open-fitness-framework/off-specification): test cases as files, a fixture generator for signed artifacts, and a runner that tests any implementation through a command-line adapter protocol.
+off-conformance is the language-neutral conformance suite of the [Open Fitness Framework (OFF)](https://github.com/open-fitness-framework/off-specification). It tests whether an implementation, in any language, reaches the results the specification requires.
 
-Status: not yet implemented. See the [briefing](docs/briefing.md) for the planned scope.
+The suite consists of:
+
+- **test cases as files:** profiles, policies, signed reports, requests and test keys, with expected results written by hand from the specification. Every case cites the section it tests;
+- **four conformance classes:**
+  - evaluator: fitness decisions;
+  - verifier: report authentication, including adversarial signature cases;
+  - validator: valid and invalid OFF objects;
+  - issuer: signed report output;
+- **an adapter protocol:** an implementation provides one command-line adapter (`evaluate`, `verify`, `validate`, `sign`, `info`) that works offline on a case directory;
+- **a fixture generator and a runner:** the generator produces the frozen signed artifacts; the runner executes an adapter and writes JSON, JUnit and text reports;
+- **traceability:** coverage of the specification's normative statements.
+
+The suite is independent of the reference implementation: its expected results never come from [off-core](https://github.com/open-fitness-framework/off-core), and its tooling uses different libraries. If a case and the specification disagree, the outcome is an issue against the specification.
+
+The first version covers the OFF core.
+
+**Status:** not yet implemented. See the [briefing](docs/briefing.md) for the planned scope.
