@@ -1,0 +1,53 @@
+[project]
+name = "off-conformance"
+# Not published to a package index. The suite version is the Git tag (0.3-draft.N, PROJ-13).
+version = "0.0.0"
+description = "Language-neutral conformance suite of the Open Fitness Framework (OFF)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# Runtime dependencies (docs/stack.md): cryptography, rfc8785, jsonschema.
+# Each is added by the feature that first uses it.
+dependencies = []
+
+[project.scripts]
+off-conformance = "off_conformance.cli:run"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "pytest-cov>=7.0",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "--strict-markers",
+    "--cov=off_conformance",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=xml",
+    "--cov-fail-under=90",
+]

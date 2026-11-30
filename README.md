@@ -18,4 +18,21 @@ The suite is independent of the reference implementation: its expected results n
 
 The first version covers the OFF core.
 
-**Status:** not yet implemented. See the [briefing](docs/briefing.md) for the planned scope.
+**Status:** not yet implemented. See the [briefing](docs/briefing.md) for the planned scope, the [PRD](docs/PRD.md) and the [feature map](features/INDEX.md).
+
+## Development
+
+The tooling is Python ≥ 3.12, managed with [uv](https://docs.astral.sh/uv/):
+
+```
+uv sync --locked
+uv run off-conformance --version
+uv run pytest
+```
+
+All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventions in [`docs/stack.md`](docs/stack.md).
+
+## License
+
+- Code, schemas and tooling: [Apache License 2.0](LICENSE).
+- Test cases and fixtures (`cases/`, `fixtures/` and everything generated from them): [CC BY-SA 4.0](LICENSE-DATA). See `LICENSE-DATA` for the attribution to use when you share them.
