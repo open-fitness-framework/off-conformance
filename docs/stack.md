@@ -16,7 +16,7 @@
   - `rfc8785`: JCS (RFC 8785);
   - `jsonschema`: JSON Schema 2020-12 for `case.json`, `artifacts.json` and the result formats, with remote `$ref` loading off.
 - **ES256 / JWS:** no JOSE library. The generator must build deliberately broken JWS (DER signatures, `alg: none`, duplicate or extra header members, reformatted payloads), which JOSE libraries refuse. The runner validates `core-issuer` output with its own minimal strict JWS check (raw `R‖S` signature, strict base64url, exact protected header).
-- **Deterministic signing:** ECDSA with RFC 6979 nonces, so that signed fixtures are reproducible byte for byte (#2). Use `cryptography`'s deterministic ECDSA if the installed version provides it (verify during the build of PROJ-4); otherwise implement RFC 6979 (HMAC-DRBG with SHA-256) in the generator and test it against the P-256/SHA-256 vectors of RFC 6979 A.2.5. Verifiers must also accept randomized signatures; those cases are signed fresh in each run.
+- **Deterministic signing:** ECDSA with RFC 6979 nonces, so that signed fixtures are reproducible byte for byte (#2). Use `cryptography`'s deterministic ECDSA if the installed version provides it (verify during the build of PROJ-4); otherwise implement RFC 6979 (HMAC-DRBG with SHA-256) in the generator and test it against the P-256/SHA-256 vectors of RFC 6979 A.2.5. Verifiers must also accept signatures whose nonces are not RFC 6979; those cases use deterministic non-RFC 6979 nonces (`label:`, `short-r`, `short-s`, PROJ-4), signed by a small explicit-nonce ECDSA routine of the generator, so their bytes are reproducible as well. Every signature is verified with `cryptography` before it is written.
 - **Strict JSON:** the standard library `json`, always reading raw bytes, with duplicate-member detection (`object_pairs_hook`) and rejection of non-finite numbers (`parse_constant`). Numbers that matter for typed values are kept as their source text, never converted through `float`.
 - **Reports:** JSON summary and text report with the standard library, JUnit XML with `xml.etree.ElementTree`.
 - **Tests:** pytest, coverage with pytest-cov (`--cov-fail-under=90`, branch coverage measured).
@@ -50,7 +50,7 @@ docs/                       briefing, PRD, stack, operations, design system, cas
 - Secret scanners flag every JWS and every JWK with a `d` member. Neither is committed, so the repository needs no scanner exceptions.
 
 **Test keys**
-- A test key is identified by a name, e.g. `issuer-a`. Its private scalar is derived from the name: `int(SHA-256("off-conformance test key: " + name)) mod n` (retry with a counter suffix in the unlikely case of 0). Generated private key files are marked test-only in their file name; the exact naming is fixed in PROJ-4.
+- A test key is identified by a name, e.g. `issuer-a`. Its private scalar is derived from the name: `int(SHA-256("off-conformance test key: " + name)) mod n` (retry with a counter suffix in the unlikely case of 0). Generated private key files are named `keys/TEST-ONLY-<name>.private.jwk.json` and are git-ignored (PROJ-4).
 
 **Code rules**
 - Package `off_conformance`, modules in snake_case, full type hints, frozen dataclasses for data, no global mutable state.
