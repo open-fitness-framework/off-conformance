@@ -1,0 +1,30 @@
+OFF Conformance Suite: test data license
+
+The test cases and fixtures of this repository are licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+This applies to:
+- everything under cases/ and fixtures/;
+- every file generated from them (signed reports, test keys, artifact indexes),
+  including the generated cases in release archives.
+
+Code, schemas and tooling (everything else, in particular src/, tests/ and schema/)
+are licensed under the Apache License 2.0, see LICENSE.
+
+Attribution
+-----------
+When you share these cases or fixtures, changed or unchanged, keep this notice
+and give attribution like this:
+
+  OFF Conformance Suite, version <tag>, https://github.com/open-fitness-framework/off-conformance,
+  licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+  <If you changed them: "Changed by <you>: <what>.">
+
+If you change cases or fixtures and share the result, you must license your
+changes under CC BY-SA 4.0 (or a compatible license, see the legal code).
+Running the suite, or running it from a pinned checkout in your CI, does not
+require anything beyond what the license says for sharing.
+
+Test keys in this suite are derived from public names and are for testing only.
+They protect nothing and must never be used for real signatures.

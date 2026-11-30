@@ -1,0 +1,32 @@
+# Features
+
+> Central overview. `/init` created the feature map, `/write-spec` writes the specs, the factory maintains the status.
+
+Next free ID: PROJ-14
+
+| ID | Feature | Type | Status | Folder |
+|----|---------|------|--------|--------|
+| PROJ-1 | Conventions check | Platform | Planned | [PROJ-1-conventions-check](PROJ-1-conventions-check/) |
+| PROJ-2 | CI (uv, Python 3.12 and newest) | Platform | Planned | [PROJ-2-ci-test](PROJ-2-ci-test/) |
+| PROJ-3 | Case format: `case.json` schema, `artifacts.json`, layout, `off-conformance check` | Product | Roadmap | |
+| PROJ-4 | Fixture generator: name-derived test keys, RFC 6979 signing, digests, case materialisation, adversarial variants | Product | Roadmap | |
+| PROJ-5 | Adapter protocol (versioned document) and runner with JSON, JUnit and text reports | Product | Roadmap | |
+| PROJ-6 | Core evaluator cases from Section 15.1 | Product | Roadmap | |
+| PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Roadmap | |
+| PROJ-8 | Validator cases: strict JSON, typed values, object validity | Product | Roadmap | |
+| PROJ-9 | Issuer cases and output validation | Product | Roadmap | |
+| PROJ-10 | Time, matching, admission and inventory cases | Product | Roadmap | |
+| PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Roadmap | |
+| PROJ-12 | Normative-statement inventory and coverage report | Product | Roadmap | |
+| PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
+
+**Build order:**
+```
+P0: PROJ-1 → PROJ-2 → PROJ-3 → PROJ-4 ∥ PROJ-5 → PROJ-6 ∥ PROJ-7 ∥ PROJ-8 ∥ PROJ-9
+P1: PROJ-10 ∥ PROJ-11 (need PROJ-6) → PROJ-12 · PROJ-13 (needs PROJ-4, PROJ-5; first release once the P0 cases exist)
+Product features start as soon as PROJ-2 is done.
+```
+
+Dependencies in detail: PROJ-3 ← 2 · PROJ-4 ← 3 · PROJ-5 ← 3 · PROJ-6 ← 4, 5 · PROJ-7 ← 4, 5 · PROJ-8 ← 4, 5 · PROJ-9 ← 4, 5 · PROJ-10 ← 6 · PROJ-11 ← 6 · PROJ-12 ← 6–11 · PROJ-13 ← 4, 5
+
+**Status:** Roadmap (planned) → Planned (spec done) → Architected → In Progress → In Review → Approved (QA passed) → Deployed

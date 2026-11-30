@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Tool caches and reports
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Runner output
+reports/
+
+# Generated fixtures (JWS, private key files, copies of shared fixtures) are git-ignored;
+# PROJ-4 adds the exact patterns.
+
+# IDEs
+.idea/
+.vscode/
+
+# Local settings and secrets
+.env
+.env.*
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
