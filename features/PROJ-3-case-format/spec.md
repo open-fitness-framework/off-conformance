@@ -44,6 +44,7 @@
 | `issue` | With `disputed` only, then required | URL `https://github.com/open-fitness-framework/off-specification/issues/<n>`. |
 | `withdrawnReason` | With `withdrawn` only, then required | Text. |
 | `replacedBy` | With `withdrawn` only, optional | Id of an existing case of the same class, not the case itself. |
+| `requiresDomainSupport` | Optional, `core-evaluator` only | Array of ArtifactRefs: the definitions of `inputs.supportedDefinitions` that need more than the generic checks of OFF §7.1 (a domain plug-in). Each must also appear in `inputs.supportedDefinitions`. The runner uses it to skip cases an adapter cannot support (PROJ-5). |
 | `inputs` | Required | As in #3 (below). |
 | `expected` | Required | Per class (below). |
 
@@ -163,8 +164,11 @@ Every `case.json` and `artifacts.json`: at most 256 KiB, nesting depth at most 1
 - [ ] AC-36: Given the same code (or validator entry) in both `mustInclude` and `mustNotInclude` of one code set, when `check` runs, then it is a finding.
 - [ ] AC-37: Given an issuer case whose `protectedHeader` is missing or not an object, or whose `payload` is not an ArtifactRef, when `check` runs, then it is a finding.
 
+**Domain support (added 2026-11-30 with PROJ-5)**
+- [ ] AC-39: Given `requiresDomainSupport` in a case of a class other than `core-evaluator`, or an entry in it that is not also in `inputs.supportedDefinitions` (same `id` and digest), or that has no index entry, when `check` runs, then each is a finding.
+
 **Tests**
-- [ ] AC-38: Given the test suite, then it contains valid example cases for each class and at least one invalid example for every finding rule in AC-12 to AC-37, under `tests/`, and every check in `.factory/setup.json` is green.
+- [ ] AC-38: Given the test suite, then it contains valid example cases for each class and at least one invalid example for every finding rule in AC-12 to AC-37 and AC-39, under `tests/`, and every check in `.factory/setup.json` is green.
 
 ## Edge Cases
 - EC-1: `case.json` is a symbolic link to a file outside the case directory → finding; the target is not read.
@@ -202,3 +206,4 @@ Every `case.json` and `artifacts.json`: at most 256 KiB, nesting depth at most 1
 - Conservative limits for `case.json` and `artifacts.json` (256 KiB, depth 16, string 8 KiB, number 40 characters), so that no case fails on an adapter's own limits (2026-11-30).
 - `check` reports every finding, sorted and deterministic; exit `0` / `1` / `2` / `3` (2026-11-30).
 - Compatible with off-core's adapter: it reads only `inputs`, which are unchanged from #3; the new members are ignored there (2026-11-30).
+- Revision with PROJ-5: optional `requiresDomainSupport` for evaluator cases (AC-39), because OFF §7.1 gives no way to tell from a definition whether it needs a domain plug-in, and the runner must skip rather than fail such cases for adapters without the plug-in. AC-38 now also covers AC-39 (2026-11-30).
