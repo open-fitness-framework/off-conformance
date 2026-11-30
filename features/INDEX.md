@@ -8,7 +8,7 @@ Next free ID: PROJ-14
 |----|---------|------|--------|--------|
 | PROJ-1 | Conventions check | Platform | Planned | [PROJ-1-conventions-check](PROJ-1-conventions-check/) |
 | PROJ-2 | CI (uv, Python 3.12 and newest) | Platform | Planned | [PROJ-2-ci-test](PROJ-2-ci-test/) |
-| PROJ-3 | Case format: `case.json` schema, `artifacts.json`, layout, `off-conformance check` | Product | Roadmap | |
+| PROJ-3 | Case format: `case.json` schema, `artifacts.json`, layout, `off-conformance check` | Product | Planned | [PROJ-3-case-format](PROJ-3-case-format/) |
 | PROJ-4 | Fixture generator: name-derived test keys, RFC 6979 signing, digests, case materialisation, adversarial variants | Product | Roadmap | |
 | PROJ-5 | Adapter protocol (versioned document) and runner with JSON, JUnit and text reports | Product | Roadmap | |
 | PROJ-6 | Core evaluator cases from Section 15.1 | Product | Roadmap | |
