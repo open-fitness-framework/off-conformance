@@ -122,7 +122,7 @@ A member of another class's inputs is an unknown member.
 
 ## 7. `expected` and how it is compared
 
-The comparison is implemented by the runner (PROJ-5); any other harness compares the same way.
+The comparison is implemented by the runner (PROJ-5, [`adapter-protocol.md`](adapter-protocol.md)); any other harness compares the same way. An `excludedTrace` entry without `assertion` matches an actual exclusion of that report with any assertion or none, as a validator entry without `pointer` matches any pointer.
 
 ### 7.1 Code sets
 

@@ -34,19 +34,19 @@
 ## Adapter protocol
 
 - As in the briefing §4.4 and #3: `evaluate|verify|validate|sign --case <dir> --out <file>` and `info --out <file>`.
-- The protocol is a versioned document in `docs/` (version 0 = the reading of #3). Every change raises the version; `info` reports `protocolVersion` from version 1 on.
+- The protocol is a versioned document: [`docs/adapter-protocol.md`](adapter-protocol.md), version 1 (version 0 = the reading of #3). A change an existing adapter or runner could misread (a new required member, a changed meaning, a new command) raises the version; purely additive optional members in adapter results do not. `info` reports `protocolVersion` from version 1 on; an adapter without it counts as version 0, with a warning.
 - Results are RFC 8785 JCS JSON; `sign` writes the JWS bytes. Exit 0 means a result was written; any other exit code is a harness failure, never a test outcome.
 
 ## Runner CLI
 
-- `off-conformance run --adapter "<command>" [--class …] [--case …] [--report-dir <dir>] [--timeout <seconds>]`.
+- `off-conformance run --adapter "<command>" [<suite dir>] [--class …] [--case …] [--report-dir <dir>] [--timeout <seconds>] [--jobs <n>]` (details in [`docs/adapter-protocol.md`](adapter-protocol.md), sections 8 and 9).
 - **stdout:** a short human summary per class: passed, failed, disputed, withdrawn, skipped (class not supported by the adapter), harness failures. **stderr:** progress and diagnostics.
 - **`--report-dir`:** `summary.json` (machine-readable, schema in `schema/`), `junit.xml` (one test suite per class, one test case per case id), `report-<class>.txt` (human-readable).
 - **Exit codes:**
   - `0`: every active case of the selected classes passed;
   - `1`: at least one active case failed or was a harness failure;
-  - `2`: usage error or invalid suite;
-  - `3`: internal error of the runner.
+  - `2`: usage error, invalid suite, unusable `info`, incompatible protocol version, or nothing to run (no active case of the selection can run);
+  - `3`: internal error of the runner or interruption.
 - Disputed and withdrawn cases are listed separately and never fail a run.
 - **Failure messages** name the case id, the expectation that failed, expected versus actual, and the spec section. Example:
   ```

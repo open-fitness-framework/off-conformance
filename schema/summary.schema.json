@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/summary.schema.json",
+  "title": "summary.json of off-conformance run",
+  "description": "Machine-readable result of a run (docs/adapter-protocol.md, section 9). Contains no timestamps, durations or the adapter command line.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "suite",
+    "runner",
+    "adapter",
+    "totals",
+    "classes",
+    "cases"
+  ],
+  "properties": {
+    "suite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "specVersion"
+      ],
+      "properties": {
+        "version": {
+          "description": "Content of the suite's VERSION file, or \"dev\" without one.",
+          "type": "string",
+          "minLength": 1
+        },
+        "specVersion": {
+          "const": "0.3-draft"
+        }
+      }
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "protocolVersion"
+      ],
+      "properties": {
+        "version": {
+          "type": "string"
+        },
+        "protocolVersion": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "info",
+        "protocolVersion",
+        "warnings",
+        "unknownMembers"
+      ],
+      "properties": {
+        "info": {
+          "description": "The info result as returned by the adapter.",
+          "type": "object"
+        },
+        "protocolVersion": {
+          "description": "Effective protocol version (0 when info does not declare one).",
+          "type": "integer",
+          "minimum": 0
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknownMembers": {
+          "description": "JSON Pointers of info members the protocol does not define.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "totals": {
+      "$ref": "#/$defs/counts"
+    },
+    "classes": {
+      "description": "Counts per selected class.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "core-evaluator",
+          "core-verifier",
+          "core-validator",
+          "core-issuer"
+        ]
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/counts"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "passed",
+        "failed",
+        "harnessFailures",
+        "skipped",
+        "withdrawn",
+        "disputedPassed",
+        "disputedFailed"
+      ],
+      "properties": {
+        "passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "harnessFailures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withdrawn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disputedPassed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disputedFailed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "class",
+        "status",
+        "outcome",
+        "messages",
+        "additionalCodes",
+        "notes",
+        "protocolWarnings",
+        "unknownMembers",
+        "skipReason",
+        "issue",
+        "replacedBy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "class": {
+          "enum": [
+            "core-evaluator",
+            "core-verifier",
+            "core-validator",
+            "core-issuer"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "disputed",
+            "withdrawn"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "failed",
+            "harness-failure",
+            "skipped",
+            "withdrawn"
+          ]
+        },
+        "messages": {
+          "description": "Failure messages, each FAIL <id> (§x.y): <expectation>; got <actual>.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additionalCodes": {
+          "description": "Codes reported beyond mustInclude, for information.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "description": "Further information, e.g. additional requirement results.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "protocolWarnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknownMembers": {
+          "description": "JSON Pointers of result members the protocol does not define.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skipReason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issue": {
+          "description": "Specification issue of a disputed case.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replacedBy": {
+          "description": "Replacing case of a withdrawn case.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

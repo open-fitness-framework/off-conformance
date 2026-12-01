@@ -31,9 +31,10 @@ uv run pytest
 uv run off-conformance generate     # build every case under cases/ from its sources
 uv run off-conformance check        # regenerate in a temporary directory and validate every case
 uv run off-conformance generate --out <dir>   # a complete generated copy of the suite
+uv run off-conformance run --adapter "<command>" --report-dir reports   # run the suite against an adapter
 ```
 
-The case format (`case.json`, `artifacts.json`, the comparison rules and the rules of `off-conformance check`) is documented in [`docs/case-format.md`](docs/case-format.md), with JSON Schemas in [`schema/`](schema/). How cases are written as sources and generated (manifest, placeholders, test keys, deterministic signatures, adversarial JWS) is in [`docs/generator.md`](docs/generator.md). Signed reports and test keys are generated, never committed: run `off-conformance generate` after a fresh checkout before running cases from the working tree.
+The case format (`case.json`, `artifacts.json`, the comparison rules and the rules of `off-conformance check`) is documented in [`docs/case-format.md`](docs/case-format.md), with JSON Schemas in [`schema/`](schema/). How cases are written as sources and generated (manifest, placeholders, test keys, deterministic signatures, adversarial JWS) is in [`docs/generator.md`](docs/generator.md). Signed reports and test keys are generated, never committed: run `off-conformance generate` after a fresh checkout before running cases from the working tree. The adapter protocol (version 1: commands, inputs, result formats, exit codes, timeout, reports of `off-conformance run`) is in [`docs/adapter-protocol.md`](docs/adapter-protocol.md); `run` generates its own copy of the suite, so it works on a fresh checkout.
 
 All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventions in [`docs/stack.md`](docs/stack.md). `.github/scripts/run-checks` runs all of them and prints a summary, exactly as CI (`.github/workflows/ci.yml`) does on Python 3.12 and the newest stable CPython release. The `workflows` check (`.github/scripts/actionlint`) downloads pinned, checksum-verified versions of actionlint and shellcheck on first use.
 
