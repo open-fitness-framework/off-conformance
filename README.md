@@ -30,7 +30,7 @@ uv run off-conformance --version
 uv run pytest
 ```
 
-All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventions in [`docs/stack.md`](docs/stack.md).
+All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventions in [`docs/stack.md`](docs/stack.md). `.github/scripts/run-checks` runs all of them and prints a summary, exactly as CI (`.github/workflows/ci.yml`) does on Python 3.12 and the newest stable CPython release. The `workflows` check (`.github/scripts/actionlint`) downloads pinned, checksum-verified versions of actionlint and shellcheck on first use.
 
 ## License
 
