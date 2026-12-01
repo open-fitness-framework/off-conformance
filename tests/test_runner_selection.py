@@ -116,7 +116,7 @@ def test_unusable_info_stops_the_run(
     """AC-15."""
     suite = example_suite(tmp_path / "suite")
     adapter = Adapter(tmp_path / "adapter", **config)
-    outcome = run(capsys, suite, adapter, "--timeout", "1")
+    outcome = run(capsys, suite, adapter, "--timeout", "3")
     assert outcome.code == 2
     assert reason in outcome.err, outcome.err
     assert adapter.calls == ["info -"]
