@@ -9,7 +9,9 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12"
 # Runtime dependencies (docs/stack.md): cryptography, rfc8785, jsonschema.
 # Each is added by the feature that first uses it.
-dependencies = []
+dependencies = [
+    "jsonschema>=4.23",
+]
 
 [project.scripts]
 off-conformance = "off_conformance.cli:run"
@@ -20,6 +22,7 @@ dev = [
     "pytest>=8.4",
     "pytest-cov>=7.0",
     "ruff>=0.14",
+    "types-jsonschema>=4.26.0.20261006",
 ]
 
 [build-system]
