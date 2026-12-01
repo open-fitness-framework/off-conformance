@@ -1,0 +1,15 @@
+{
+  "comment": "Illustrative stand-in for a TrustPolicy; check does not parse OFF objects.",
+  "trustedIssuers": [
+    {
+      "issuer": "https://validator.example/issuer",
+      "kid": "https://validator.example/issuer#key-1",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "@key:issuer-a.x",
+        "y": "@key:issuer-a.y"
+      }
+    }
+  ]
+}

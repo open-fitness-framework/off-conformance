@@ -1,0 +1,32 @@
+{
+  "id": "verifier-nonce-short-r-001",
+  "title": "Accepts a valid report whose r has a zero first byte.",
+  "description": "Generator example: illustrates the generator; the expected result is a placeholder, not a reading of the specification.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cb52d5d6b829daed1222cd9f6f8493d80faf7db91396065d9af14d564cfc7ba8"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

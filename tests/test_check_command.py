@@ -11,6 +11,7 @@ import pytest
 from helpers import CASES, Suite
 from off_conformance import cli, schemas
 from off_conformance.cli import EXIT_FINDINGS, EXIT_INTERNAL, EXIT_OK, EXIT_USAGE, main
+from off_conformance.generator import generate_suite
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -58,10 +59,11 @@ def test_default_is_the_current_directory(
 
 def _break_several(suite: Suite) -> None:
     for cls in CASES:
-        document = suite.load(cls)
+        document = suite.load(cls, "src/case.json")
         document["status"] = "draft"
         document["extra"] = True
-        suite.save(cls, document)
+        suite.save(cls, document, "src/case.json")
+    assert not generate_suite(suite.root).errors
     (suite.root / "cases" / "core-unknown").mkdir()
 
 
@@ -119,10 +121,11 @@ def test_case_option_limits_the_check(suite: Suite, capsys: pytest.CaptureFixtur
 
 def test_case_option_with_a_valid_case(suite: Suite, capsys: pytest.CaptureFixture[str]) -> None:
     _break_several(suite)
-    document = suite.load("core-issuer")
+    document = suite.load("core-issuer", "src/case.json")
     del document["extra"]
     document["status"] = "active"
-    suite.save("core-issuer", document)
+    suite.save("core-issuer", document, "src/case.json")
+    assert not generate_suite(suite.root).errors
     assert main(["check", str(suite.root), "--case", CASES["core-issuer"]]) == EXIT_OK
     out = capsys.readouterr().out
     assert "core-issuer: 1 case\n" in out

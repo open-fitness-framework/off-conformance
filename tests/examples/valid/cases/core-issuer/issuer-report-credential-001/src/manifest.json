@@ -1,0 +1,19 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "report-body.json",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://validator.example/keys/issuer-a",
+      "key": "issuer-a",
+      "output": "keys/TEST-ONLY-issuer-a.private.jwk.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "expected-credential.json",
+      "output": "expected-credential.json"
+    }
+  ]
+}

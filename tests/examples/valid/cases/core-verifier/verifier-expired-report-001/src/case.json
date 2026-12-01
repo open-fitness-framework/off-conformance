@@ -1,0 +1,39 @@
+{
+  "id": "verifier-expired-report-001",
+  "title": "Rejects a report whose validity period has ended.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jws"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "EXPIRED"
+      ],
+      "mustNotInclude": [
+        "INVALID_SIGNATURE"
+      ]
+    }
+  }
+}

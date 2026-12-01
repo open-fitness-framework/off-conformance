@@ -1,0 +1,35 @@
+{
+  "id": "verifier-op-payload-wrap-vc-001",
+  "title": "Rejects a payload wrapped as {\"vc\": ...} (payload-wrap-vc).",
+  "description": "Generator example: illustrates the generator; the expected result is a placeholder, not a reading of the specification.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9f90c32aeda95316503161a91b0ac4318fa4ec41aea0789293095ece346c4879"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": []
+    }
+  }
+}

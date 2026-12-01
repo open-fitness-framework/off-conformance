@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from helpers import CASES, Json, Suite, ref
-from off_conformance.findings import RULES
+from off_conformance.findings import GENERATOR_RULES, RULES
 
 EV, VE, VA, IS = "core-evaluator", "core-verifier", "core-validator", "core-issuer"
 
@@ -865,9 +865,10 @@ def test_explicit_index_inside_a_subdirectory_is_valid(tmp_path: Path) -> None:
 
 
 def test_every_rule_has_an_invalid_example() -> None:
-    """AC-38: at least one invalid example per finding rule."""
+    """AC-38: at least one invalid example per finding rule (the generator's rules have theirs
+    in test_generator_errors.py)."""
     covered = {example.rule for example in EXAMPLES + PERMISSION_EXAMPLES}
-    assert sorted(set(RULES) - covered) == []
+    assert sorted(set(RULES) - GENERATOR_RULES - covered) == []
 
 
 def test_two_cases_with_the_same_id_are_both_reported(tmp_path: Path) -> None:

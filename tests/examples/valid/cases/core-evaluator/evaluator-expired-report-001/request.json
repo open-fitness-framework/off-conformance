@@ -1,3 +1,13 @@
 {
-  "comment": "Illustrative stand-in for a EvaluationRequest; check does not parse OFF objects."
+  "comment": "Illustrative stand-in for a EvaluationRequest; check does not parse OFF objects.",
+  "note": "@digest:report.jws is written literally, the reports entry below is a placeholder.",
+  "reports": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a99de6bc3a40ce5181ee89e0f285d276bb2ceea61178f09919e11db0e83755f8"
+      }
+    }
+  ]
 }

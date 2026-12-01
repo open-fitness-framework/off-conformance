@@ -1,0 +1,35 @@
+{
+  "id": "verifier-op-payload-bytes-001",
+  "title": "Rejects a non-JCS payload signed as it is (payload-bytes).",
+  "description": "Generator example: illustrates the generator; the expected result is a placeholder, not a reading of the specification.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "40498d0f638f34c261a030ca12609c778bbac1f63e770d5667ab06f45d993fae"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": []
+    }
+  }
+}

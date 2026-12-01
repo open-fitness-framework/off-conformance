@@ -1,0 +1,13 @@
+{
+  "comment": "Illustrative stand-in for a EvaluationRequest; check does not parse OFF objects.",
+  "note": "@@digest:report.jws is written literally, the reports entry below is a placeholder.",
+  "reports": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jws"
+      }
+    }
+  ]
+}
