@@ -8,7 +8,7 @@
 - None
 
 ## Prerequisites (human)
-- [ ] `docs/operations.md`, `docs/stack.md` and `.factory/setup.json` from `/init` reviewed and pushed to the default branch
+- [x] `docs/operations.md`, `docs/stack.md` and `.factory/setup.json` from `/init` reviewed and pushed to the default branch
 
 ## User Stories
 - As the project owner I want the factory to compare the briefing, PRD, stack, skeleton and operations docs against the operations conventions so that gaps are found before CI is built.
@@ -27,7 +27,7 @@
 - [ ] AC-4: Given a requirement contradicts "not deployed as a service" or a deviation in `docs/operations.md` section 9, when the check finds it, then the factory asks for the decision with options in the issue instead of making it itself.
 - [ ] AC-5: Given the check is complete, when `factory-verify` runs, then every check in `.factory/setup.json` is green.
 - [ ] AC-6: Given the check is complete, then `docs/operations.md` has every section filled in, and no template placeholder or italic fill-in hint (`_…_`) is left.
-- [ ] AC-7: Given the factory's PR, then it only changes `docs/operations.md`, `docs/stack.md` and `features/INDEX.md`, no tooling code or cases, and the PR body lists every change with a reason.
+- [ ] AC-7: Given the factory's PR, then it only changes `docs/operations.md`, `docs/stack.md`, `features/INDEX.md` and, only to align it with `docs/stack.md` (EC-4), `.factory/setup.json`; no tooling code or cases, and the PR body lists every change with a reason.
 - [ ] AC-8: Given the check finds no gap, then `docs/operations.md` still gets a section "Check by the factory" with the date, the result and the list of checked items (state, dependencies, requirements, deviations, secrets).
 
 ## Edge Cases
@@ -46,3 +46,4 @@
 ## Product Decisions
 - A first check by the factory in addition to the confirmation in `/init`: it finds gaps nobody saw during the interview (2026-11-30).
 - Adapted to a test suite: the checks against delivery configuration, health components and state entries are replaced by the checks above (2026-11-30).
+- Revision after the factory's question in #9: AC-7 also allows `.factory/setup.json`, but only to align it with `docs/stack.md` as EC-4 requires; before, EC-4 and AC-7 contradicted each other (2026-12-01).
