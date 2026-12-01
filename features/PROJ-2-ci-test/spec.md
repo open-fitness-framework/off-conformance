@@ -8,8 +8,8 @@
 - PROJ-1 (Conventions check)
 
 ## Prerequisites (human)
-- [ ] GitHub Actions is allowed in the repo (Settings → Actions → General)
-- [ ] Dependabot alerts and security updates are on (Settings → Code security)
+- [x] GitHub Actions is allowed in the repo (Settings → Actions → General)
+- [x] Dependabot alerts and security updates are on (Settings → Code security)
 
 ## User Stories
 - As the project owner I want every pull request to run all quality gates on Python 3.12 and the newest stable release automatically so that I only merge tested changes.
