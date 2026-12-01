@@ -36,9 +36,9 @@ cases/
 
 - Under `cases/` there are only the four **class directories** `core-evaluator`, `core-verifier`, `core-validator` and `core-issuer`.
 - A class directory contains only **case directories**; the name of a case directory is the case `id`.
-- A case directory contains `case.json`, its artifact index (`artifacts.json` by default, see `inputs.artifacts`) and the indexed files, in any subdirectory structure. Files the index does not list are allowed (for example generator sources, PROJ-4).
-- Hidden entries (names starting with `.`, such as `.DS_Store`) are ignored everywhere.
-- Some indexed files are **generated, not committed**: signed reports (JWS) and test-only private keys are produced by `off-conformance generate` (PROJ-4) and are git-ignored. Their bytes are still fixed by the committed digests, because signing is deterministic (RFC 6979) and test keys are derived from their names.
+- A case directory contains `case.json`, its artifact index (`artifacts.json` by default, see `inputs.artifacts`) and the indexed files, in any subdirectory structure. In this suite every case directory is built by `off-conformance generate` from its sources in `src/` (`src/manifest.json`, see [`generator.md`](generator.md)); a file that is neither under `src/` nor an output of the manifest is a `stale-file` finding (this replaces the earlier "files the index does not list are allowed").
+- Hidden entries (names starting with `.`, such as `.DS_Store`) are ignored in `cases/` and in class directories. Inside a case directory, the only hidden file is the `.gitignore` that `generate` writes for copies of shared fixtures.
+- Some indexed files are **generated, not committed**: signed reports (JWS), test-only private keys and copies of shared fixtures are produced by `off-conformance generate` and are git-ignored. Their bytes are still fixed by the committed digests, because signing is deterministic (RFC 6979) and test keys are derived from their names.
 
 ## 3. Reading `case.json` and `artifacts.json`
 
@@ -185,7 +185,7 @@ Never compared: the decision `id`, `decidedAt`, `evaluator`, `limitations` and e
 
 ## 8. Examples
 
-One complete `case.json` per class. They are the example cases of the tooling's tests (`tests/examples/valid/`) and pass `check` together with their input files. Their input files are illustrative stand-ins, the section numbers are illustrative, and the files `report.jws` and `keys/TEST-ONLY-issuer-a.private.jwk.json` are generated, not committed.
+One complete `case.json` per class. They are the example cases of the tooling's tests (`tests/examples/valid/`) and pass `check` together with their input files. Their input files are illustrative stand-ins, and the section numbers are illustrative. Each `case.json` is generated from `src/case.json` (the digests are `@digest:` placeholders there); `report.jws`, `trust-policy.json` and `keys/TEST-ONLY-issuer-a.private.jwk.json` are generated and not committed.
 
 ### 8.1 Example: `core-evaluator`
 
@@ -218,7 +218,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
       "id": "https://evaluator.example/requests/expired-report",
       "digest": {
         "algorithm": "sha-256",
-        "value": "983475bebef3a7381ce810cd45fe31f46904108c9b7c100e0ea341ce19401c36"
+        "value": "79e7655f09f4640ec1d686215aaa458d212605a6daadb507e86fd323b8cf6991"
       }
     },
     "authorizedTrustPolicies": [
@@ -226,7 +226,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
         "id": "https://evaluator.example/policies/default",
         "digest": {
           "algorithm": "sha-256",
-          "value": "1c6a2712c607ee56e10260a642043b34cf48fd7bb200ccfb3e1d0ee510a217da"
+          "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
         }
       }
     ],
@@ -295,14 +295,14 @@ One complete `case.json` per class. They are the example cases of the tooling's 
       "id": "https://validator.example/reports/2026-0042",
       "digest": {
         "algorithm": "sha-256",
-        "value": "9c62a6ab501bb61691b17552b798f733a6203f1d114499946ef83b976aba605a"
+        "value": "a99de6bc3a40ce5181ee89e0f285d276bb2ceea61178f09919e11db0e83755f8"
       }
     },
     "trustPolicy": {
       "id": "https://verifier.example/policies/default",
       "digest": {
         "algorithm": "sha-256",
-        "value": "1c6a2712c607ee56e10260a642043b34cf48fd7bb200ccfb3e1d0ee510a217da"
+        "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
       }
     }
   },
@@ -341,7 +341,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
       "id": "https://evaluator.example/profiles/unknown-member",
       "digest": {
         "algorithm": "sha-256",
-        "value": "0ca57bad05d2f2f9728c072537f1e3d66309d5010304325e79af0c9be94c8390"
+        "value": "c8978fc5e312cfbc7dbc326715f097cc17ecb8dd0e0fae65daeba1eba03e5f25"
       }
     },
     "type": "FitnessProfile"
@@ -394,7 +394,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
       "id": "https://validator.example/keys/issuer-a",
       "digest": {
         "algorithm": "sha-256",
-        "value": "bd8140be7b6db1063e3130295b8b273fee3df3e44d201a0ede6db26fbc900a38"
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
       }
     }
   },
@@ -418,10 +418,10 @@ One complete `case.json` per class. They are the example cases of the tooling's 
 
 ## 9. Writing a case
 
-1. Pick the class and a new id; create `cases/<class>/<id>/`.
-2. Put the input files into the case directory and list them in `artifacts.json` with their SHA-256 digests (`off-conformance generate` writes the index and the generated files, PROJ-4).
-3. Write `case.json`: title, `specRefs` to the sections the expected result follows from, `inputs` as ArtifactRefs, `expected` per section 7.
-4. Run `off-conformance check --case <id>` until it reports no findings.
+1. Pick the class and a new id; create `cases/<class>/<id>/src/`.
+2. Put the sources of the inputs into `src/` (or use shared ones from `fixtures/`) and list every artifact in `src/manifest.json` ([`generator.md`](generator.md)).
+3. Write `src/case.json`: title, `specRefs` to the sections the expected result follows from, `inputs` as ArtifactRefs whose digests are `@digest:<output>` placeholders, `expected` per section 7.
+4. Run `off-conformance generate --case <id>`, then `off-conformance check --case <id>` until it reports no findings. Commit `src/` and the generated files that are not git-ignored.
 5. If the specification is ambiguous for the case, open an issue on the specification repository, set `status` to `disputed` and link the issue.
 
 ## 10. `off-conformance check`
@@ -431,6 +431,7 @@ off-conformance check [<suite dir>] [--case <id>]...
 ```
 
 - `<suite dir>` is the directory that contains `cases/`; default: the current directory. A missing or empty `cases/` directory means `0 cases`.
+- `check` first regenerates every case from its sources in a temporary directory and applies the rules of this document to the regenerated cases; it also compares the working tree with them, reports stale files and committed JWS or private keys ([`generator.md`](generator.md), "check"). It writes nothing, so it works on a fresh checkout without generated files.
 - `--case <id>` (repeatable) checks only the named case directories. The suite-wide rules that involve them (duplicate ids, the `replacedBy` target) still consider every case.
 - **No findings:** stdout lists the number of checked cases per class and the total, e.g. `core-verifier: 12 cases` and `40 cases checked, no findings`; exit `0`.
 - **Findings:** stdout has every finding, one per line, and nothing else; a count goes to stderr; exit `1`. Every finding is reported, not only the first, and a broken case never stops the check of the others.
@@ -449,6 +450,8 @@ off-conformance check [<suite dir>] [--case <id>]...
 - **Internal error:** message on stderr, exit `3`; no findings are reported, because the check did not complete.
 
 ## 11. Rules
+
+The rules from `manifest-missing` on come from the generator (PROJ-4, [`generator.md`](generator.md)); `generate` reports the same rules as errors.
 
 | Rule | Finding |
 |---|---|
@@ -518,3 +521,21 @@ off-conformance check [<suite dir>] [--case <id>]...
 | `code-set-conflict` | The same code or entry is in both mustInclude and mustNotInclude. |
 | `issuer-protected-header` | protectedHeader is missing or not an object. |
 | `issuer-payload` | payload is missing. |
+| `manifest-missing` | A case directory has no src/manifest.json. |
+| `manifest-invalid` | src/manifest.json is not a valid manifest. |
+| `source-missing` | A source file under src/ does not exist. |
+| `source-invalid` | A source is not strict JSON or has no output or JCS form. |
+| `fixture-unknown` | A fixtures: source names no file under fixtures/. |
+| `output-path` | An output path is not allowed or collides with another output. |
+| `placeholder-invalid` | A string looks like a placeholder but is malformed. |
+| `placeholder-target` | A @digest: placeholder names no output of the case. |
+| `placeholder-cycle` | @digest: placeholders form a cycle. |
+| `key-name` | A key name has characters other than lower-case letters, digits and hyphens. |
+| `operation-invalid` | An adversarial operation is malformed or cannot produce its defect. |
+| `operations-conflict` | Operations or the nonce mode of a signature contradict each other. |
+| `signature-invalid` | A generated signature does not verify (generator error). |
+| `generated-missing` | A committed generated file is missing. |
+| `generated-differs` | A generated file differs from the regenerated bytes. |
+| `stale-file` | A file in a case directory is neither under src/ nor a generated output. |
+| `committed-jws` | A file outside the git-ignored outputs contains a JWS. |
+| `committed-private-jwk` | A file outside the git-ignored outputs contains a JWK with d. |

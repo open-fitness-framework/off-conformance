@@ -1,3 +1,2 @@
-{
-  "comment": "Illustrative stand-in for a FitnessProfile; check does not parse OFF objects."
-}
+{ "comment" : "Illustrative stand-in for a FitnessProfile; check does not parse OFF objects.",
+  "unexpected":true }

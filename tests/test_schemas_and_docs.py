@@ -8,8 +8,9 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from helpers import CASES, EXAMPLES, Suite
+from helpers import CASES, EXAMPLES, GENERATOR_EXAMPLES, Suite
 from off_conformance.findings import RULES
+from off_conformance.jsonio import format_json, parse_json
 from off_conformance.paths import PathIssue, PathProblem, locate, path_syntax_problem
 from off_conformance.schemas import ARTIFACTS_SCHEMA, CASE_SCHEMA, SCHEMA_DIR, json_type
 
@@ -67,11 +68,26 @@ def test_doc_has_one_example_per_class_identical_to_a_passing_case(tmp_path: Pat
     assert suite.findings() == ()
 
 
-def test_examples_follow_the_committed_file_layout() -> None:
-    """docs/design-system.md: UTF-8, 2-space indentation, trailing newline."""
-    for path in sorted(EXAMPLES.rglob("*.json")):
-        text = path.read_text(encoding="utf-8")
-        assert text == json.dumps(json.loads(text), indent=2, ensure_ascii=False) + "\n"
+def _raw_sources(suite: Path) -> set[Path]:
+    raw: set[Path] = set()
+    for manifest in suite.glob("cases/*/*/src/manifest.json"):
+        for entry in json.loads(manifest.read_text(encoding="utf-8"))["artifacts"]:
+            if entry.get("raw"):
+                raw.add(manifest.parent / entry["source"])
+                raw.add(manifest.parent.parent / entry["output"])
+    return raw
+
+
+@pytest.mark.parametrize("suite", [EXAMPLES, GENERATOR_EXAMPLES], ids=["valid", "generator"])
+def test_examples_follow_the_committed_file_layout(suite: Path) -> None:
+    """docs/design-system.md: UTF-8, 2-space indentation, trailing newline (raw sources and
+    their outputs are byte-level examples and exempt)."""
+    raw = _raw_sources(suite)
+    for path in sorted(suite.rglob("*.json")):
+        if path in raw or "TEST-ONLY-" in path.name:
+            continue
+        data = path.read_bytes()
+        assert format_json(parse_json(data)) == data, path
 
 
 def test_doc_lists_every_rule() -> None:

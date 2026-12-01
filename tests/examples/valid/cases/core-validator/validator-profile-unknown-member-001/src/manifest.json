@@ -1,0 +1,10 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/profiles/unknown-member",
+      "source": "profile.json",
+      "output": "profile.json",
+      "raw": true
+    }
+  ]
+}

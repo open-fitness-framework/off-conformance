@@ -1,0 +1,35 @@
+{
+  "id": "verifier-op-truncate-signature-001",
+  "title": "Rejects a 63-byte signature (truncate-signature).",
+  "description": "Generator example: illustrates the generator; the expected result is a placeholder, not a reading of the specification.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": []
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "fixtures:credentials/report.credential.json",
+      "output": "report.jwt",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://validator.example/issuer#key-1",
+        "operations": [
+          {
+            "op": "segments",
+            "count": 2
+          }
+        ],
+        "credentialOutput": "report.credential.json"
+      }
+    },
+    {
+      "id": "https://verifier.example/policies/default",
+      "source": "fixtures:policies/trust-policy.json",
+      "output": "trust-policy.json"
+    }
+  ]
+}

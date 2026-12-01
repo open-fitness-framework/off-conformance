@@ -1,0 +1,48 @@
+{
+  "id": "issuer-report-credential-001",
+  "title": "Signs a report body as a FitnessReportCredential with ES256.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "id": "https://validator.example/reports/2026-0042",
+    "issuer": "https://validator.example/issuer",
+    "validFrom": "2026-01-01T00:00:00Z",
+    "validUntil": "2026-12-31T23:59:59Z",
+    "kid": "https://validator.example/issuer#key-1",
+    "privateKey": {
+      "id": "https://validator.example/keys/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:keys/TEST-ONLY-issuer-a.private.jwk.json"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://validator.example/issuer#key-1"
+    },
+    "payload": {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-credential.json"
+      }
+    }
+  }
+}

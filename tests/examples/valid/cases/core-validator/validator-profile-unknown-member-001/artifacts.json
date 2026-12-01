@@ -4,7 +4,7 @@
       "id": "https://evaluator.example/profiles/unknown-member",
       "digest": {
         "algorithm": "sha-256",
-        "value": "0ca57bad05d2f2f9728c072537f1e3d66309d5010304325e79af0c9be94c8390"
+        "value": "c8978fc5e312cfbc7dbc326715f097cc17ecb8dd0e0fae65daeba1eba03e5f25"
       },
       "path": "profile.json"
     }

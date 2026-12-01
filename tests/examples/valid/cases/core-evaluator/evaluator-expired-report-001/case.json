@@ -24,7 +24,7 @@
       "id": "https://evaluator.example/requests/expired-report",
       "digest": {
         "algorithm": "sha-256",
-        "value": "983475bebef3a7381ce810cd45fe31f46904108c9b7c100e0ea341ce19401c36"
+        "value": "79e7655f09f4640ec1d686215aaa458d212605a6daadb507e86fd323b8cf6991"
       }
     },
     "authorizedTrustPolicies": [
@@ -32,7 +32,7 @@
         "id": "https://evaluator.example/policies/default",
         "digest": {
           "algorithm": "sha-256",
-          "value": "1c6a2712c607ee56e10260a642043b34cf48fd7bb200ccfb3e1d0ee510a217da"
+          "value": "f69dbe83182fdec9701e26e2664b91e43f4d9074dbc48a1e55670b8115b4d66f"
         }
       }
     ],

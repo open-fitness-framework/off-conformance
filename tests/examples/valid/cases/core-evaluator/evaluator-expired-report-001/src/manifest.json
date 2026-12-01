@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/expired-report",
+      "source": "request.json",
+      "output": "request.json"
+    },
+    {
+      "id": "https://evaluator.example/policies/default",
+      "source": "fixtures:policies/trust-policy.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/height",
+      "source": "height-definition.json",
+      "output": "height-definition.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "fixtures:credentials/expired-report.credential.json",
+      "output": "report.jws",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://validator.example/issuer#key-1"
+      }
+    }
+  ]
+}

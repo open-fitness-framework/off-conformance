@@ -1,3 +1,15 @@
 {
-  "comment": "Illustrative stand-in for a TrustPolicy; check does not parse OFF objects."
+  "comment": "Illustrative stand-in for a TrustPolicy; check does not parse OFF objects.",
+  "trustedIssuers": [
+    {
+      "issuer": "https://validator.example/issuer",
+      "kid": "https://validator.example/issuer#key-1",
+      "publicKeyJwk": {
+        "kty": "EC",
+        "crv": "P-256",
+        "x": "-jbSA5vtBL5XCW0YpLV5_Y1hDHn6TzOydjOc74WQz4Q",
+        "y": "NTWkESjcALZrr5XbTnyX1n06mX7vcTD3H3lo-NFQq1s"
+      }
+    }
+  ]
 }
