@@ -95,3 +95,13 @@ No. A command-line tool over files.
 - **Placeholders also in operation values** (`header-set`, `payload-set`, `tamper-payload`) | **Alternative:** literal values only | **Trade-off:** one notation everywhere; their errors point into the manifest (2026-12-01)
 - **Per-case `.gitignore` for fixture copies** | **Alternative:** a naming convention for copies | **Trade-off:** one more committed generated file, but outputs keep the names the case needs (2026-12-01)
 - **Generator errors printed like findings on stdout** | **Alternative:** stderr | **Trade-off:** the same line format in `generate` and `check`, so a case author sees the same message in both (2026-12-01)
+
+## Implementation
+- Built as planned: the modules `jsonio`, `keys`, `ecdsa`, `operations`, `jws`, `manifest`, `placeholders`, `generator`, `layout` (case discovery, moved out of `suite_check` so that `generate` and `check` share it), the subcommand `generate`, the extended `check`, `docs/generator.md`, `.gitignore` and `.gitattributes`.
+- `cryptography` 50 provides RFC 6979 (`deterministic_signing=True`); it reproduces RFC 6979 A.2.5, so no own HMAC-DRBG was needed (the question `docs/stack.md` left open for PROJ-4).
+- The PROJ-3 rule set is `check_format` on a tree as it is; `check_suite` regenerates into a temporary directory and runs `check_format`'s rules there. The PROJ-3 tests keep testing the rules directly on a generated copy of the example suite.
+- 18 new rules (`manifest-missing` … `committed-private-jwk`), listed in `docs/case-format.md` section 11 and described in `docs/generator.md`.
+- The four PROJ-3 example cases under `tests/examples/valid/` now have `src/` sources and shared fixtures (`fixtures/credentials`, `fixtures/policies`); their `case.json` changed digests because `report.jws` and the key file are now real generated files instead of placeholders. `docs/case-format.md` section 8 shows the new `case.json` files. The validator example's `profile.json` is a `raw` source.
+- `tests/examples/generator/` has 26 verifier cases: one per operation (both `segments` counts) and one per nonce mode. Their expected results are placeholders that only illustrate the generator, not readings of the specification (PROJ-7 writes the real verifier cases).
+- Golden digests are stored as `tests/examples/golden.sha256` (the `sha256sum` format) instead of JSON: in JSON, `"…/report.credential.json": "<hex>"` looks like a credential assignment to the secret scanner. `tests/update_golden.py` rewrites the file after a deliberate change.
+- A source that is a symbolic link out of `src/` (or `fixtures/`) is not read; the error says so.
