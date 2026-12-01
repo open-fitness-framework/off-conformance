@@ -10,7 +10,9 @@ requires-python = ">=3.12"
 # Runtime dependencies (docs/stack.md): cryptography, rfc8785, jsonschema.
 # Each is added by the feature that first uses it.
 dependencies = [
+    "cryptography>=46",
     "jsonschema>=4.23",
+    "rfc8785>=0.1.4",
 ]
 
 [project.scripts]
