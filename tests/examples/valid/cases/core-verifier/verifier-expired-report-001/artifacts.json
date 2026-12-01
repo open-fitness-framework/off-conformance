@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9c62a6ab501bb61691b17552b798f733a6203f1d114499946ef83b976aba605a"
+      },
+      "path": "report.jws"
+    },
+    {
+      "id": "https://verifier.example/policies/default",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1c6a2712c607ee56e10260a642043b34cf48fd7bb200ccfb3e1d0ee510a217da"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}

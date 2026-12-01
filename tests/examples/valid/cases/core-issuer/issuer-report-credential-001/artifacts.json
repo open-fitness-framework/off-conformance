@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bcf75b74c79ee1b9e50e89d046db5f33feda3a9c26c7ff3cee0e09439f276a13"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://validator.example/keys/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bd8140be7b6db1063e3130295b8b273fee3df3e44d201a0ede6db26fbc900a38"
+      },
+      "path": "keys/TEST-ONLY-issuer-a.private.jwk.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "90cdf122d623a1969e91d58e53ad15b38695f30fb7222b8a6ab88d1c1f938745"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

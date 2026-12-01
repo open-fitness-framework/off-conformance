@@ -1,0 +1,80 @@
+{
+  "id": "evaluator-expired-report-001",
+  "title": "An expired report is excluded and the requirement stays UNKNOWN.",
+  "description": "The only report for the requirement has expired at evaluatedAt, so no admissible evidence remains.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "requiresDomainSupport": [
+    {
+      "id": "https://definitions.example/height",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a89c1b81844d15db996bb8a586bfd11f6bde1dc8393e36b2399d40a2173cd316"
+      }
+    }
+  ],
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/expired-report",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "983475bebef3a7381ce810cd45fe31f46904108c9b7c100e0ea341ce19401c36"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://evaluator.example/policies/default",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "1c6a2712c607ee56e10260a642043b34cf48fd7bb200ccfb3e1d0ee510a217da"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/height",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "a89c1b81844d15db996bb8a586bfd11f6bde1dc8393e36b2399d40a2173cd316"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": [],
+      "mustNotInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "height-completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://validator.example/reports/2026-0042",
+            "assertion": "a1",
+            "reasons": {
+              "mustInclude": [
+                "EXPIRED"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

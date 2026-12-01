@@ -1,0 +1,34 @@
+{
+  "id": "validator-profile-unknown-member-001",
+  "title": "Rejects a profile with a member the specification does not define.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/profiles/unknown-member",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0ca57bad05d2f2f9728c072537f1e3d66309d5010304325e79af0c9be94c8390"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_PROFILE",
+          "pointer": "/unexpected"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}
