@@ -74,3 +74,10 @@ No. A command-line check over files.
 - **`file` relative to the suite directory** | **Alternative:** relative to the case directory | **Trade-off:** longer lines, but two cases with the same id in different class directories stay distinguishable (AC-16) and paths can be opened directly (2026-12-01)
 - **Valid examples committed under `tests/examples/`, issuer key file written at test time** | **Alternative:** build all examples in code | **Trade-off:** the documentation examples are real files that pass `check`; no key material is committed (2026-12-01)
 - **Lone surrogates in strings are a finding (`json-lone-surrogate`)** | **Alternative:** accept them | **Trade-off:** one rule beyond the listed ones, needed because `case.json` must be valid under OFF §4.1 (I-JSON) for strict adapter parsers (2026-12-01)
+
+## Implementation
+- Built as planned: `schema/case.schema.json`, `schema/artifacts.schema.json`, `docs/case-format.md`, the modules `findings`, `strict_json`, `paths`, `schemas`, `case_rules`, `suite_check` and the subcommand `check`. 64 rules, listed in `docs/case-format.md` section 11.
+- The four per-class `inputs` definitions carry the rule `inputs`, so a missing input of the class is reported as `inputs` (AC-22); a member of another class's inputs is `unknown-member`.
+- `.github/scripts/run-checks` names the gate of the new check `cases` ("Suite check (off-conformance check)").
+- `docs/design-system.md`: the `specRefs` example and the evaluator report-accounting line follow the spec's decisions now (as stated in the check of #15).
+- The example suite's `report.jws` and issuer key file are placeholders written by the tests (`tests/helpers.py`); nothing key-like is committed.
