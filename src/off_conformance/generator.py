@@ -127,8 +127,16 @@ class _Builder:
             at_file, at, rule = missing
             if located.problem is PathProblem.UNREADABLE:
                 raise self.error(file, "", "unreadable", located.message)
-            detail = f" ({located.message})" if located.problem is PathProblem.LETTER_CASE else ""
-            raise self.error(at_file, at, rule, f"{file} does not exist{detail}")
+            if located.problem is PathProblem.OUTSIDE:
+                message = f"{file} resolves outside {base.name}/ (symbolic link); not read"
+            elif located.problem is PathProblem.NOT_A_FILE:
+                message = f"{file} is not a regular file"
+            else:
+                detail = (
+                    f" ({located.message})" if located.problem is PathProblem.LETTER_CASE else ""
+                )
+                message = f"{file} does not exist{detail}"
+            raise self.error(at_file, at, rule, message)
         try:
             return located.read_bytes()
         except OSError as error:

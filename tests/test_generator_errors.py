@@ -688,6 +688,28 @@ def test_fixture_source_without_fixtures_directory(tmp_path: Path) -> None:
     assert {error.rule for error in errors} == {"fixture-unknown"}
 
 
+def test_source_link_out_of_src_is_not_read(tmp_path: Path) -> None:
+    """Sources stay confined: a symbolic link out of src/ is not followed."""
+    root = tmp_path / "suite"
+    copy_sources(EXAMPLES, root)
+    (tmp_path / "outside.json").write_text("{}")
+    (root / CASE / "src" / "extra.json").symlink_to(tmp_path / "outside.json")
+    add(EXTRA)(root)
+    errors = generate_suite(root).errors
+    assert [(error.rule, error.message) for error in errors] == [
+        ("source-missing", f"{CASE}/src/extra.json resolves outside src/ (symbolic link); not read")
+    ]
+
+
+def test_source_that_is_a_directory(tmp_path: Path) -> None:
+    root = tmp_path / "suite"
+    copy_sources(EXAMPLES, root)
+    (root / CASE / "src" / "extra.json").mkdir()
+    add(EXTRA)(root)
+    errors = generate_suite(root).errors
+    assert [error.message for error in errors] == [f"{CASE}/src/extra.json is not a regular file"]
+
+
 def test_unreadable_source(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = tmp_path / "suite"
     copy_sources(EXAMPLES, root)
