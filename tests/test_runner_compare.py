@@ -486,6 +486,13 @@ def test_issuer_payload_must_equal_the_credential(suite: Suite) -> None:
     assert huge[0].startswith("the payload must have a JCS form; got no JCS form")
 
 
+def _flip_signature(jws: bytes) -> bytes:
+    """Change the first signature character (it carries six significant bits)."""
+    head, signature = jws.rsplit(b".", 1)
+    first = b"B" if signature[:1] == b"A" else b"A"
+    return head + b"." + first + signature[1:]
+
+
 @pytest.mark.parametrize(
     ("mutate", "message"),
     [
@@ -502,7 +509,7 @@ def test_issuer_payload_must_equal_the_credential(suite: Suite) -> None:
             "the header segment must be strict unpadded base64url (§8.1)",
         ),
         (
-            lambda jws: jws[:-1] + (b"A" if jws[-1:] != b"A" else b"B"),
+            _flip_signature,
             "the signature must verify with the public key of https://validator.example/keys/issuer-a",
         ),
         (
