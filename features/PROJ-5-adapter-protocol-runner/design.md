@@ -58,7 +58,7 @@ Nothing is stored except the report files.
 **Failure messages:** `FAIL <id> (§<first specRefs section>): <expectation>; got <actual>`. Harness failures use the same form, e.g. `harness failure: the adapter must exit 0; got exit code 3`.
 
 ## C) Tech Decisions
-- **No shell, own process group:** the adapter starts via `shlex.split` and `subprocess` without `shell=True` (AC-7). It runs in a new session, so a timeout kills the whole group with `SIGKILL`, children included (AC-9). After a normal exit any leftover children of the group are killed as well. POSIX only (as the CI).
+- **No shell, own process group:** the adapter starts via `shlex.split` and `subprocess` without `shell=True` (AC-7). It runs in a new session, so a timeout kills the whole group with `SIGKILL`, children included (AC-9). After a normal exit any leftover children of the group are killed as well. POSIX only (as the CI). A child that deliberately starts a session of its own leaves the group and is not reached; this cannot be prevented portably.
 - **stdout/stderr to temporary files, not pipes:** a child that inherits a pipe cannot block the runner; the files are read up to 64 KiB.
 - **Result file read with `O_NOFOLLOW`** after an `lstat` check: a symbolic link from the adapter is a harness failure and is never followed (EC-3). At most 16 MiB + 1 byte are read (EC-2).
 - **Strict JSON** with the existing reader (duplicates, `NaN`, BOM, invalid UTF-8 rejected); the JCS check compares the bytes with RFC 8785 of the parsed value.
