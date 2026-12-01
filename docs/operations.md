@@ -26,10 +26,13 @@ No environment runs on the factory server, so no capacity calculation is needed.
 
 **State:** none. No database, no volumes, no files written at runtime that outlive a run. `state` is empty and backup is disabled.
 
-Checked runtime behaviour:
-- `off-conformance generate` writes only into the repository working tree (case directories), and only files that are fully determined by committed sources (deterministic signing, keys derived from names). Deleting them loses nothing; they are regenerated.
-- `off-conformance run` writes reports only to the directory given with `--report-dir` and the adapter output to temporary files per case. It keeps nothing between runs.
+Checked runtime behaviour (from `docs/stack.md` and the specs PROJ-3 to PROJ-5):
+- `off-conformance generate` writes only into the repository working tree, inside the case directories (`case.json`, `artifacts.json`, signed reports, `keys/TEST-ONLY-<name>.private.jwk.json`, copies of shared fixtures), and only files that are fully determined by committed sources (deterministic signing, keys derived from names). Deleting the git-ignored outputs loses nothing; they are regenerated.
+- `off-conformance check` regenerates the suite in a temporary directory, which it removes, and writes nothing to the working tree (PROJ-4).
+- `off-conformance run` generates a fresh copy of the suite in a temporary directory, gives every adapter call its own copy of the case directory and its own temporary output directory, and writes reports (including per-case diagnostics under `cases/<id>/`) only to the directory given with `--report-dir`. Without `--report-dir` it writes no files. It keeps nothing between runs (PROJ-5).
+- `off-conformance coverage` (PROJ-12, no spec yet) is planned to read the suite and print or write a report and to keep nothing between runs; its spec must say so or add the state here.
 - The adapter under test is a separate program owned by its implementer.
+- Not state either: local caches (`.venv/`, the uv cache, `.mypy_cache/`, `.ruff_cache/`, `.pytest_cache/`, coverage files), the CI coverage report kept as a workflow artifact with GitHub's retention (PROJ-2), and the files of a GitHub Release, which are rebuilt from the tag (PROJ-13).
 
 - **Source of truth:** the GitHub repository. Released versions are immutable: a tag is never moved, and its GitHub Release archive is never replaced.
 - **Offline key copies:** none needed. There is no signing key for releases, and test keys are derived from their names (`docs/stack.md`).
@@ -53,6 +56,7 @@ Instead:
 - **Dependabot alerts and security updates:** vulnerable dependencies appear as alerts and PRs; version update PRs come from `.github/dependabot.yml` (PROJ-2).
 - **CI failures on `main`** notify the maintainers through GitHub.
 - **Secret scanning:** the organisation's managed workflow `tf-scan-for-secrets.yml` (gitleaks) runs on every push.
+- **Commit messages:** the organisation's managed workflow `tf-conventional-commits.yml` checks the commits of every pull request; `tf-autosquash.yml` squashes fixup commits on the comment `/autosquash`. Both are managed by the organisation and not changed in this repository.
 - **Security reports** come in through GitHub private vulnerability reporting (section 11).
 
 ## 6. Secrets
@@ -74,10 +78,18 @@ None. No Infisical project and no repository or environment secrets:
 | Reproducible fixtures | Deterministic ECDSA (RFC 6979) and name-derived keys; `off-conformance check` fails if regeneration changes any byte (from PROJ-3/PROJ-4) |
 | Immutable releases | Released cases never change. Corrections get new case ids and the old case gets `status: withdrawn`. Release tags cannot be moved or deleted (organisation ruleset, once Terraform covers this repository; section 11) |
 | Licensing | Apache-2.0 for code and schemas, CC-BY-SA-4.0 for cases and fixtures. `LICENSE-DATA` contains the attribution line to copy. The release archive carries both license files |
-| No network access | Neither the tooling nor the protocol needs the network. The adapter protocol forbids network access for adapters; JSON Schema validation runs with remote `$ref` loading off |
+| Material taken from the specification | The README of `off-specification` licenses examples, JSON Schemas and test vectors under Apache-2.0 and the specification text under the OFF variant of the W3C Document License, which allows using and adapting portions in software and its documentation. Cases that reuse examples (Appendix A, guides, PROJ-11) and the normative-statement inventory that quotes the text (PROJ-12) name the source and keep its attribution. The license files the README links (`LICENSE.md`, `LICENSE-CODE`) are not yet in `off-specification`; that is tracked there, not here |
+| No network access | Neither the tooling nor the protocol needs the network. The adapter protocol forbids network access for adapters; JSON Schema validation runs with remote `$ref` loading off. Artifact URIs in cases (`https://…`) are identifiers only and are resolved through `artifacts.json`, never fetched |
+| External services | None at runtime. Only for development, CI and release: GitHub (repository, Actions, Dependabot, Releases), PyPI for the locked dependencies (`uv sync --locked`, hashes in `uv.lock`) and the Python builds uv installs. Specification links (`specRefs`, `issue`) are references for humans and are not fetched |
+| Self-contained cases | A case directory holds everything an adapter needs; `artifacts.json` paths never leave it, and shared fixtures are copied in by `generate` (#2) |
+| Test keys and signed fixtures | Test keys are derived from their names and labelled `TEST-ONLY`; private key files and JWS are generated and git-ignored, never committed. No real key ever enters the repository. No scanner exceptions are needed |
+| Adapter protocol compatibility | The protocol is a versioned document (version 0 is the reading of #3; PROJ-5 publishes version 1 with `protocolVersion` in `info`). A breaking change gets a new protocol version and a "History" entry |
+| Case lifecycle | Only `active` cases count. `disputed` cases link a specification issue and are reported separately without counting as failures; `withdrawn` cases stay in the suite with a reason |
+| Independent use | A second implementation must be able to run the suite using only this repository's documentation (case format, adapter protocol, README) |
+| Distribution | Git tags and GitHub Releases only; no package index (PyPI is a non-goal in the PRD) |
 | Supply chain | Three runtime dependencies (`docs/stack.md`), locked in `uv.lock`; Dependabot for uv and Actions (PROJ-2); GitHub Actions pinned to commit SHAs (PROJ-2); `CODEOWNERS` requires owner review for `.github/`, `.factory/`, `pyproject.toml` and `uv.lock`; build provenance attestation for the release archive (PROJ-13) |
 | Python versions | Minimum 3.12 (`requires-python`), tested on 3.12 and the newest stable release in CI (PROJ-2) |
-| Quality gates | ruff (format, lint), mypy strict, pytest with ≥ 90 % line coverage, actionlint, `off-conformance check`. The same checks run in `factory-verify` (`.factory/setup.json`) and in CI (PROJ-2) |
+| Quality gates | ruff (format, lint), mypy strict, pytest with ≥ 90 % line coverage, actionlint (from PROJ-2), `off-conformance check` (from PROJ-3). The same checks run in `factory-verify` (`.factory/setup.json`) and in CI (PROJ-2); each check enters `.factory/setup.json` with the feature that adds it |
 | Data protection | No personal data. All fixtures are synthetic |
 | Availability target, retention, data location | None: no service, no data |
 | Spec tracking | The suite tracks `0.3-draft`. Ambiguities go as issues to `open-fitness-framework/off-specification`; the affected case is marked `disputed` and links the issue |
@@ -112,3 +124,21 @@ None. No Infisical project and no repository or environment secrets:
 - [ ] Tag protection: tags `0.3-draft.*` cannot be moved or deleted
 - [ ] Before PROJ-13: GitHub environment `release` (required reviewer: you, tags only)
 - [ ] Add `SECURITY.md` (supported versions, report through GitHub private vulnerability reporting)
+
+## 12. Check by the factory
+
+- **Date:** 2026-12-01 (PROJ-1, issue #9)
+- **Result:** no contradiction to "not deployed as a service" and no new deviation. Gaps closed in this document: runtime behaviour of `check`, `run` and `coverage` in section 3, the managed commit workflows in section 5, and eight operational requirements that had no row in section 8. No question for the project owner was needed.
+- **Basis:** briefing, PRD, accepted proposals #2 and #3, `docs/stack.md`, `docs/design-system.md`, the specs PROJ-2 to PROJ-5, `.factory/setup.json`, `.gitignore`, `.github/`, `pyproject.toml` and the code, against the factory's operations conventions and the deviations in section 9.
+- **Code:** only the skeleton exists (`off_conformance` with the `--version` entry point, no subcommands). The check of runtime behaviour therefore relies on `docs/stack.md` and the specs PROJ-3 to PROJ-5.
+
+| Checked item | Finding |
+|---|---|
+| State | None. `generate` writes reproducible files into case directories; `check` and `run` work in temporary directories; reports go only to `--report-dir`. Caches, CI artifacts and release files are not state (section 3) |
+| External dependencies | No network code in the tooling (only `argparse` and the standard library so far; no runtime dependency yet). GitHub, PyPI and uv's Python builds are used only for development, CI and release (section 8, "External services") |
+| Operational requirements | Independence from `off-core`, reproducible fixtures, immutable releases, licensing, supply chain and spec tracking were already mapped. Added: material taken from the specification, external services, self-contained cases, test keys and signed fixtures, adapter protocol compatibility, case lifecycle, independent use, distribution (section 8) |
+| Briefing against #2, #3 and the PRD | The briefing's committed JWS and committed test-only private keys (principle 4, section 4.5), its JOSE library option (`joserfc`), its open license question and its extra-codes question are superseded by #2, #3, the PRD and `docs/stack.md`. No open contradiction |
+| Deviations | The seven deviations in section 9 still hold. `actionlint` passes today on the managed `tf-*.yml` workflows, so the check `workflows` from PROJ-2 does not need to touch them |
+| Secrets | None needed. No secret value, private key, PEM block, JWK with `d` or JWS in the repository; `.gitignore` reserves the generated outputs for PROJ-4 |
+| `docs/stack.md` against `.factory/setup.json` | Consistent: install `uv sync --locked`; checks ruff format, ruff check, mypy strict, pytest with coverage. `actionlint` (PROJ-2) and `off-conformance check` (PROJ-3) come with the features that add them |
+| Specification license | `off-specification` licenses examples and test vectors under Apache-2.0 and its text under an adapted W3C Document License (its README), which answers the briefing's open point. Its README links `LICENSE.md` and `LICENSE-CODE`, which are not yet in that repository |
