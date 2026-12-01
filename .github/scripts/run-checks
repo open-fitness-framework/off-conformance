@@ -47,7 +47,7 @@ gates() {
 # details <log>: the lines that explain a failure, without the full log.
 details() {
   local log=$1 lines
-  lines=$(grep -E '^Would reformat:|^[^ ]+\.pyi?:[0-9]+(:[0-9]+)?: |^-->|^ *--> |^[A-Z]+[0-9]+ |^(FAILED|ERROR) |^=+ .*(failed|errors?|passed)|FAIL Required test coverage|^TOTAL |\.ya?ml:[0-9]+:[0-9]+:|^In \.github/scripts/|checksum mismatch|^Found [0-9]+ error' "$log" \
+  lines=$(grep -E '^Would reformat:|^unformatted:|files? would be reformatted|^[^ ]+\.pyi?:[0-9]+(:[0-9]+)?: |^-->|^ *--> |^[A-Z]+[0-9]+ |^(FAILED|ERROR) |^=+ .*(failed|errors?|passed)|FAIL Required test coverage|^TOTAL |\.ya?ml:[0-9]+:[0-9]+:|^In \.github/scripts/|checksum mismatch|^Found [0-9]+ error' "$log" \
     | head -n 40)
   [ -n "$lines" ] || lines=$(tail -n 25 "$log")
   printf '%s\n' "$lines"

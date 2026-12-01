@@ -89,7 +89,7 @@ None. No Infisical project and no repository or environment secrets:
 | Distribution | Git tags and GitHub Releases only; no package index (PyPI is a non-goal in the PRD) |
 | Supply chain | Three runtime dependencies (`docs/stack.md`), locked in `uv.lock`; Dependabot for uv and Actions (PROJ-2); GitHub Actions pinned to commit SHAs (PROJ-2); `CODEOWNERS` requires owner review for `.github/`, `.factory/`, `pyproject.toml` and `uv.lock`; build provenance attestation for the release archive (PROJ-13) |
 | Python versions | Minimum 3.12 (`requires-python`), tested on 3.12 and the newest stable release in CI (PROJ-2) |
-| Quality gates | ruff (format, lint), mypy strict, pytest with ≥ 90 % line coverage, actionlint (from PROJ-2), `off-conformance check` (from PROJ-3). The same checks run in `factory-verify` (`.factory/setup.json`) and in CI (PROJ-2); each check enters `.factory/setup.json` with the feature that adds it |
+| Quality gates | ruff (format, lint), mypy strict, pytest with ≥ 90 % line coverage, actionlint with shellcheck (from PROJ-2, pinned and checksum-verified in `.github/scripts/actionlint`), `off-conformance check` (from PROJ-3). The same checks run in `factory-verify` (`.factory/setup.json`) and in CI (PROJ-2, `.github/scripts/run-checks` reads `.factory/setup.json`); each check enters `.factory/setup.json` with the feature that adds it |
 | Data protection | No personal data. All fixtures are synthetic |
 | Availability target, retention, data location | None: no service, no data |
 | Spec tracking | The suite tracks `0.3-draft`. Ambiguities go as issues to `open-fitness-framework/off-specification`; the affected case is marked `disputed` and links the issue |
