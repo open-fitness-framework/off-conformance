@@ -1,2 +1,7 @@
 * text=auto eol=lf
-# Case inputs that test byte-level details are added here as binary by the features that create them.
+# Cases and fixtures are byte-exact: their digests pin the bytes on disk, so Git never
+# normalises them (docs/generator.md). The same holds for the example suites of the tests.
+cases/** -text
+fixtures/** -text
+tests/examples/**/cases/** -text
+tests/examples/**/fixtures/** -text

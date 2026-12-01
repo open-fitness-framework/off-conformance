@@ -1,16 +1,20 @@
 """Command-line entry point ``off-conformance``.
 
 Subcommands are added by the features that implement them (docs/stack.md, features/INDEX.md):
-``check`` validates the suite itself (PROJ-3, docs/case-format.md).
+``check`` validates the suite itself (PROJ-3, docs/case-format.md, extended by PROJ-4);
+``generate`` builds every derived file of the cases from their sources (PROJ-4,
+docs/generator.md).
 """
 
 import argparse
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import NoReturn
 
 from off_conformance._version import SPEC_VERSION, TOOL_VERSION
+from off_conformance.findings import printable
+from off_conformance.generator import GenerateResult, OutDirError, generate_suite
 from off_conformance.suite_check import CLASSES, CheckResult, UnknownCaseError, check_suite
 
 EXIT_OK = 0
@@ -35,9 +39,11 @@ def build_parser() -> argparse.ArgumentParser:
         "check",
         help="check the format of every case in the suite",
         description=(
-            "Check case.json and artifacts.json of every case under <suite dir>/cases against "
-            "the case format (docs/case-format.md). Prints every finding, one per line, and "
-            "exits 1 if there is any; exits 0 with the number of cases per class otherwise."
+            "Regenerate every case under <suite dir>/cases in a temporary directory, compare it "
+            "with the working tree, and check case.json and artifacts.json against the case "
+            "format (docs/case-format.md, docs/generator.md). Writes nothing. Prints every "
+            "finding, one per line, and exits 1 if there is any; exits 0 with the number of "
+            "cases per class otherwise."
         ),
     )
     check.add_argument(
@@ -55,7 +61,41 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="<id>",
         help="check only this case (repeatable); suite-wide rules still consider every case",
     )
-    check.set_defaults(usage=check.format_usage())
+    check.set_defaults(usage=check.format_usage(), handler=_check)
+    generate = commands.add_parser(
+        "generate",
+        help="build every derived file of the cases from their sources",
+        description=(
+            "Build case.json, artifacts.json, digests, test keys, signed reports and copies of "
+            "shared fixtures of every case under <suite dir>/cases from src/manifest.json "
+            "(docs/generator.md). Files that are neither under src/ nor outputs are removed. "
+            "Exits 1 if a case has an error; that case is not written."
+        ),
+    )
+    generate.add_argument(
+        "suite",
+        nargs="?",
+        default=".",
+        metavar="<suite dir>",
+        help="directory that contains cases/ and fixtures/ (default: the current directory)",
+    )
+    generate.add_argument(
+        "--case",
+        action="append",
+        default=[],
+        dest="cases",
+        metavar="<id>",
+        help="build only this case (repeatable)",
+    )
+    generate.add_argument(
+        "--out",
+        metavar="<dir>",
+        help=(
+            "write a complete generated copy of the suite to this new or empty directory "
+            "instead of generating in place"
+        ),
+    )
+    generate.set_defaults(usage=generate.format_usage(), handler=_generate)
     return parser
 
 
@@ -80,15 +120,16 @@ def _report(result: CheckResult) -> int:
     return EXIT_OK
 
 
+def _usage_error(args: argparse.Namespace, message: str) -> int:
+    print(args.usage, end="", file=sys.stderr)
+    print(f"off-conformance {args.command}: error: {message}", file=sys.stderr)
+    return EXIT_USAGE
+
+
 def _check(args: argparse.Namespace) -> int:
     suite = Path(args.suite)
     if not suite.is_dir():
-        print(args.usage, end="", file=sys.stderr)
-        print(
-            f"off-conformance check: error: suite directory {args.suite!r} does not exist",
-            file=sys.stderr,
-        )
-        return EXIT_USAGE
+        return _usage_error(args, f"suite directory {args.suite!r} does not exist")
     try:
         result = check_suite(suite, tuple(args.cases))
     except UnknownCaseError as error:
@@ -107,6 +148,63 @@ def _check(args: argparse.Namespace) -> int:
     return _report(result)
 
 
+def _files(count: int) -> str:
+    return f"{count} file" if count == 1 else f"{count} files"
+
+
+def _generate_line(built: int, failed: int, written: int, removed: int) -> str:
+    noun = "case" if built == 1 else "cases"
+    line = f"{built} {noun} built, {_files(written)} written, {_files(removed)} removed"
+    if failed:
+        line += f", {failed} {'case' if failed == 1 else 'cases'} with errors"
+    return line
+
+
+def _report_generate(result: GenerateResult, out: str | None) -> int:
+    for error in result.errors:
+        print(error.line())
+    for path in result.removed:
+        print(printable(f"removed {path}"))
+    for cls in CLASSES:
+        item = result.summary[cls]
+        print(f"{cls}: {_generate_line(item.built, item.failed, item.written, item.removed)}")
+    print(
+        _generate_line(
+            result.total("built"),
+            result.total("failed"),
+            result.total("written"),
+            result.total("removed"),
+        )
+    )
+    if out is not None:
+        print(printable(f"generated copy of the suite in {out}"))
+    if result.errors:
+        noun = "error" if len(result.errors) == 1 else "errors"
+        print(f"off-conformance generate: {len(result.errors)} {noun}", file=sys.stderr)
+        return EXIT_FINDINGS
+    return EXIT_OK
+
+
+def _generate(args: argparse.Namespace) -> int:
+    suite = Path(args.suite)
+    if not suite.is_dir():
+        return _usage_error(args, f"suite directory {args.suite!r} does not exist")
+    out = None if args.out is None else Path(args.out)
+    try:
+        result = generate_suite(suite, tuple(args.cases), out)
+    except UnknownCaseError as error:
+        return _usage_error(args, f"no such case: {', '.join(error.names)}")
+    except OutDirError as error:
+        return _usage_error(args, str(error))
+    except Exception as error:
+        print(
+            f"off-conformance generate: internal error: {type(error).__name__}: {error}",
+            file=sys.stderr,
+        )
+        return EXIT_INTERNAL
+    return _report_generate(result, args.out)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     """Parse ``argv`` and run the selected command; return the process exit code."""
     parser = build_parser()
@@ -115,7 +213,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         parser.print_usage(sys.stderr)
         print("off-conformance: error: no command given", file=sys.stderr)
         return EXIT_USAGE
-    return _check(args)
+    handler: Callable[[argparse.Namespace], int] = args.handler
+    return handler(args)
 
 
 def run() -> NoReturn:
