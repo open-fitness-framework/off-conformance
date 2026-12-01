@@ -8,6 +8,7 @@
     "lint": "uv run --locked ruff check",
     "typecheck": "uv run --locked mypy",
     "test": "uv run --locked pytest",
-    "workflows": ".github/scripts/actionlint"
+    "workflows": ".github/scripts/actionlint",
+    "cases": "uv run --locked off-conformance check"
   }
 }
