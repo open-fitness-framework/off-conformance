@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/verify-result.schema.json",
+  "title": "Result of the adapter command verify",
+  "description": "Whether a report credential is accepted, with the specification's reason codes (docs/adapter-protocol.md, section 6.2). Members the protocol does not define are allowed and listed for information.",
+  "type": "object",
+  "required": [
+    "accepted"
+  ],
+  "properties": {
+    "accepted": {
+      "type": "boolean"
+    },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "details": {
+      "description": "Implementation codes for diagnosis; never compared.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "pointer": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "accepted": {
+        "const": false
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "reasons"
+    ]
+  }
+}

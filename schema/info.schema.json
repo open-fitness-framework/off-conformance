@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/info.schema.json",
+  "title": "Result of the adapter command info",
+  "description": "What an adapter supports (docs/adapter-protocol.md, section 6.5). Members the protocol does not define are allowed; the runner ignores them and lists them for information.",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "specVersion",
+    "classes",
+    "supportedDefinitions",
+    "genericSupport",
+    "extensions"
+  ],
+  "properties": {
+    "protocolVersion": {
+      "description": "Protocol version the adapter implements; absent means version 0.",
+      "type": "integer",
+      "minimum": 0
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "specVersion": {
+      "type": "string"
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportedDefinitions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifactRef"
+      }
+    },
+    "genericSupport": {
+      "enum": [
+        "case-declared",
+        "none"
+      ]
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "artifactRef": {
+      "description": "ArtifactRef (OFF §4.3): id and digest.",
+      "type": "object",
+      "required": [
+        "id",
+        "digest"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

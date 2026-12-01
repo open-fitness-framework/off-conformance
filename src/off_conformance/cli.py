@@ -3,7 +3,8 @@
 Subcommands are added by the features that implement them (docs/stack.md, features/INDEX.md):
 ``check`` validates the suite itself (PROJ-3, docs/case-format.md, extended by PROJ-4);
 ``generate`` builds every derived file of the cases from their sources (PROJ-4,
-docs/generator.md).
+docs/generator.md); ``run`` runs the suite against an adapter (PROJ-5,
+docs/adapter-protocol.md).
 """
 
 import argparse
@@ -13,8 +14,11 @@ from pathlib import Path
 from typing import NoReturn
 
 from off_conformance._version import SPEC_VERSION, TOOL_VERSION
+from off_conformance.adapter import InterruptedRunError, split_command
 from off_conformance.findings import printable
 from off_conformance.generator import GenerateResult, OutDirError, generate_suite
+from off_conformance.reports import stdout_lines, write_reports
+from off_conformance.runner import DEFAULT_TIMEOUT, Options, RunError, Runner
 from off_conformance.suite_check import CLASSES, CheckResult, UnknownCaseError, check_suite
 
 EXIT_OK = 0
@@ -96,7 +100,72 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     generate.set_defaults(usage=generate.format_usage(), handler=_generate)
+    _add_run(commands)
     return parser
+
+
+def _add_run(commands: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
+    run = commands.add_parser(
+        "run",
+        help="run the suite against an adapter and report per case",
+        description=(
+            "Check the suite, generate it into a temporary directory, ask the adapter for info "
+            "and call it once per selected case (docs/adapter-protocol.md). Prints one line per "
+            "class and a total line; progress goes to stderr. Exit 0: every selected active "
+            "case passed; 1: an active case failed or had a harness failure; 2: usage error, "
+            "invalid suite, unusable info, incompatible protocol or nothing to run; 3: internal "
+            "error or interruption."
+        ),
+    )
+    run.add_argument(
+        "suite",
+        nargs="?",
+        default=".",
+        metavar="<suite dir>",
+        help="directory that contains cases/ and fixtures/ (default: the current directory)",
+    )
+    run.add_argument(
+        "--adapter",
+        required=True,
+        metavar="<command>",
+        help="adapter command, split into arguments by POSIX shell rules (never run by a shell)",
+    )
+    run.add_argument(
+        "--class",
+        action="append",
+        default=[],
+        dest="classes",
+        metavar="<class>",
+        help=f"run only cases of this class (repeatable): {', '.join(CLASSES)}",
+    )
+    run.add_argument(
+        "--case",
+        action="append",
+        default=[],
+        dest="cases",
+        metavar="<id>",
+        help="run only this case (repeatable)",
+    )
+    run.add_argument(
+        "--report-dir",
+        metavar="<dir>",
+        help="write summary.json, junit.xml, report-<class>.txt and diagnostics here",
+    )
+    run.add_argument(
+        "--timeout",
+        type=float,
+        default=DEFAULT_TIMEOUT,
+        metavar="<seconds>",
+        help=f"time limit per adapter process (default: {DEFAULT_TIMEOUT:g})",
+    )
+    run.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        metavar="<n>",
+        help="number of adapter calls running at the same time (default: 1)",
+    )
+    run.set_defaults(usage=run.format_usage(), handler=_run)
 
 
 def _plural(count: int) -> str:
@@ -203,6 +272,70 @@ def _generate(args: argparse.Namespace) -> int:
         )
         return EXIT_INTERNAL
     return _report_generate(result, args.out)
+
+
+def _report_dir_problem(suite: Path, report_dir: Path) -> str | None:
+    resolved = report_dir.resolve()
+    root = suite.resolve()
+    if resolved == root:
+        return "--report-dir must not be the suite directory"
+    for name in ("cases", "fixtures", "schema"):
+        if resolved.is_relative_to(root / name):
+            return f"--report-dir must not lie inside the suite's {name}/"
+    return None
+
+
+def _run_options(args: argparse.Namespace) -> Options | str:
+    suite = Path(args.suite)
+    if not suite.is_dir():
+        return f"suite directory {args.suite!r} does not exist"
+    try:
+        adapter = split_command(args.adapter)
+    except ValueError as error:
+        return f"--adapter: {error}"
+    if not args.timeout > 0:
+        return "--timeout must be a positive number of seconds"
+    if args.jobs < 1:
+        return "--jobs must be at least 1"
+    if args.report_dir is not None:
+        problem = _report_dir_problem(suite, Path(args.report_dir))
+        if problem is not None:
+            return problem
+    return Options(adapter, suite, tuple(args.classes), tuple(args.cases), args.timeout, args.jobs)
+
+
+def _run(args: argparse.Namespace) -> int:
+    options = _run_options(args)
+    if isinstance(options, str):
+        return _usage_error(args, options)
+    runner = Runner(options)
+    try:
+        result = runner.run()
+        if args.report_dir is not None:
+            write_reports(Path(args.report_dir), result)
+    except RunError as error:
+        for finding in error.findings:
+            print(finding.line(), file=sys.stderr)
+        print(f"off-conformance run: error: {error.message}", file=sys.stderr)
+        return EXIT_USAGE
+    except (KeyboardInterrupt, InterruptedRunError):
+        runner.interrupt()
+        print(
+            "off-conformance run: interrupted; adapter processes were terminated and no "
+            "reports were written",
+            file=sys.stderr,
+        )
+        return EXIT_INTERNAL
+    except Exception as error:
+        runner.interrupt()
+        print(
+            f"off-conformance run: internal error: {type(error).__name__}: {error}",
+            file=sys.stderr,
+        )
+        return EXIT_INTERNAL
+    for line in stdout_lines(result):
+        print(line)
+    return result.exit_code
 
 
 def main(argv: Sequence[str] | None = None) -> int:

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/validate-result.schema.json",
+  "title": "Result of the adapter command validate",
+  "description": "Whether an OFF object is valid, with the specification's error codes (docs/adapter-protocol.md, section 6.3). Members the protocol does not define are allowed and listed for information.",
+  "type": "object",
+  "required": [
+    "valid"
+  ],
+  "properties": {
+    "valid": {
+      "type": "boolean"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "pointer": {
+            "description": "JSON Pointer of the offending member or value.",
+            "type": "string"
+          },
+          "detail": {
+            "description": "Implementation code for diagnosis; never compared.",
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "valid": {
+        "const": false
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "errors"
+    ]
+  }
+}
