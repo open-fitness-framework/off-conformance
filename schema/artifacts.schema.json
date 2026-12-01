@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/artifacts.schema.json",
+  "title": "OFF conformance artifact index (artifacts.json)",
+  "description": "The artifact index of a case (accepted proposal #2): for every artifact its id, the digest of its bytes and its path inside the case directory. See docs/case-format.md.",
+  "type": "object",
+  "required": [
+    "artifacts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id",
+        "digest",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Absolute URI of the artifact.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
+          "x-rule": "index-id",
+          "x-message": "must be an absolute URI"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "path": {
+          "description": "Relative path with / separators inside the case directory: no '.', '..' or empty segments, no backslash, no colon.",
+          "type": "string",
+          "x-rule": "index-path"
+        }
+      }
+    },
+    "digest": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "additionalProperties": false,
+      "x-rule": "digest",
+      "properties": {
+        "algorithm": {
+          "const": "sha-256",
+          "x-rule": "digest",
+          "x-message": "algorithm must be \"sha-256\""
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-rule": "digest",
+          "x-message": "must be 64 lower-case hexadecimal characters"
+        }
+      }
+    }
+  }
+}

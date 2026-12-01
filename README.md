@@ -28,7 +28,10 @@ The tooling is Python ≥ 3.12, managed with [uv](https://docs.astral.sh/uv/):
 uv sync --locked
 uv run off-conformance --version
 uv run pytest
+uv run off-conformance check        # validate every case under cases/
 ```
+
+The case format (`case.json`, `artifacts.json`, the comparison rules and the rules of `off-conformance check`) is documented in [`docs/case-format.md`](docs/case-format.md), with JSON Schemas in [`schema/`](schema/).
 
 All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventions in [`docs/stack.md`](docs/stack.md). `.github/scripts/run-checks` runs all of them and prints a summary, exactly as CI (`.github/workflows/ci.yml`) does on Python 3.12 and the newest stable CPython release. The `workflows` check (`.github/scripts/actionlint`) downloads pinned, checksum-verified versions of actionlint and shellcheck on first use.
 

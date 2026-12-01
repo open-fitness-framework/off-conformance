@@ -14,7 +14,7 @@
 - **Layout:** `cases/<class>/<id>/case.json`, plus the case's inputs. `<class>` is `core-evaluator`, `core-verifier`, `core-validator` or `core-issuer`.
 - **Ids:** `<class without "core-">-<topic>-<nnn>`, lower case with hyphens, e.g. `verifier-alg-none-001`, `evaluator-15-1-row-07-001`. Ids are immutable once released. A correction gets a new id; the old case gets `status: withdrawn`.
 - **Status:** `active`, `disputed` (links the specification issue) or `withdrawn` (names the replacing case).
-- **`specRefs`:** every case cites at least one section (`"§8.1"`) and, where one exists, the Section 15.1 row.
+- **`specRefs`:** every case cites at least one section (`{"section": "8.1"}`) and, where one exists, the Section 15.1 row (`{"section": "15.1", "row": "<Case and scope text>"}`). The exact format is in `docs/case-format.md`.
 - **`title`:** one sentence that says what is tested, not how ("Rejects a report whose protected header has `alg` `none`").
 - **Inputs:** as accepted in #3: `inputs` per command, every `ArtifactRef` (`id` + `digest`) refers to an entry of the case's `artifacts.json` (#2). Cases are self-contained: index paths never leave the case directory.
 
@@ -22,7 +22,7 @@
 
 - **Codes:** `mustInclude` lists codes that have to appear; a missing one fails the case. `mustNotInclude` (optional) lists codes that must not appear. Any other code is allowed and reported as "additional codes" for information. This applies to requirement reason codes, evaluation error codes, verifier reasons and validator error codes alike.
 - **Accept and valid outcomes:** for verifier and validator cases that expect `accepted: true` / `valid: true`, any reported rejection reason or error code fails the case.
-- **Evaluator cases** compare what the specification fixes: `evaluationStatus`, `result`, per requirement `outcome`, reason codes, accepted trace entries as a set, excluded trace entries with their codes, and accounting of every input report. They never compare decision `id`, `decidedAt`, the evaluator identity or free-text `limitations`.
+- **Evaluator cases** compare what the specification fixes: `evaluationStatus`, `result`, per requirement `outcome`, reason codes, accepted trace entries as a set, excluded trace entries with their codes. There is no expectation for the accounting of input reports, because the `FitnessDecision` has no place for it (open question of PROJ-3). They never compare decision `id`, `decidedAt`, the evaluator identity or free-text `limitations`.
 - **Validator cases** compare `code` and, where the case says so, `pointer`. Implementation `detail` / `details` codes are never compared (#3).
 
 ## Committed files

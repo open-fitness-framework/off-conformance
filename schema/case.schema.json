@@ -1,0 +1,949 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/case.schema.json",
+  "title": "OFF conformance case (case.json)",
+  "description": "A conformance case of the OFF conformance suite: metadata, adapter inputs and the expected result. See docs/case-format.md. Annotations x-rule and x-message name the rule of off-conformance check.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "class",
+    "specRefs",
+    "extensions",
+    "status",
+    "inputs",
+    "expected"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/caseId"
+    },
+    "title": {
+      "description": "One sentence, 1-200 characters.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "x-rule": "title"
+    },
+    "description": {
+      "type": "string"
+    },
+    "class": {
+      "enum": [
+        "core-evaluator",
+        "core-verifier",
+        "core-validator",
+        "core-issuer"
+      ],
+      "x-rule": "class-value"
+    },
+    "specRefs": {
+      "type": "array",
+      "minItems": 1,
+      "x-rule": "spec-refs",
+      "items": {
+        "$ref": "#/$defs/specRef"
+      }
+    },
+    "extensions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/absoluteUri"
+      },
+      "allOf": [
+        {
+          "maxItems": 0,
+          "x-rule": "extensions-core",
+          "x-message": "must be [] in a core case"
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "disputed",
+        "withdrawn"
+      ],
+      "x-rule": "status-value"
+    },
+    "issue": {
+      "type": "string",
+      "pattern": "^https://github\\.com/open-fitness-framework/off-specification/issues/[1-9][0-9]*$",
+      "x-rule": "status-issue",
+      "x-message": "must be a URL https://github.com/open-fitness-framework/off-specification/issues/<n>"
+    },
+    "withdrawnReason": {
+      "type": "string",
+      "minLength": 1,
+      "x-rule": "status-withdrawn-reason"
+    },
+    "replacedBy": {
+      "$ref": "#/$defs/caseId"
+    },
+    "requiresDomainSupport": {
+      "$ref": "#/$defs/artifactRefs"
+    },
+    "inputs": {
+      "type": "object",
+      "x-rule": "inputs"
+    },
+    "expected": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "disputed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "issue"
+        ],
+        "x-rule": "status-issue",
+        "x-message": "\"issue\" is required when status is \"disputed\""
+      },
+      "else": {
+        "properties": {
+          "issue": {
+            "x-rule": "status-issue",
+            "x-message": "\"issue\" is only allowed when status is \"disputed\"",
+            "not": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "withdrawn"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "withdrawnReason"
+        ],
+        "x-rule": "status-withdrawn-reason",
+        "x-message": "\"withdrawnReason\" is required when status is \"withdrawn\""
+      },
+      "else": {
+        "properties": {
+          "withdrawnReason": {
+            "x-rule": "status-withdrawn-reason",
+            "x-message": "\"withdrawnReason\" is only allowed when status is \"withdrawn\"",
+            "not": {}
+          },
+          "replacedBy": {
+            "x-rule": "status-replaced-by",
+            "x-message": "\"replacedBy\" is only allowed when status is \"withdrawn\"",
+            "not": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "core-evaluator"
+          }
+        },
+        "required": [
+          "class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^evaluator-",
+            "x-rule": "id-class-prefix",
+            "x-message": "the id prefix must be \"evaluator\" for class \"core-evaluator\""
+          },
+          "inputs": {
+            "$ref": "#/$defs/evaluatorInputs"
+          },
+          "expected": {
+            "$ref": "#/$defs/evaluatorExpected"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "core-verifier"
+          }
+        },
+        "required": [
+          "class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^verifier-",
+            "x-rule": "id-class-prefix",
+            "x-message": "the id prefix must be \"verifier\" for class \"core-verifier\""
+          },
+          "inputs": {
+            "$ref": "#/$defs/verifierInputs"
+          },
+          "expected": {
+            "$ref": "#/$defs/verifierExpected"
+          },
+          "requiresDomainSupport": {
+            "x-rule": "domain-support-class",
+            "x-message": "\"requiresDomainSupport\" is only allowed in core-evaluator cases",
+            "not": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "core-validator"
+          }
+        },
+        "required": [
+          "class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^validator-",
+            "x-rule": "id-class-prefix",
+            "x-message": "the id prefix must be \"validator\" for class \"core-validator\""
+          },
+          "inputs": {
+            "$ref": "#/$defs/validatorInputs"
+          },
+          "expected": {
+            "$ref": "#/$defs/validatorExpected"
+          },
+          "requiresDomainSupport": {
+            "x-rule": "domain-support-class",
+            "x-message": "\"requiresDomainSupport\" is only allowed in core-evaluator cases",
+            "not": {}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "class": {
+            "const": "core-issuer"
+          }
+        },
+        "required": [
+          "class"
+        ]
+      },
+      "then": {
+        "properties": {
+          "id": {
+            "pattern": "^issuer-",
+            "x-rule": "id-class-prefix",
+            "x-message": "the id prefix must be \"issuer\" for class \"core-issuer\""
+          },
+          "inputs": {
+            "$ref": "#/$defs/issuerInputs"
+          },
+          "expected": {
+            "$ref": "#/$defs/issuerExpected"
+          },
+          "requiresDomainSupport": {
+            "x-rule": "domain-support-class",
+            "x-message": "\"requiresDomainSupport\" is only allowed in core-evaluator cases",
+            "not": {}
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "caseId": {
+      "description": "<evaluator|verifier|validator|issuer>-<topic>-<nnn>: lower-case letters, digits and single hyphens, three-digit number at the end.",
+      "type": "string",
+      "pattern": "^(evaluator|verifier|validator|issuer)-[a-z0-9]+(-[a-z0-9]+)*-[0-9]{3}$",
+      "x-rule": "id-pattern",
+      "x-message": "must be <evaluator|verifier|validator|issuer>-<topic>-<nnn> (lower-case letters, digits, single hyphens)"
+    },
+    "absoluteUri": {
+      "description": "An absolute URI (scheme, colon, no whitespace).",
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
+      "x-rule": "absolute-uri",
+      "x-message": "must be an absolute URI"
+    },
+    "specRef": {
+      "type": "object",
+      "required": [
+        "section"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "section": {
+          "description": "Section number of the OFF specification, e.g. 8.1.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "x-rule": "spec-ref-section",
+          "x-message": "must be a section number of the form <n>[.<n>...], e.g. \"8.1\""
+        },
+        "row": {
+          "description": "The 'Case and scope' text of a Section 15.1 row, exactly as in the specification table.",
+          "type": "string",
+          "minLength": 1,
+          "x-rule": "spec-ref-row"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "row"
+            ]
+          },
+          "then": {
+            "properties": {
+              "section": {
+                "const": "15.1",
+                "x-rule": "spec-ref-row",
+                "x-message": "\"row\" is only allowed with section \"15.1\""
+              }
+            }
+          }
+        }
+      ]
+    },
+    "digest": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "additionalProperties": false,
+      "x-rule": "digest",
+      "properties": {
+        "algorithm": {
+          "const": "sha-256",
+          "x-rule": "digest",
+          "x-message": "algorithm must be \"sha-256\""
+        },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-rule": "digest",
+          "x-message": "must be 64 lower-case hexadecimal characters"
+        }
+      }
+    },
+    "artifactRef": {
+      "description": "ArtifactRef (OFF §4.3): the id of an artifact and the digest of its bytes; resolves to an entry of the case's artifact index.",
+      "type": "object",
+      "required": [
+        "id",
+        "digest"
+      ],
+      "additionalProperties": false,
+      "x-rule": "artifact-ref",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/absoluteUri"
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifactRef"
+      }
+    },
+    "code": {
+      "description": "A code of the core code families of OFF §11.",
+      "enum": [
+        "INVALID_REQUEST",
+        "INVALID_PROFILE",
+        "POLICY_UNAVAILABLE",
+        "UNSUPPORTED_EXTENSION",
+        "RESOURCE_LIMIT",
+        "INVALID_SIGNATURE",
+        "UNTRUSTED_ISSUER",
+        "UNAUTHORIZED_DEFINITION",
+        "REPORT_ID_EQUIVOCATION",
+        "SUBJECT_MISMATCH",
+        "SCOPE_MISMATCH",
+        "DEFINITION_MISMATCH",
+        "PARAMETERS_MISMATCH",
+        "METHOD_NOT_ALLOWED",
+        "UNSUPPORTED_DEFINITION",
+        "INVALID_TIME",
+        "NOT_YET_VALID",
+        "EXPIRED",
+        "STALE_ASSESSMENT",
+        "EXECUTION_ERROR",
+        "INCONCLUSIVE",
+        "NOT_EXECUTED",
+        "INAPPLICABLE",
+        "INVALID_VALUE",
+        "UNIT_MISMATCH",
+        "DIGEST_MISMATCH",
+        "NO_ADMISSIBLE_EVIDENCE",
+        "PREDICATE_SATISFIED",
+        "PREDICATE_VIOLATED",
+        "CONFLICTING_EVIDENCE"
+      ],
+      "x-rule": "code-unknown",
+      "x-message": "{value} is not a code of the core code list of OFF Section 11"
+    },
+    "codeList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/code"
+      }
+    },
+    "codeSet": {
+      "description": "Codes that must appear (mustInclude) and must not appear (mustNotInclude); other codes are allowed.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mustInclude": {
+          "$ref": "#/$defs/codeList"
+        },
+        "mustNotInclude": {
+          "$ref": "#/$defs/codeList"
+        }
+      }
+    },
+    "validatorEntry": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "pointer": {
+          "description": "JSON Pointer (RFC 6901) into the validated object.",
+          "type": "string",
+          "pattern": "^(/([^~/]|~[01])*)*$",
+          "x-rule": "json-pointer",
+          "x-message": "must be a JSON Pointer (RFC 6901)"
+        }
+      }
+    },
+    "validatorEntryList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/validatorEntry"
+      }
+    },
+    "validatorEntrySet": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mustInclude": {
+          "$ref": "#/$defs/validatorEntryList"
+        },
+        "mustNotInclude": {
+          "$ref": "#/$defs/validatorEntryList"
+        }
+      }
+    },
+    "artifactsPath": {
+      "description": "Path of the artifact index inside the case directory (default artifacts.json).",
+      "type": "string"
+    },
+    "evaluatorInputs": {
+      "type": "object",
+      "x-rule": "inputs",
+      "required": [
+        "request"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "$ref": "#/$defs/artifactsPath"
+        },
+        "request": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "authorizedTrustPolicies": {
+          "$ref": "#/$defs/artifactRefs"
+        },
+        "supportedDefinitions": {
+          "$ref": "#/$defs/artifactRefs"
+        }
+      }
+    },
+    "verifierInputs": {
+      "type": "object",
+      "x-rule": "inputs",
+      "required": [
+        "report",
+        "trustPolicy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "$ref": "#/$defs/artifactsPath"
+        },
+        "report": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "trustPolicy": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "validatorInputs": {
+      "type": "object",
+      "x-rule": "inputs",
+      "required": [
+        "object",
+        "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "$ref": "#/$defs/artifactsPath"
+        },
+        "object": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "type": {
+          "enum": [
+            "FitnessProfile",
+            "AssertionDefinition",
+            "TrustPolicy",
+            "EvaluationRequest",
+            "FitnessDecision",
+            "FitnessReport",
+            "FitnessReportCredential"
+          ],
+          "x-rule": "validator-type"
+        }
+      }
+    },
+    "issuerInputs": {
+      "type": "object",
+      "x-rule": "inputs",
+      "required": [
+        "reportBody",
+        "id",
+        "issuer",
+        "validFrom",
+        "kid",
+        "privateKey"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "artifacts": {
+          "$ref": "#/$defs/artifactsPath"
+        },
+        "reportBody": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "issuer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validFrom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validUntil": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "privateKey": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    },
+    "acceptedTraceEntry": {
+      "type": "object",
+      "required": [
+        "report",
+        "assertion",
+        "predicate"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/absoluteUri"
+        },
+        "assertion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "predicate": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ],
+          "x-rule": "predicate-value"
+        }
+      }
+    },
+    "excludedTraceEntry": {
+      "type": "object",
+      "required": [
+        "report"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report": {
+          "$ref": "#/$defs/absoluteUri"
+        },
+        "assertion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reasons": {
+          "$ref": "#/$defs/codeSet"
+        }
+      }
+    },
+    "requirementResult": {
+      "type": "object",
+      "required": [
+        "id",
+        "outcome",
+        "acceptedTrace"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "UNKNOWN",
+            "CONFLICT"
+          ],
+          "x-rule": "outcome-value"
+        },
+        "reasons": {
+          "$ref": "#/$defs/codeSet"
+        },
+        "acceptedTrace": {
+          "description": "Compared as an exact set of {report, assertion, predicate}.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/acceptedTraceEntry"
+          }
+        },
+        "excludedTrace": {
+          "description": "Exclusions that must appear; further exclusions are allowed.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/excludedTraceEntry"
+          }
+        }
+      }
+    },
+    "evaluatorExpected": {
+      "type": "object",
+      "required": [
+        "evaluationStatus",
+        "result"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "evaluationStatus": {
+          "enum": [
+            "completed",
+            "error"
+          ],
+          "x-rule": "evaluation-status-value"
+        },
+        "result": {
+          "enum": [
+            "FIT",
+            "NOT_FIT",
+            "NOT_ASSESSABLE",
+            null
+          ],
+          "x-rule": "result-value"
+        },
+        "errors": {
+          "$ref": "#/$defs/codeSet"
+        },
+        "requirementResults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/requirementResult"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evaluationStatus": {
+                "const": "completed"
+              }
+            },
+            "required": [
+              "evaluationStatus"
+            ]
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "requirementResults"
+                ],
+                "x-rule": "requirement-results-required",
+                "x-message": "\"requirementResults\" is required when evaluationStatus is \"completed\""
+              }
+            ],
+            "properties": {
+              "result": {
+                "not": {
+                  "const": null
+                },
+                "x-rule": "evaluation-coherence",
+                "x-message": "result must not be null when evaluationStatus is \"completed\""
+              },
+              "errors": {
+                "properties": {
+                  "mustInclude": {
+                    "maxItems": 0,
+                    "x-rule": "evaluation-coherence",
+                    "x-message": "errors.mustInclude must be empty when evaluationStatus is \"completed\""
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluationStatus": {
+                "const": "error"
+              }
+            },
+            "required": [
+              "evaluationStatus"
+            ]
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "errors"
+                ],
+                "x-rule": "evaluation-coherence",
+                "x-message": "\"errors\" with a nonempty mustInclude is required when evaluationStatus is \"error\""
+              }
+            ],
+            "properties": {
+              "result": {
+                "const": null,
+                "x-rule": "evaluation-coherence",
+                "x-message": "result must be null when evaluationStatus is \"error\""
+              },
+              "errors": {
+                "allOf": [
+                  {
+                    "required": [
+                      "mustInclude"
+                    ],
+                    "x-rule": "evaluation-coherence",
+                    "x-message": "errors.mustInclude must not be empty when evaluationStatus is \"error\""
+                  }
+                ],
+                "properties": {
+                  "mustInclude": {
+                    "minItems": 1,
+                    "x-rule": "evaluation-coherence",
+                    "x-message": "errors.mustInclude must not be empty when evaluationStatus is \"error\""
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "verifierExpected": {
+      "type": "object",
+      "required": [
+        "accepted"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "accepted": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "$ref": "#/$defs/codeSet"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "accepted": {
+                "const": true
+              }
+            },
+            "required": [
+              "accepted"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reasons": {
+                "x-rule": "verifier-reasons",
+                "x-message": "\"reasons\" is not allowed when accepted is true",
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "accepted": {
+                "const": false
+              }
+            },
+            "required": [
+              "accepted"
+            ]
+          },
+          "then": {
+            "required": [
+              "reasons"
+            ],
+            "x-rule": "verifier-reasons",
+            "x-message": "\"reasons\" is required when accepted is false"
+          }
+        }
+      ]
+    },
+    "validatorExpected": {
+      "type": "object",
+      "required": [
+        "valid"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "$ref": "#/$defs/validatorEntrySet"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "valid": {
+                "const": true
+              }
+            },
+            "required": [
+              "valid"
+            ]
+          },
+          "then": {
+            "properties": {
+              "errors": {
+                "x-rule": "validator-errors",
+                "x-message": "\"errors\" is not allowed when valid is true",
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "valid": {
+                "const": false
+              }
+            },
+            "required": [
+              "valid"
+            ]
+          },
+          "then": {
+            "required": [
+              "errors"
+            ],
+            "x-rule": "validator-errors",
+            "x-message": "\"errors\" is required when valid is false"
+          }
+        }
+      ]
+    },
+    "issuerExpected": {
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "required": [
+            "protectedHeader"
+          ],
+          "x-rule": "issuer-protected-header"
+        },
+        {
+          "required": [
+            "payload"
+          ],
+          "x-rule": "issuer-payload"
+        }
+      ],
+      "properties": {
+        "protectedHeader": {
+          "description": "Expected JWS protected header, compared as an exact JSON object.",
+          "type": "object",
+          "x-rule": "issuer-protected-header",
+          "x-message": "must be a JSON object"
+        },
+        "payload": {
+          "$ref": "#/$defs/artifactRef"
+        }
+      }
+    }
+  }
+}
