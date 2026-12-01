@@ -1,0 +1,63 @@
+# Project-owned CI for off-conformance (PROJ-2). Runs every check from
+# .factory/setup.json on Python 3.12 (the minimum) and the newest stable CPython.
+# Checks and tests only: nothing is published or deployed.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # A newer push to a PR replaces the running check; runs on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Checks (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Minimum version and the newest stable CPython release. A new CPython
+        # release moves the second entry in a PR of its own (Dependabot does not).
+        python: ["3.12", "3.15"]
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+      # Use uv-managed Python builds, never the runner's system Python.
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python ${{ matrix.python }}
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.11"
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install (uv sync --locked)
+        # Fails if uv.lock does not match pyproject.toml instead of updating it.
+        run: uv sync --locked
+
+      - name: Run all checks from .factory/setup.json
+        run: .github/scripts/run-checks
+
+      - name: Upload coverage report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage-python-${{ matrix.python }}
+          path: coverage.xml
+          if-no-files-found: warn
+          retention-days: 14

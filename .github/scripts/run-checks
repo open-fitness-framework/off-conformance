@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+# Runs every check from .factory/setup.json (the same list factory-verify uses),
+# keeps going after a failing check, names the failing quality gate and writes a
+# Markdown summary to $GITHUB_STEP_SUMMARY (or stdout outside GitHub Actions).
+# Exits non-zero if at least one check failed.
+#
+#   .github/scripts/run-checks
+set -uo pipefail
+
+cd "$(git rev-parse --show-toplevel)" || exit 2
+
+if ! CHECKS=$(jq -er '.checks | select(type == "object") | to_entries | map(select((.value | type) == "string" and (.value | length) > 0)) | select(length > 0) | .[] | [.key, .value] | @tsv' .factory/setup.json); then
+  echo "run-checks: .factory/setup.json has no checks" >&2
+  exit 2
+fi
+
+LOGS=$(mktemp -d)
+trap 'rm -rf "$LOGS"' EXIT
+SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
+IN_ACTIONS="${GITHUB_ACTIONS:-false}"
+
+# gates <log> <check name>: the quality gate(s) a failed check stands for.
+gates() {
+  local log=$1 found=()
+  case "$2" in
+    format) found+=("Formatting (ruff format)") ;;
+    lint) found+=("Lint (ruff check)") ;;
+    typecheck) found+=("Type check (mypy strict)") ;;
+    workflows) found+=("Workflow lint (actionlint, shellcheck)") ;;
+    test)
+      # pytest's final line names failed tests or collection errors.
+      if grep -Eq '^=+ .*[0-9]+ (failed|errors?)\b' "$log" || grep -Eq '^(FAILED|ERROR) ' "$log"; then
+        found+=("Tests")
+      fi
+      if grep -q 'FAIL Required test coverage of' "$log"; then
+        found+=("Coverage (pytest-cov: off-conformance needs >= 90 %)")
+      fi
+      [ ${#found[@]} -gt 0 ] || found+=("Tests (pytest)")
+      ;;
+    *) found+=("$2 (see log)") ;;
+  esac
+  local joined
+  joined=$(printf '%s, ' "${found[@]}")
+  echo "${joined%, }"
+}
+
+# details <log>: the lines that explain a failure, without the full log.
+details() {
+  local log=$1 lines
+  lines=$(grep -E '^Would reformat:|^[^ ]+\.pyi?:[0-9]+(:[0-9]+)?: |^-->|^ *--> |^[A-Z]+[0-9]+ |^(FAILED|ERROR) |^=+ .*(failed|errors?|passed)|FAIL Required test coverage|^TOTAL |\.ya?ml:[0-9]+:[0-9]+:|^In \.github/scripts/|checksum mismatch|^Found [0-9]+ error' "$log" \
+    | head -n 40)
+  [ -n "$lines" ] || lines=$(tail -n 25 "$log")
+  printf '%s\n' "$lines"
+}
+
+ROWS="" DETAILS="" FAILED=0
+while IFS=$'\t' read -r NAME CMD; do
+  [ -z "$NAME" ] && continue
+  LOG="$LOGS/$NAME.log"
+  if [ "$IN_ACTIONS" = true ]; then echo "::group::$NAME: $CMD"; else echo "▶ $NAME: $CMD"; fi
+  bash -c "$CMD" </dev/null 2>&1 | tee "$LOG"
+  CODE=${PIPESTATUS[0]}
+  if [ "$IN_ACTIONS" = true ]; then echo "::endgroup::"; fi
+  if [ "$CODE" -eq 0 ]; then
+    ROWS+="| \`$NAME\` | \`$CMD\` | ✅ passed | |"$'\n'
+  else
+    FAILED=1
+    GATE=$(gates "$LOG" "$NAME")
+    ROWS+="| \`$NAME\` | \`$CMD\` | ❌ failed (exit $CODE) | $GATE |"$'\n'
+    DETAILS+=$'\n'"<details><summary>❌ <code>$NAME</code>: $GATE</summary>"$'\n\n```text\n'"$(details "$LOG")"$'\n```\n</details>\n'
+    if [ "$IN_ACTIONS" = true ]; then echo "::error title=Check $NAME failed::Failing gate: $GATE"; fi
+  fi
+done <<<"$CHECKS"
+
+PYTHON=$(uv run --locked --no-sync python -c 'import platform; print(platform.python_version())' 2>/dev/null || echo "unknown")
+{
+  echo "### Checks on Python $PYTHON"
+  echo
+  echo "| Check | Command | Result | Failing gate |"
+  echo "|---|---|---|---|"
+  printf '%s' "$ROWS"
+  printf '%s' "$DETAILS"
+  echo
+  if [ "$FAILED" -eq 0 ]; then echo "All checks passed."; else echo "At least one check failed."; fi
+} >>"$SUMMARY"
+
+exit $FAILED
