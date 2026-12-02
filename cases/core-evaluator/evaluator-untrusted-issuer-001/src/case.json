@@ -1,7 +1,7 @@
 {
   "id": "evaluator-untrusted-issuer-001",
   "title": "A pass reported only by an issuer outside the trust policy is excluded with UNTRUSTED_ISSUER: UNKNOWN.",
-  "description": "No entry of the trust policy contains issuer-x, so §8.1 and §8.2 exclude its report with UNTRUSTED_ISSUER, however favorable its value. Without admissible evidence the requirement is UNKNOWN with NO_ADMISSIBLE_EVIDENCE and the decision NOT_ASSESSABLE (§10.4, §11).",
+  "description": "No entry of the trust policy contains issuer-x, so §8.1 and §8.2 exclude its report with UNTRUSTED_ISSUER, however favorable its value. Without admissible evidence the requirement is UNKNOWN with NO_ADMISSIBLE_EVIDENCE and the decision NOT_ASSESSABLE (§10.4, §11). The report was not authenticated, so the trace names it by the id of its ArtifactRef in reportResources (§11, off-specification#28).",
   "class": "core-evaluator",
   "specRefs": [
     {
@@ -75,7 +75,7 @@
         "acceptedTrace": [],
         "excludedTrace": [
           {
-            "report": "https://issuer-x.example/reports/completeness",
+            "report": "https://issuer-x.example/reports/completeness.jwt",
             "reasons": {
               "mustInclude": [
                 "UNTRUSTED_ISSUER"
