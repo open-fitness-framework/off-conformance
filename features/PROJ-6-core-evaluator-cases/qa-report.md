@@ -52,5 +52,5 @@ The expected results were written from the specification text (OFF 0.3-draft on 
 - No findings. No JWS and no private key is committed (`git ls-files`, `check`'s guard); keys are name-derived and generated at run time. All names are reserved `.example` domains; no tooling accesses the network. The new rule only reads `case.json`.
 
 ## Automated Tests
-- Unit and suite tests: `tests/test_core_evaluator_cases.py` (139 tests: table, row coverage, reason mapping, inputs, fixture world incl. signature verification of every generated report, git-ignore guard, fake adapter run), three new invalid examples for `code-unspecified` and two code-list tests in `tests/test_check_rules.py`.
-- Full suite: 803 passed, coverage 98.9 %. No E2E framework (no UI).
+- Unit and suite tests: `tests/test_core_evaluator_cases.py` (138 tests: table, row coverage, reason mapping, inputs, fixture world incl. signature verification of every generated report, git-ignore guard, fake adapter run), three new invalid examples for `code-unspecified` and two code-list tests in `tests/test_check_rules.py`.
+- Full suite: 802 passed, coverage 98.9 %. No E2E framework (no UI).
