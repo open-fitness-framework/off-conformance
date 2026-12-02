@@ -1,0 +1,32 @@
+{
+  "id": "verifier-high-s-001",
+  "title": "Accepts a signature whose s is replaced by n - s.",
+  "description": "ES256 as pinned by §8.1 has no low-s rule, and (r, n - s) is a valid ECDSA signature of the same input, so the report must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

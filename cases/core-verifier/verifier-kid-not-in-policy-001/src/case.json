@@ -1,0 +1,41 @@
+{
+  "id": "verifier-kid-not-in-policy-001",
+  "title": "Rejects a report of issuer-a whose kid the trust policy does not list.",
+  "description": "§8.2 requires matching the JWS kid and alg to a key of the issuer's policy entry; key-9 is not listed, so §8.1 excludes the report with UNTRUSTED_ISSUER.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "UNTRUSTED_ISSUER"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

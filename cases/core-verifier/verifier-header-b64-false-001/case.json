@@ -1,0 +1,38 @@
+{
+  "id": "verifier-header-b64-false-001",
+  "title": "Rejects a report whose protected header has b64 false.",
+  "description": "§8.1 has no unencoded-payload mode and fixes exactly four protected header members, so b64 is an unknown header member and the report is rejected at the JOSE level with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3bbda90adbc976e9d3e97626da132aebe0074633c32341b3fa7571332b2ff0dd"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

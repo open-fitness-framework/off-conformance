@@ -1,0 +1,35 @@
+{
+  "id": "verifier-second-policy-key-001",
+  "title": "Accepts a report signed with the second of two keys the policy lists for the issuer.",
+  "description": "§8.2 lets a trusted-issuer entry list several keys and matches the JWS kid and alg to one of them; the report names and is signed by key-2 of issuer-a, so it must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bf3e10293b1a034dea2bfd22ec29171e593d3ca29f9d257096d319123e32d144"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/issuer-a-two-keys",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "45e028d1902f3f5af074096029c046e5ab78c3e009bcaefd333b5e3219b983af"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

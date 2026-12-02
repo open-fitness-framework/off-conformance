@@ -1,0 +1,38 @@
+{
+  "id": "verifier-b64-standard-alphabet-001",
+  "title": "Rejects a report whose signature segment uses + and / instead of - and _.",
+  "description": "The compact serialization uses the base64url alphabet, so + and / are malformed base64url, a malformed encoding §8.1 requires rejecting with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "6984ff17388bbbbbe540e7d07141cfe87651adc1914149e4c9b561d1c9fd5a30"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

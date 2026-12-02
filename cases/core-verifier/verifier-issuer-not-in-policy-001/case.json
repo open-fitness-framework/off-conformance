@@ -1,0 +1,41 @@
+{
+  "id": "verifier-issuer-not-in-policy-001",
+  "title": "Rejects a correctly signed report of an issuer that the trust policy does not contain.",
+  "description": "The credential names issuer-x and is validly signed with issuer-x's own key, but no trust-policy entry contains that issuer (§8.2), so §8.1 excludes it with UNTRUSTED_ISSUER.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8fa12fb8be78e9186ba6a5a8917affca2719e0e963019cbbb9231faf26e154ee"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "UNTRUSTED_ISSUER"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

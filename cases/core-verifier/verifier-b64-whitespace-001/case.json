@@ -1,0 +1,38 @@
+{
+  "id": "verifier-b64-whitespace-001",
+  "title": "Rejects a report with a space inside its payload segment.",
+  "description": "Whitespace is not part of the base64url alphabet, so a space inside the payload segment is malformed base64url, a malformed encoding §8.1 requires rejecting with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ada465d4dec0965559dec8bd7fc98e11d4db18a2c37db7bd00ea487873f59f75"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

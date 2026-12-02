@@ -1,6 +1,6 @@
 # Shared fixtures
 
-The synthetic fixture world of the core evaluator cases (PROJ-6). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
+The synthetic fixture world of the core evaluator cases (PROJ-6) and the core verifier cases (PROJ-7). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
 
 ## Keys and issuers
 
@@ -12,6 +12,11 @@ Test keys are derived from their names (PROJ-4); no key file is committed. The t
 | `issuer-b` | `https://issuer-b.example` | `https://issuer-b.example#key-1` | Trusted; a second source |
 | `issuer-x` | `https://issuer-x.example` | `https://issuer-x.example#key-1` | Not in the trust policy |
 | `forger` | – | (uses `https://issuer-a.example#key-1`) | Signs the invalidly signed variant |
+| `issuer-a-2` | `https://issuer-a.example` | `https://issuer-a.example#key-2` | A second key of issuer-a; listed only in the policy of `verifier-second-policy-key-001` |
+
+## Verifier cases
+
+Every `core-verifier` case signs `credentials/baseline.credential.json` (A1 is the valid baseline JWS) and pins `policies/baseline.json`; each other case changes exactly one thing with one operation of the generator ([`docs/generator.md`](../docs/generator.md) section 6). The definitions are copied only because the policy and the credential pin their digests; they are not inputs of `verify`.
 
 ## Subject
 

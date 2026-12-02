@@ -1,0 +1,41 @@
+{
+  "id": "verifier-embedded-jwk-001",
+  "title": "Rejects a report that carries its own jwk and is signed by that key under issuer-a's kid.",
+  "description": "§8.1 forbids trusting a key delivered by the report merely because it verifies the signature, and jwk is an unknown header member; the signature does not verify with the policy key of the kid, so INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0bf1bee5ed5b322b90ccc6e25571b663e5c209c3a6a9bdcc38e56ecfdbdaad86"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

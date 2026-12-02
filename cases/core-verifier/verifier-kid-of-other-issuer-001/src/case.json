@@ -1,0 +1,41 @@
+{
+  "id": "verifier-kid-of-other-issuer-001",
+  "title": "Rejects a report of issuer-b that is signed with issuer-a's key and kid.",
+  "description": "§8.2 requires the kid to be a key of the entry of the credential's issuer; issuer-a's key-1 is not a key of issuer-b, so §8.1 excludes the report with UNTRUSTED_ISSUER although the signature verifies with issuer-a's key.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "UNTRUSTED_ISSUER"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

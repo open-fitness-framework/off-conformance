@@ -1,0 +1,38 @@
+{
+  "id": "verifier-cty-missing-001",
+  "title": "Rejects a report whose protected header has no cty.",
+  "description": "§8.1 requires the protected header to have exactly alg, typ vc+jwt, cty vc and kid; a missing cty is a header defect at the JOSE level, so INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "978cd90894d32df612cacfbfba7e0d804379d2d4345b15173261749b746ffc22"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

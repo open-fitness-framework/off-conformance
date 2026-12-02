@@ -1,0 +1,96 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "TrustPolicy",
+  "id": "https://policies.example/roads/issuer-a-two-keys",
+  "version": "1",
+  "trustedIssuers": [
+    {
+      "issuer": "https://issuer-a.example",
+      "keys": [
+        {
+          "id": "https://issuer-a.example#key-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "-jbSA5vtBL5XCW0YpLV5_Y1hDHn6TzOydjOc74WQz4Q",
+            "y": "NTWkESjcALZrr5XbTnyX1n06mX7vcTD3H3lo-NFQq1s"
+          }
+        },
+        {
+          "id": "https://issuer-a.example#key-2",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "kTLJEKzq4T02yXG-dpbpKO99EZvvnG78sn-Khn1uMvs",
+            "y": "SMVdpv7rfmF7wFQmR7wLUytGb-CZGZLMJuGPJOlDfhg"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/2",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+          }
+        }
+      ]
+    },
+    {
+      "issuer": "https://issuer-b.example",
+      "keys": [
+        {
+          "id": "https://issuer-b.example#key-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "dA9NI1PxaFEHhl4L0KLX57Vbzi_4zFMYzc5r3TwU91I",
+            "y": "nm0wcdfgQDKmQ40vfwTSYEx5qka3VhoW1ieUSP6zm4A"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/2",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+          }
+        }
+      ]
+    }
+  ],
+  "maxAssessmentAgeSeconds": 2592000,
+  "evidenceAccess": "summary"
+}

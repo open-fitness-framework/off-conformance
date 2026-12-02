@@ -1,0 +1,44 @@
+{
+  "id": "verifier-vc-wrapper-001",
+  "title": "Rejects a validly signed report whose credential is wrapped as a vc claim.",
+  "description": "§8.1 forbids the legacy vc wrapper; the payload is outside the credential shape of §6.1, so the report is excluded with INVALID_VALUE (§6.3).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4438fcb0665203717dee4f2604033a83eebb3844372ef3c762bbfc44194b381f"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_VALUE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

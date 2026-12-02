@@ -1,0 +1,41 @@
+{
+  "id": "verifier-wrong-signing-key-001",
+  "title": "Rejects a report that names issuer-a's key but is signed by another key.",
+  "description": "The kid names the policy key of issuer-a, but the signature was made by another key and does not verify with it, so §8.1 and §8.2 reject the report with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e081ac65ccfc6f1f01e126c91a4eb0a8fd6119470c46a72d6bbdf39c8a3aa902"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

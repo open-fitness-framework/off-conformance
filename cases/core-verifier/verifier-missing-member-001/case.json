@@ -1,0 +1,44 @@
+{
+  "id": "verifier-missing-member-001",
+  "title": "Rejects a validly signed report whose credential has no credentialSubject.",
+  "description": "§6.1 requires credentialSubject, so a payload without it is outside the credential shape of §8.1 and the report is excluded with INVALID_VALUE (§6.3).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "298b20514c9bf136bcb6da3501cf9d42c3d8f4fedf9c78ddb41c490240809f3b"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_VALUE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}
