@@ -8,6 +8,8 @@ not computed here.
 import base64
 import json
 import re
+import shutil
+import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -573,3 +575,45 @@ def test_all_cases_pass_with_the_fake_adapter(
     totals = load_summary(report_dir)["classes"]["core-evaluator"]
     assert totals["passed"] == 29
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
+
+
+# AC-13 -----------------------------------------------------------------------------------------
+
+
+def _committed_outputs(case_dir: Path) -> Iterator[Path]:
+    """The generated files of a case that are committed (docs/generator.md, section 8)."""
+    yield from (case_dir / name for name in ("case.json", "artifacts.json", ".gitignore"))
+    for entry in _load(case_dir / "src" / "manifest.json")["artifacts"]:
+        sign = entry.get("sign") or {}
+        if "credentialOutput" in sign:
+            yield case_dir / sign["credentialOutput"]
+        if sign or "key" in entry or entry.get("source", "").startswith("fixtures:"):
+            continue
+        yield case_dir / entry["output"]
+
+
+def test_committed_outputs_are_not_git_ignored() -> None:
+    """AC-13: a fresh checkout has every committed output, so check passes without generate.
+
+    A broad ignore pattern (such as an unanchored ``reports/``) would silently drop readable
+    credentials from the commit while check still passes in the author's working tree.
+    """
+    git = shutil.which("git")
+    if git is None or not (REPO / ".git").exists():
+        pytest.skip("not a git checkout")
+    paths = [
+        str(path.relative_to(REPO))
+        for case_dir in sorted(CLASS_DIR.iterdir())
+        for path in _committed_outputs(case_dir)
+    ]
+    assert len(paths) > 29 * 3
+    ignored = subprocess.run(  # noqa: S603 - fixed git command on repository paths
+        [git, "check-ignore", "--no-index", "--stdin"],
+        input="\n".join(paths),
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+        check=False,
+    )
+    assert ignored.returncode in (0, 1), ignored.stderr
+    assert ignored.stdout == "", "committed outputs ignored by git:\n" + ignored.stdout
