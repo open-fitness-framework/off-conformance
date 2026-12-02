@@ -1,7 +1,7 @@
 {
   "id": "evaluator-report-order-001",
   "title": "The reports of case evaluator-invalid-signature-fail-001 in reverse order give exactly the same result.",
-  "description": "Report order must not affect the result (§10.1). The request lists the forged report before the baseline report; everything else is case evaluator-invalid-signature-fail-001, so the expected result is identical to it (§8.1, §10.2).",
+  "description": "Report order must not affect the result (§10.1). The request lists the forged report before the baseline report; everything else is case evaluator-invalid-signature-fail-001, so the expected result is identical to it (§8.1, §10.2). The forged report was not authenticated, so the trace names it by the id of its ArtifactRef in reportResources, not by the id its payload claims (§11, off-specification#28).",
   "class": "core-evaluator",
   "specRefs": [
     {
@@ -75,7 +75,7 @@
         ],
         "excludedTrace": [
           {
-            "report": "https://issuer-a.example/reports/forged-fail",
+            "report": "https://issuer-a.example/reports/forged-fail.jwt",
             "reasons": {
               "mustInclude": [
                 "INVALID_SIGNATURE"

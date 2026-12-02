@@ -144,13 +144,13 @@ EXCLUSIONS = {
             "PARAMETERS_MISMATCH",
         )
     ],
-    "10": [("https://issuer-a.example/reports/forged-fail", None, "INVALID_SIGNATURE")],
-    "11": [("https://issuer-x.example/reports/completeness", None, "UNTRUSTED_ISSUER")],
+    "10": [("https://issuer-a.example/reports/forged-fail.jwt", None, "INVALID_SIGNATURE")],
+    "11": [("https://issuer-x.example/reports/completeness.jwt", None, "UNTRUSTED_ISSUER")],
     "12": [
         ("https://issuer-a.example/reports/reissued", "height-completeness", "STALE_ASSESSMENT")
     ],
     "14": [("https://issuer-a.example/reports/expires-at-evaluation", None, "EXPIRED")],
-    "17a": [("https://issuer-a.example/reports/forged-fail", None, "INVALID_SIGNATURE")],
+    "17a": [("https://issuer-a.example/reports/forged-fail.jwt", None, "INVALID_SIGNATURE")],
     "18": [("https://issuer-a.example/reports/equivocal", None, "REPORT_ID_EQUIVOCATION")],
     "21a": [
         (

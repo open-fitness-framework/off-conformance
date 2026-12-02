@@ -1,7 +1,7 @@
 {
   "id": "evaluator-invalid-signature-fail-001",
   "title": "A valid trusted pass and a fail whose signature does not verify give PASS; the forged report is excluded with INVALID_SIGNATURE.",
-  "description": "The second report carries issuer-a's kid but is signed with another key, so its signature does not verify and it is excluded with INVALID_SIGNATURE (§8.1, §10.2); a forged variant must not poison a valid report. Only the baseline record remains, so the requirement PASSes and the decision is FIT (§10.4).",
+  "description": "The second report carries issuer-a's kid but is signed with another key, so its signature does not verify and it is excluded with INVALID_SIGNATURE (§8.1, §10.2); a forged variant must not poison a valid report. Only the baseline record remains, so the requirement PASSes and the decision is FIT (§10.4). The forged report was not authenticated, so the trace names it by the id of its ArtifactRef in reportResources, not by the id its payload claims (§11, off-specification#28).",
   "class": "core-evaluator",
   "specRefs": [
     {
@@ -78,7 +78,7 @@
         ],
         "excludedTrace": [
           {
-            "report": "https://issuer-a.example/reports/forged-fail",
+            "report": "https://issuer-a.example/reports/forged-fail.jwt",
             "reasons": {
               "mustInclude": [
                 "INVALID_SIGNATURE"
