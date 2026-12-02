@@ -2,9 +2,14 @@
 
 import hashlib
 import json
+import os
 import shutil
+import sys
+import tempfile
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 from off_conformance.findings import Finding
 from off_conformance.generator import generate_suite
@@ -24,6 +29,31 @@ CASES = {
 """Class → id of its example case."""
 
 Json = Any
+
+
+def _symlinks_supported() -> bool:
+    """Whether this process may create symbolic links (on Windows only with extra rights)."""
+    with tempfile.TemporaryDirectory() as directory:
+        try:
+            os.symlink(directory, Path(directory) / "link", target_is_directory=True)
+        except (OSError, NotImplementedError):
+            return False
+    return True
+
+
+SYMLINKS = _symlinks_supported()
+"""Whether the tests can create symbolic links here."""
+
+REQUIRES_SYMLINKS = pytest.mark.skipif(
+    not SYMLINKS,
+    reason="creating symbolic links needs Developer Mode or administrator rights on Windows",
+)
+"""Skips a test that creates symbolic links where that is not allowed."""
+
+
+def posix_only(reason: str) -> pytest.MarkDecorator:
+    """Skips a test on Windows, which lacks what it needs (``reason`` says what)."""
+    return pytest.mark.skipif(sys.platform == "win32", reason=f"Windows has no {reason}")
 
 
 def sha256(data: bytes) -> str:

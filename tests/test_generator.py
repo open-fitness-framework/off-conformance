@@ -11,7 +11,14 @@ from typing import Any
 import pytest
 import rfc8785
 
-from helpers import EXAMPLES, GENERATOR_EXAMPLES, Suite, copy_sources, sha256
+from helpers import (
+    EXAMPLES,
+    GENERATOR_EXAMPLES,
+    REQUIRES_SYMLINKS,
+    Suite,
+    copy_sources,
+    sha256,
+)
 from off_conformance import cli, ecdsa, generator
 from off_conformance.cli import EXIT_FINDINGS, EXIT_INTERNAL, EXIT_OK, EXIT_USAGE, main
 from off_conformance.generator import Kind, build_case, generate_suite
@@ -239,6 +246,7 @@ def test_stale_files_are_removed_and_listed(
     assert (verifier / "src" / "notes.txt").exists()
 
 
+@REQUIRES_SYMLINKS
 def test_symbolic_link_directory_is_stale(sources: Path, tmp_path: Path) -> None:
     generate_suite(sources)
     verifier = case_dir(sources, VE, VERIFIER)

@@ -128,8 +128,11 @@ def read_result(path: Path, what: str = "the result") -> bytes:
         raise HarnessFailure(f"{expectation} as a regular file; got a symbolic link") from None
     if not stat.S_ISREG(info.st_mode):
         raise HarnessFailure(f"{expectation} as a regular file; got another kind of file")
+    # O_NOFOLLOW does not exist on Windows (the lstat check above rejects links there);
+    # O_BINARY exists only there and keeps the C runtime from translating line endings.
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0)
     try:
-        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+        descriptor = os.open(path, flags)
     except OSError as error:
         if error.errno == errno.ELOOP:
             raise HarnessFailure(f"{expectation} as a regular file; got a symbolic link") from None

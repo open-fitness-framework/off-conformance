@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from helpers import CASES, Suite
+from helpers import CASES, Suite, posix_only
 from off_conformance import cli, schemas
 from off_conformance.cli import EXIT_FINDINGS, EXIT_INTERNAL, EXIT_OK, EXIT_USAGE, main
 from off_conformance.generator import generate_suite
@@ -207,6 +207,7 @@ def test_missing_schema_is_an_internal_error(
     assert "schema" in capsys.readouterr().err
 
 
+@posix_only("file names with a newline")
 def test_non_ascii_names_are_escaped(suite: Suite, capsys: pytest.CaptureFixture[str]) -> None:
     (suite.root / "cases" / "core-verifier" / "nötes\n.txt").write_text("x")
     assert main(["check", str(suite.root)]) == EXIT_FINDINGS

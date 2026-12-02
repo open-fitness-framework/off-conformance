@@ -197,14 +197,15 @@ def main(argv: list[str]) -> int:
         if "seen" in behaviour:
             Path(behaviour["seen"]).write_text(str(target.exists()), encoding="utf-8")
         target.write_text("written by the adapter", encoding="utf-8")
+    # Bytes, not text: on Windows, text streams would turn "\n" into "\r\n".
     if "stdout" in behaviour:
-        sys.stdout.write(behaviour["stdout"])
-        sys.stdout.flush()
+        sys.stdout.buffer.write(behaviour["stdout"].encode())
+        sys.stdout.buffer.flush()
     if "stderr" in behaviour:
-        sys.stderr.write(behaviour["stderr"])
+        sys.stderr.buffer.write(behaviour["stderr"].encode())
     if "stderrBytes" in behaviour:
-        sys.stderr.write("x" * behaviour["stderrBytes"])
-    sys.stderr.flush()
+        sys.stderr.buffer.write(b"x" * behaviour["stderrBytes"])
+    sys.stderr.buffer.flush()
     if "sleep" in behaviour:
         if "child" in behaviour:
             child = subprocess.Popen(  # noqa: S603 - test tooling

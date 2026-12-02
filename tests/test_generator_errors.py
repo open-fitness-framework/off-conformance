@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from helpers import EXAMPLES, copy_sources
+from helpers import EXAMPLES, REQUIRES_SYMLINKS, copy_sources
 from off_conformance.findings import GENERATOR_RULES
 from off_conformance.generator import generate_suite
 from off_conformance.suite_check import check_suite
@@ -688,6 +688,7 @@ def test_fixture_source_without_fixtures_directory(tmp_path: Path) -> None:
     assert {error.rule for error in errors} == {"fixture-unknown"}
 
 
+@REQUIRES_SYMLINKS
 def test_source_link_out_of_src_is_not_read(tmp_path: Path) -> None:
     """Sources stay confined: a symbolic link out of src/ is not followed."""
     root = tmp_path / "suite"

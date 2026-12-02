@@ -2,7 +2,7 @@
 
 > Decided with `/init` on 2026-11-30. The Software Factory reads this file before every architecture, build and QA phase and follows it.
 
-- **Language / runtime:** Python, minimum version 3.12 (`requires-python = ">=3.12"`); CI tests on 3.12 and on the newest stable CPython release. uv installs Python itself, so the factory job image needs no extra runtime (no `.factory/Dockerfile`).
+- **Language / runtime:** Python, minimum version 3.12 (`requires-python = ">=3.12"`); CI tests on 3.12 and on the newest stable CPython release on Linux, and on 3.12 on Windows (tests and suite check). The tooling runs on Linux, macOS and Windows; platform-specific code is limited to stopping adapter process trees (`killpg` on POSIX systems, `taskkill /T` on Windows) and opening result files. uv installs Python itself, so the factory job image needs no extra runtime (no `.factory/Dockerfile`).
 - **Framework:** none. One Python package `off_conformance` in `src/` with the console command `off-conformance` and the subcommands:
   - `run`: execute an adapter against the cases and write reports;
   - `generate`: derive test keys, sign credentials, copy shared fixtures into case directories, write artifact indexes;

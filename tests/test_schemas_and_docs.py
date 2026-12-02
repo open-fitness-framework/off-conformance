@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from helpers import CASES, EXAMPLES, GENERATOR_EXAMPLES, Suite
+from helpers import CASES, EXAMPLES, GENERATOR_EXAMPLES, REQUIRES_SYMLINKS, Suite
 from off_conformance.findings import RULES
 from off_conformance.jsonio import format_json, parse_json
 from off_conformance.paths import PathIssue, PathProblem, locate, path_syntax_problem
@@ -136,12 +136,14 @@ def test_locate_reports_missing_parent_directory(tmp_path: Path) -> None:
     assert result.problem is PathProblem.MISSING
 
 
+@REQUIRES_SYMLINKS
 def test_locate_follows_symlinks_inside_the_case(tmp_path: Path) -> None:
     (tmp_path / "real.json").write_text("{}")
     (tmp_path / "link.json").symlink_to(tmp_path / "real.json")
     assert locate(tmp_path, "link.json") == tmp_path / "link.json"
 
 
+@REQUIRES_SYMLINKS
 def test_locate_symlink_loop_is_unreadable(tmp_path: Path) -> None:
     (tmp_path / "loop").symlink_to(tmp_path / "loop")
     result = locate(tmp_path, "loop")

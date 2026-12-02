@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from helpers import CASES
+from helpers import CASES, posix_only
 from runner_support import Adapter, case_entry, domain_supported, example_suite, run, run_cli
 
 EVALUATOR = CASES["core-evaluator"]
@@ -94,6 +94,7 @@ def test_harness_failures(
     assert message.startswith(f"FAIL {ident} (§{section}): harness failure: {reason}"), message
 
 
+@posix_only("signals that end a process, and no shell scripts")
 def test_signal_is_a_harness_failure(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     suite = example_suite(tmp_path / "suite")
     script = tmp_path / "kill-self.sh"
