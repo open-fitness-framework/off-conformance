@@ -11,7 +11,7 @@ Next free ID: PROJ-14
 | PROJ-3 | Case format: `case.json` schema, `artifacts.json`, layout, `off-conformance check` | Product | Deployed | [PROJ-3-case-format](PROJ-3-case-format/) |
 | PROJ-4 | Fixture generator: name-derived test keys, RFC 6979 signing, digests, case materialisation, adversarial variants | Product | Deployed | [PROJ-4-fixture-generator](PROJ-4-fixture-generator/) |
 | PROJ-5 | Adapter protocol (versioned document) and runner with JSON, JUnit and text reports | Product | Deployed | [PROJ-5-adapter-protocol-runner](PROJ-5-adapter-protocol-runner/) |
-| PROJ-6 | Core evaluator cases from Section 15.1 | Product | Roadmap | |
+| PROJ-6 | Core evaluator cases from Section 15.1 | Product | Planned | [PROJ-6-core-evaluator-cases](PROJ-6-core-evaluator-cases/) |
 | PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Roadmap | |
 | PROJ-8 | Validator cases: strict JSON, typed values, object validity | Product | Roadmap | |
 | PROJ-9 | Issuer cases and output validation | Product | Roadmap | |
