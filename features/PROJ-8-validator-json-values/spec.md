@@ -105,12 +105,12 @@ All cases are `core-validator`, status `active`, `specRefs` naming §4.1 or §4.
 | F1 | `validator-uri-relative-001` | Profile `id` `"profiles/roads"` | INVALID_VALUE, the id |
 | F2 | `validator-http-issuer-001` | Credential `issuer` with `http:` | INVALID_VALUE, the issuer |
 | F3 | `validator-http-report-id-001` | Credential `id` with `http:` | INVALID_VALUE, the id |
-| F4 | `validator-kid-fragment-001` | Policy key `id` with a fragment (`#key-1`) | valid |
+| F4 | `validator-kid-fragment-001` | Policy key `id` with a different fragment (`https://issuer-a.example#signing-key`), so the case differs from carrier A3 | valid |
 
 ## Acceptance Criteria
 
 **Cases**
-- [ ] AC-1: Given `cases/core-validator/`, then it contains exactly the 38 cases of the tables, each with the listed id, `inputs.type`, status `active`, and the listed expected result and pointer.
+- [ ] AC-1: Given `cases/core-validator/`, then it contains exactly the 43 cases of the tables (A1–A5 included), each with the listed id, `inputs.type`, status `active`, and the listed expected result and pointer.
 - [ ] AC-2: Given any case, then `specRefs` names the deciding section (§4.1 or §4.2, and the carrier's section where needed), and `description` states the rule and why the result follows in one or two sentences.
 - [ ] AC-3: Given every invalid case, then its object differs from its carrier in exactly the one described place (checked by a test: for JSON-level defects on the bytes, for all others on the parsed value).
 - [ ] AC-4: Given cases B3 to B9, then their objects are `raw` sources and their bytes on disk contain the defect exactly as described (e.g. B5 contains a byte that is not valid UTF-8, B7 starts with `EF BB BF`).
@@ -121,8 +121,8 @@ All cases are `core-validator`, status `active`, `specRefs` naming §4.1 or §4.
 
 **Suite**
 - [ ] AC-7: Given the repository, when `off-conformance generate` and then `off-conformance check` run, then both exit `0`.
-- [ ] AC-8: Given the fake adapter of PROJ-5 configured to return exactly the expected results, when `off-conformance run` runs on the suite, then all 38 validator cases and every other case pass.
-- [ ] AC-9: Given the factory's pull request, then its body contains a table of all 38 cases with id, type, defect, expected result and deciding section, and every check in `.factory/setup.json` is green.
+- [ ] AC-8: Given the fake adapter of PROJ-5 configured to return exactly the expected results, when `off-conformance run` runs on the suite, then all 43 validator cases and every other case pass.
+- [ ] AC-9: Given the factory's pull request, then its body contains a table of all 43 cases with id, type, defect, expected result and deciding section, and every check in `.factory/setup.json` is green.
 
 ## Edge Cases
 - EC-1: A defect would make the object unparseable before the carrier's type is known (B5–B9) → the expected result is still `valid: false` with INVALID_VALUE; an adapter must not treat it as a harness failure (it can read the case, only the object is invalid).
@@ -144,3 +144,4 @@ All cases are `core-validator`, status `active`, `specRefs` naming §4.1 or §4.
 - Pointers only where unambiguous (the offending value or member); none for JSON-level defects (2026-12-02).
 - Carrier objects come from the PROJ-6 fixtures; each case changes one place (2026-12-02).
 - No resource-limit cases: limits are implementation-defined (2026-12-02).
+- Revision after the factory's question in #30: the case count is 43 (the tables, A1–A5 included); "38" in AC-1, AC-8 and AC-9 was a counting error. F4 uses the key id `https://issuer-a.example#signing-key`, because the baseline policy's `#key-1` would make it identical to carrier A3 (2026-12-02).
