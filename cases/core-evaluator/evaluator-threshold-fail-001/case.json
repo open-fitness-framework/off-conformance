@@ -1,0 +1,86 @@
+{
+  "id": "evaluator-threshold-fail-001",
+  "title": "The same admitted value 0.987 against a profile requiring gte 0.995 fails: the decision is NOT_FIT.",
+  "description": "The baseline report is unchanged; only the profile threshold is 0.995, and 0.987 is less than 0.995 (§3, §5.2). One violating observation and none satisfying gives FAIL with PREDICATE_VIOLATED (§10.4, §11), and a mandatory FAIL gives NOT_FIT (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Admitted value 0.987 with minimum 0.995"
+    },
+    {
+      "section": "3"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/threshold-fail",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "94ac055dfe18c3fefb947afd7bf56f9ce2b47749d396f5fc05d5752216b54a9a"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

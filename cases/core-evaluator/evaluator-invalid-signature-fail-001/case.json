@@ -1,0 +1,92 @@
+{
+  "id": "evaluator-invalid-signature-fail-001",
+  "title": "A valid trusted pass and a fail whose signature does not verify give PASS; the forged report is excluded with INVALID_SIGNATURE.",
+  "description": "The second report carries issuer-a's kid but is signed with another key, so its signature does not verify and it is excluded with INVALID_SIGNATURE (§8.1, §10.2); a forged variant must not poison a valid report. Only the baseline record remains, so the requirement PASSes and the decision is FIT (§10.4).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Valid trusted pass and invalidly signed fail"
+    },
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "10.4"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/invalid-signature-fail",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f650f006c61b1651b78719171244c7cc8cca561cc245736e66944d6dcda2fbeb"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/forged-fail",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_SIGNATURE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

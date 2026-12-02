@@ -1,0 +1,83 @@
+{
+  "id": "evaluator-display-rounding-001",
+  "title": "A value of 0.979999 fails gte 0.98 even though a limitation text displays it as 98 %.",
+  "description": "Comparisons use exact decimal arithmetic with no display rounding (§4.2), and free-text limitations are not interpreted by the generic evaluator (§6.3). So 0.979999 is less than 0.98 and the requirement FAILs with PREDICATE_VIOLATED, giving NOT_FIT (§10.4, §10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Value 0.979999 displayed as 98 percent"
+    },
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "10.4"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/display-rounding",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9add79dfc7bc5e6b41c3621fcb727efbe2b14e1b3306c7e42b2d654f334abd73"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/display-rounding",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

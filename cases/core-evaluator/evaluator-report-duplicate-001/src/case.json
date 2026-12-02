@@ -1,0 +1,80 @@
+{
+  "id": "evaluator-report-duplicate-001",
+  "title": "The baseline report listed twice in reportResources gives exactly the result of case evaluator-threshold-pass-001.",
+  "description": "Identical reports do not count as additional evidence (§10.1), and equivalent payloads with the same issuer and report id may be deduplicated (§10.2). The same pinned report appears twice in the request; the expected result is identical to case evaluator-threshold-pass-001: PASS and FIT.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Reordered or identical duplicated reports"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "10.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/report-duplicate",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

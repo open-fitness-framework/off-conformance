@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/fail-and-unknown",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "416c6ab531e08f4b08279d48334543ce6520127b82766adab62d380f402b332b"
+      },
+      "path": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness-and-schema",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8b3915838da1c208c92a6618a33264a52338f8e00972d1d4fb9c267fef6a7db9"
+      },
+      "path": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      },
+      "path": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      },
+      "path": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      },
+      "path": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+      },
+      "path": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/completeness-095.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7662120439a4edaf0eae3dbd9be258bf91e2333233373273e131d2d20a85e0ae"
+      },
+      "path": "reports/completeness-095.jwt"
+    }
+  ]
+}

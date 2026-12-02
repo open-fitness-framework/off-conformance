@@ -1,0 +1,80 @@
+{
+  "id": "evaluator-report-duplicate-001",
+  "title": "The baseline report listed twice in reportResources gives exactly the result of case evaluator-threshold-pass-001.",
+  "description": "Identical reports do not count as additional evidence (§10.1), and equivalent payloads with the same issuer and report id may be deduplicated (§10.2). The same pinned report appears twice in the request; the expected result is identical to case evaluator-threshold-pass-001: PASS and FIT.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Reordered or identical duplicated reports"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "10.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/report-duplicate",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "64bc3e78e7ed8551818f5587fb0c7c60062798994725122270ed3a915f095537"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

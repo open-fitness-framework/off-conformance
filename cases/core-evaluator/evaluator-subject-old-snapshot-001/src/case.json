@@ -1,0 +1,86 @@
+{
+  "id": "evaluator-subject-old-snapshot-001",
+  "title": "A report about an older snapshot of the asset is excluded with SUBJECT_MISMATCH.",
+  "description": "A report applies only when its asset binding equals all attributes of the request binding (§4.4); this report binds the snapshot of 2026-05-01 with another digest. §10.2 excludes it with SUBJECT_MISMATCH (§11), so no admissible evidence remains: UNKNOWN and NOT_ASSESSABLE.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Old snapshot or different representation"
+    },
+    {
+      "section": "4.4"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/subject-old-snapshot",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/old-snapshot",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

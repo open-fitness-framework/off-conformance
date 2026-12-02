@@ -1,0 +1,68 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/report-order",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ad5a493989aa887d3440ff353840a2beb4810bd0a8453cc6710fe78bd353e80b"
+      },
+      "path": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7e01f1cf64ec74e4f53fc06398dc213bd6e6982d89104a8cbe88c04466d0ae7f"
+      },
+      "path": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      },
+      "path": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      },
+      "path": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      },
+      "path": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+      },
+      "path": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b868aa2c38278b6227a436e531095fb20e44c90f9f5bdb65e9e2ab407703538f"
+      },
+      "path": "reports/baseline.jwt"
+    },
+    {
+      "id": "https://issuer-a.example/reports/forged-fail.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0beca0361bf1a0e42d48a2d628eb8d779f6db216d523e195e26cff8771308db0"
+      },
+      "path": "reports/forged-fail.jwt"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "id": "evaluator-fail-and-unknown-001",
+  "title": "One mandatory requirement FAILs and another is UNKNOWN: the decision is NOT_FIT.",
+  "description": "Every requirement is mandatory and any FAIL makes the profile fail, even if another requirement is unknown (§5.4, §10.5). completeness FAILs on 0.95 with PREDICATE_VIOLATED; schema-conformity has no record and is UNKNOWN with NO_ADMISSIBLE_EVIDENCE (§10.4, §11).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Mandatory set contains FAIL and UNKNOWN"
+    },
+    {
+      "section": "5.4"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/fail-and-unknown",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/completeness-095",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "schema-conformity",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://profiles.example/roads/schema-conformity",
+  "version": "1",
+  "name": "Road schema conformity",
+  "purpose": {
+    "id": "https://purposes.example/road-height-model",
+    "description": "Build a height model of the road network."
+  },
+  "requirements": [
+    {
+      "id": "schema-conformity",
+      "description": "The snapshot conforms to the road schema 1.",
+      "statement": {
+        "definition": {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-1.json"
+          }
+        },
+        "parameters": {
+          "schema": {
+            "id": "https://schemas.example/roads/1",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "a6745aa3dddde358eb67b2343bfd465bdc896d3fbec43a201b27baedc5ef1be1"
+            }
+          }
+        }
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    }
+  ]
+}
