@@ -1,0 +1,69 @@
+{
+  "id": "evaluator-unsupported-extension-profile-001",
+  "title": "A profile requiring extension E1 gives a core evaluator an evaluation error with UNSUPPORTED_EXTENSION and result null.",
+  "description": "The profile allows sampled coverage and lists E1 in requiredExtensions; the request declares E1 too, so no object is invalid for a missing declaration (§2.2). An unsupported extension in a profile produces an evaluation error with UNSUPPORTED_EXTENSION and result null (§2.2, §10.1). Assumes an evaluator without E1.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: unsupported extension in profile or policy"
+    },
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.5.1"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/unsupported-extension-profile",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "UNSUPPORTED_EXTENSION"
+      ]
+    }
+  }
+}

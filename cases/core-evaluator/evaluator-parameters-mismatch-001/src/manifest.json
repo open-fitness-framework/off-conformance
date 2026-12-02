@@ -1,0 +1,44 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/parameters-mismatch",
+      "source": "request.json",
+      "output": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "source": "fixtures:profiles/height-completeness.json",
+      "output": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "source": "fixtures:policies/baseline.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "source": "fixtures:definitions/schema-conformity-1.json",
+      "output": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "source": "fixtures:definitions/schema-conformity-2.json",
+      "output": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/width-completeness.jwt",
+      "source": "width-completeness.credential.json",
+      "output": "reports/width-completeness.jwt",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://issuer-a.example#key-1",
+        "credentialOutput": "reports/width-completeness.credential.json"
+      }
+    }
+  ]
+}

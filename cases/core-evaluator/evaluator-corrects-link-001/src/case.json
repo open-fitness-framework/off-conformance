@@ -1,0 +1,88 @@
+{
+  "id": "evaluator-corrects-link-001",
+  "title": "A newer report naming the baseline report in corrects excludes neither: both records are accepted, PASS and FIT.",
+  "description": "The corrects link is informative: an evaluator must not exclude, rank or otherwise treat either report differently because of it (§6.2, §10.2), and newer evidence does not displace older evidence (§10.4). Both records (0.987 and 0.99) satisfy gte 0.98, so both are accepted: PASS and FIT.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Report names an earlier report in `corrects`"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "10.4"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/corrects-link",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          },
+          {
+            "report": "https://issuer-a.example/reports/corrected",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

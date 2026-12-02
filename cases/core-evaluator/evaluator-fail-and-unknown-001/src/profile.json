@@ -1,0 +1,66 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://profiles.example/roads/height-completeness-and-schema",
+  "version": "1",
+  "name": "Road heights with schema conformity",
+  "purpose": {
+    "id": "https://purposes.example/road-height-model",
+    "description": "Build a height model of the road network."
+  },
+  "requirements": [
+    {
+      "id": "completeness",
+      "description": "At least 0.98 of the road records have a height.",
+      "statement": {
+        "definition": {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/completeness-1.json"
+          }
+        },
+        "parameters": {
+          "attribute": "height"
+        }
+      },
+      "condition": {
+        "operator": "gte",
+        "expected": {
+          "type": "decimal",
+          "value": "0.98",
+          "unit": "http://qudt.org/vocab/unit/UNITLESS"
+        }
+      }
+    },
+    {
+      "id": "schema-conformity",
+      "description": "The snapshot conforms to the road schema 1.",
+      "statement": {
+        "definition": {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-1.json"
+          }
+        },
+        "parameters": {
+          "schema": {
+            "id": "https://schemas.example/roads/1",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "a6745aa3dddde358eb67b2343bfd465bdc896d3fbec43a201b27baedc5ef1be1"
+            }
+          }
+        }
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    }
+  ]
+}

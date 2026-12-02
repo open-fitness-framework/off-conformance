@@ -1,0 +1,86 @@
+{
+  "id": "evaluator-expired-at-valid-until-001",
+  "title": "A report whose validUntil equals evaluatedAt has expired and is excluded with EXPIRED.",
+  "description": "The credential validity interval is half-open: validUntil is exclusive (§6.1, §10.2), so at evaluatedAt = validUntil the report is no longer valid and is excluded with EXPIRED (§11). No admissible evidence remains: UNKNOWN and NOT_ASSESSABLE.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: evaluatedAt equals validUntil"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/expired-at-valid-until",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0cac615f0559ec5ac7de654eb2e7e6d1bc45fb5b7f6d61fff7e1db8112d64829"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/expires-at-evaluation",
+            "reasons": {
+              "mustInclude": [
+                "EXPIRED"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

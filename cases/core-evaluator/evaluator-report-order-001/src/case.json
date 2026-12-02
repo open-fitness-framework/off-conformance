@@ -1,0 +1,89 @@
+{
+  "id": "evaluator-report-order-001",
+  "title": "The reports of case evaluator-invalid-signature-fail-001 in reverse order give exactly the same result.",
+  "description": "Report order must not affect the result (§10.1). The request lists the forged report before the baseline report; everything else is case evaluator-invalid-signature-fail-001, so the expected result is identical to it (§8.1, §10.2).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Reordered or identical duplicated reports"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "10.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/report-order",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/forged-fail",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_SIGNATURE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

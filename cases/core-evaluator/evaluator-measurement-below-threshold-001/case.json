@@ -1,0 +1,86 @@
+{
+  "id": "evaluator-measurement-below-threshold-001",
+  "title": "A completed measurement of 0.95 without an EARL outcome is compared with the threshold and fails gte 0.98.",
+  "description": "A completed measurement has no EARL outcome; its measured value is the comparison value (§5.2, §6.3), and successful execution alone never establishes threshold satisfaction (§10.3). 0.95 is below 0.98, so the requirement FAILs with PREDICATE_VIOLATED and the decision is NOT_FIT (§10.4).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: completed measurement without EARL outcome"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "10.3"
+    },
+    {
+      "section": "10.4"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/measurement-below-threshold",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "210294271c4655a883ca2a99c5741e937d0a2f11c38110dae9fceb85456b65d1"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/below-threshold",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

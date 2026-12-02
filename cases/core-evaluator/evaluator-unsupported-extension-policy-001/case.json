@@ -1,0 +1,69 @@
+{
+  "id": "evaluator-unsupported-extension-policy-001",
+  "title": "A trust policy requiring extension E1 gives a core evaluator an evaluation error with UNSUPPORTED_EXTENSION and result null.",
+  "description": "The policy allows sampled coverage and lists E1 in requiredExtensions; the request declares E1 too, so no object is invalid for a missing declaration (§2.2). An unsupported extension in a policy produces an evaluation error with UNSUPPORTED_EXTENSION and result null (§2.2, §10.1). Assumes an evaluator without E1.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: unsupported extension in profile or policy"
+    },
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.5.1"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/unsupported-extension-policy",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8f8426b21d3cfbca6e8609d5561323d4dad69cb5ef44f19d17d67239118b2f0a"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/sampled",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "9af9f251d72e14e40cd466f453788783eef46f6120ad6329c7038b46eaa4c712"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "UNSUPPORTED_EXTENSION"
+      ]
+    }
+  }
+}

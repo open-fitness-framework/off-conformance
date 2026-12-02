@@ -1,0 +1,69 @@
+{
+  "id": "evaluator-operator-type-mismatch-001",
+  "title": "A profile condition using gt on a boolean expected value is invalid: evaluation error with INVALID_PROFILE and result null.",
+  "description": "Boolean values permit only eq and ne (§4.2), and a condition using an operator that is invalid for its expected type makes the profile invalid (§5.2). An invalid profile produces evaluationStatus error and result null (§10.1), with the code INVALID_PROFILE (§11).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "15.1",
+      "row": "Core: Operator invalid for the condition's value type"
+    },
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/operator-type-mismatch",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "db8d2ec4e7b804be090a5579e587aac067fbca7a371da2c0bcb827bd3214ee8f"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}
