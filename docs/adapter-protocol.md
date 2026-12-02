@@ -145,7 +145,7 @@ off-conformance run --adapter "<command>" [<suite dir>] [--class <class>]... [--
                     [--report-dir <dir>] [--timeout <seconds>] [--jobs <n>]
 ```
 
-- `--adapter` is split into arguments by POSIX shell rules (quotes and backslashes group and escape) and **never run through a shell**: `|`, `$VAR`, `*` reach the adapter literally.
+- `--adapter` is split into arguments by POSIX shell rules (quotes and backslashes group and escape) and **never run through a shell**: `|`, `$VAR`, `*` reach the adapter literally. On Windows this means a backslash is an escape character too: write paths with forward slashes (`java -jar C:/tools/adapter.jar`) or in single quotes (`java -jar 'C:	oolsdapter.jar'`).
 - The runner applies `off-conformance check` to the suite (an invalid suite stops the run with exit `2` before the adapter is called) and runs against a freshly generated copy of it in a temporary directory, so it works on a fresh checkout and never changes the working tree.
 - **Selection:** only classes in `info.classes` run (others are skipped, "class not supported"); `--class` and `--case` narrow the selection (unknown values: exit `2`). `active` cases run and count; `disputed` cases run but are reported apart and never change the exit code; `withdrawn` cases do not run and are listed with `replacedBy`. Evaluator cases need definition support (section 5). If no `active` case of the selection can run, the run stops with exit `2` ("nothing to run").
 - `--jobs` runs that many adapter calls at the same time; reports do not depend on it.

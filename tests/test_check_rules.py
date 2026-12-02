@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from helpers import CASES, Json, Suite, ref
+from helpers import CASES, REQUIRES_SYMLINKS, SYMLINKS, Json, Suite, posix_only, ref
 from off_conformance.findings import GENERATOR_RULES, RULES
 
 EV, VE, VA, IS = "core-evaluator", "core-verifier", "core-validator", "core-issuer"
@@ -841,8 +841,14 @@ def _check_example(tmp_path: Path, example: Example) -> None:
     assert matching, "\n".join(finding.line() for finding in findings)
 
 
+SYMLINK_EXAMPLES = {"case-json-outside", "index-path-symlink", "index-location-symlink"}
+"""Examples that create symbolic links."""
+
+
 @pytest.mark.parametrize("example", EXAMPLES, ids=[example.name for example in EXAMPLES])
 def test_invalid_example_is_a_finding(tmp_path: Path, example: Example) -> None:
+    if example.name in SYMLINK_EXAMPLES and not SYMLINKS:
+        pytest.skip("creating symbolic links needs Developer Mode or administrator rights")
     _check_example(tmp_path, example)
 
 
@@ -864,6 +870,7 @@ PERMISSION_EXAMPLES = [
 
 
 @ROOT_ONLY
+@posix_only("permission bits that make a file unreadable to its owner")
 @pytest.mark.parametrize(
     "example", PERMISSION_EXAMPLES, ids=[example.name for example in PERMISSION_EXAMPLES]
 )
@@ -945,6 +952,7 @@ def test_digest_mismatch_names_both_digests(tmp_path: Path) -> None:
     assert ref("x", b'{"changed": true}\n')["digest"]["value"] in finding.message
 
 
+@REQUIRES_SYMLINKS
 def test_index_path_outside_is_not_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """AC-25: a file whose path breaks the rules is never opened."""
     suite = Suite.create(tmp_path / "suite")

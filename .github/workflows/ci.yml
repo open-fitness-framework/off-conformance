@@ -61,3 +61,37 @@ jobs:
           path: coverage.xml
           if-no-files-found: warn
           retention-days: 14
+
+  windows:
+    # The tooling must also run on Windows (docs/stack.md): process trees, result files and
+    # paths differ there. Only the platform-dependent checks run here: the tests (with the
+    # coverage gate) and the suite check. Formatting, lint, type check and actionlint do not
+    # depend on the platform and run in the Linux job (actionlint's script is Linux-only).
+    name: Windows (Python 3.12)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      UV_PYTHON: "3.12"
+      UV_PYTHON_PREFERENCE: only-managed
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.11"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install (uv sync --locked)
+        run: uv sync --locked
+
+      - name: Tests (pytest with the coverage gate)
+        run: uv run --locked pytest
+
+      - name: Suite check (off-conformance check)
+        run: uv run --locked off-conformance check

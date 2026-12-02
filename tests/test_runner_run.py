@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from helpers import CASES
+from helpers import CASES, REQUIRES_SYMLINKS, posix_only
 from off_conformance import runner as runner_module
 from off_conformance.protocol import SUMMARY_SCHEMA
 from off_conformance.schemas import validator
@@ -258,6 +258,7 @@ def test_too_large_result_is_a_harness_failure(
     assert not (reports / "cases" / VERIFIER / "result.json").exists()
 
 
+@REQUIRES_SYMLINKS
 def test_symbolic_link_result_is_never_followed(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -274,6 +275,7 @@ def test_symbolic_link_result_is_never_followed(
     )
 
 
+@posix_only("SIGINT for a process group (test_runner_units covers kill_all there)")
 def test_interruption_terminates_adapters_and_writes_no_reports(tmp_path: Path) -> None:
     """EC-4: Ctrl-C (SIGINT) → processes killed, no report, exit 3."""
     suite = example_suite(tmp_path / "suite")

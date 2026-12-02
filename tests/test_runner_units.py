@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from helpers import CASES
+from helpers import CASES, posix_only
 from off_conformance import protocol
 from off_conformance.adapter import (
     InterruptedRunError,
@@ -152,6 +152,7 @@ def test_issuer_case_without_index_entry_is_an_internal_problem(tmp_path: Path) 
         compare_issuer(case, jws)
 
 
+@posix_only("shell scripts to run as an adapter")
 def test_adapter_vanishing_after_info(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """A case whose adapter cannot be started is a harness failure."""
     suite = example_suite(tmp_path / "suite")
