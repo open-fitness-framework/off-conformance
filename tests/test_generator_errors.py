@@ -16,7 +16,7 @@ from off_conformance.generator import generate_suite
 from off_conformance.suite_check import check_suite
 
 VE = "core-verifier"
-VERIFIER = "verifier-expired-report-001"
+VERIFIER = "verifier-invalid-time-001"
 CASE = f"cases/{VE}/{VERIFIER}"
 MANIFEST = f"{CASE}/src/manifest.json"
 Mutation = Callable[[Path], None]

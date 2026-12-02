@@ -238,33 +238,33 @@ def test_disputed_case_is_reported_apart(
 ) -> None:
     """AC-19, EC-7."""
     suite = example_suite(tmp_path / "suite")
-    clone_case(suite, VERIFIER, "verifier-expired-report-002", status="disputed", issue=ISSUE)
-    clone_case(suite, VERIFIER, "verifier-expired-report-003", status="disputed", issue=ISSUE)
+    clone_case(suite, VERIFIER, "verifier-invalid-time-002", status="disputed", issue=ISSUE)
+    clone_case(suite, VERIFIER, "verifier-invalid-time-003", status="disputed", issue=ISSUE)
     reports = tmp_path / "reports"
     adapter = Adapter(tmp_path / "adapter")
-    adapter.case("verifier-expired-report-002", result={"accepted": True})
-    adapter.case("verifier-expired-report-003", exit=9)
+    adapter.case("verifier-invalid-time-002", result={"accepted": True})
+    adapter.case("verifier-invalid-time-003", exit=9)
     outcome = run(capsys, suite, adapter, "--class", "core-verifier", report_dir=reports)
     assert outcome.code == 0
-    entry = case_entry(reports, "verifier-expired-report-002")
+    entry = case_entry(reports, "verifier-invalid-time-002")
     assert (entry["status"], entry["outcome"], entry["issue"]) == ("disputed", "failed", ISSUE)
     counts = load_summary(reports)["classes"]["core-verifier"]
     assert (counts["passed"], counts["failed"], counts["disputedFailed"]) == (1, 0, 2)
     text = (reports / "report-core-verifier.txt").read_text(encoding="utf-8")
     passed, disputed = text.split("\nDisputed\n")
-    assert f"PASS {VERIFIER}" in passed and "verifier-expired-report-002" not in passed
-    assert "FAIL verifier-expired-report-002 (§8.1): the report must be rejected" in disputed
+    assert f"PASS {VERIFIER}" in passed and "verifier-invalid-time-002" not in passed
+    assert "FAIL verifier-invalid-time-002 (§8.1): the report must be rejected" in disputed
     assert f"  see {ISSUE}" in disputed
     junit = (reports / "junit.xml").read_text(encoding="utf-8")
     assert f'<skipped message="disputed: failed, see {ISSUE}">' in junit
     assert 'failures="0" errors="0" skipped="2"' in junit
     assert "disputed failed" in outcome.out
-    assert (reports / "cases" / "verifier-expired-report-002" / "result.json").is_file()
+    assert (reports / "cases" / "verifier-invalid-time-002" / "result.json").is_file()
 
 
 def test_disputed_passing_case(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     suite = example_suite(tmp_path / "suite")
-    clone_case(suite, VERIFIER, "verifier-expired-report-002")
+    clone_case(suite, VERIFIER, "verifier-invalid-time-002")
     edit_case(suite, VERIFIER, lambda case: case.update(status="disputed", issue=ISSUE))
     reports = tmp_path / "reports"
     outcome = run(
@@ -279,18 +279,18 @@ def test_disputed_passing_case(tmp_path: Path, capsys: pytest.CaptureFixture[str
 def test_withdrawn_case_is_not_run(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     """AC-20, EC-7."""
     suite = example_suite(tmp_path / "suite")
-    clone_case(suite, VERIFIER, "verifier-expired-report-002")
-    for ident in ("verifier-expired-report-003", "verifier-expired-report-004"):
+    clone_case(suite, VERIFIER, "verifier-invalid-time-002")
+    for ident in ("verifier-invalid-time-003", "verifier-invalid-time-004"):
         clone_case(
             suite,
             VERIFIER,
             ident,
             status="withdrawn",
             withdrawnReason="superseded",
-            replacedBy="verifier-expired-report-002",
+            replacedBy="verifier-invalid-time-002",
         )
     clone_case(
-        suite, VERIFIER, "verifier-expired-report-005", status="withdrawn", withdrawnReason="wrong"
+        suite, VERIFIER, "verifier-invalid-time-005", status="withdrawn", withdrawnReason="wrong"
     )
     reports = tmp_path / "reports"
     adapter = Adapter(tmp_path / "adapter")
@@ -299,16 +299,16 @@ def test_withdrawn_case_is_not_run(tmp_path: Path, capsys: pytest.CaptureFixture
     assert sorted(adapter.calls) == [
         "info -",
         f"verify {VERIFIER}",
-        "verify verifier-expired-report-002",
+        "verify verifier-invalid-time-002",
     ]
-    entry = case_entry(reports, "verifier-expired-report-003")
-    assert (entry["outcome"], entry["replacedBy"]) == ("withdrawn", "verifier-expired-report-002")
+    entry = case_entry(reports, "verifier-invalid-time-003")
+    assert (entry["outcome"], entry["replacedBy"]) == ("withdrawn", "verifier-invalid-time-002")
     text = (reports / "report-core-verifier.txt").read_text(encoding="utf-8")
-    assert "WITHDRAWN verifier-expired-report-003: replaced by verifier-expired-report-002" in text
-    assert "WITHDRAWN verifier-expired-report-004: replaced by verifier-expired-report-002" in text
-    assert "WITHDRAWN verifier-expired-report-005: no replacement" in text
+    assert "WITHDRAWN verifier-invalid-time-003: replaced by verifier-invalid-time-002" in text
+    assert "WITHDRAWN verifier-invalid-time-004: replaced by verifier-invalid-time-002" in text
+    assert "WITHDRAWN verifier-invalid-time-005: no replacement" in text
     junit = (reports / "junit.xml").read_text(encoding="utf-8")
-    assert '<skipped message="withdrawn, replaced by verifier-expired-report-002" />' in junit
+    assert '<skipped message="withdrawn, replaced by verifier-invalid-time-002" />' in junit
     assert '<skipped message="withdrawn" />' in junit
     assert load_summary(reports)["totals"]["withdrawn"] == 3
 

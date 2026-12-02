@@ -12,7 +12,7 @@ from off_conformance.keys import b64url, derive_key
 from off_conformance.suite_check import check_suite
 
 VE = "core-verifier"
-VERIFIER = "verifier-expired-report-001"
+VERIFIER = "verifier-invalid-time-001"
 CASE = f"cases/{VE}/{VERIFIER}"
 
 

@@ -130,14 +130,14 @@ def test_every_call_gets_its_own_case_copy(
 ) -> None:
     """AC-8."""
     suite = example_suite(tmp_path / "suite")
-    clone_case(suite, VERIFIER, "verifier-expired-report-002")
+    clone_case(suite, VERIFIER, "verifier-invalid-time-002")
     adapter = Adapter(tmp_path / "adapter")
-    for ident in (VERIFIER, "verifier-expired-report-002"):
+    for ident in (VERIFIER, "verifier-invalid-time-002"):
         adapter.case(ident, touch="adapter-wrote.txt", seen=str(tmp_path / f"{ident}.seen"))
     before = snapshot(suite)
     outcome = run(capsys, suite, adapter, "--class", "core-verifier")
     assert outcome.code == 0, outcome.err
-    for ident in (VERIFIER, "verifier-expired-report-002"):
+    for ident in (VERIFIER, "verifier-invalid-time-002"):
         assert (tmp_path / f"{ident}.seen").read_text(encoding="utf-8") == "False"
     assert snapshot(suite) == before
 
@@ -180,7 +180,7 @@ def test_timeout_kills_the_process_tree_and_continues(
 def _varied(tmp_path: Path) -> tuple[Path, Adapter]:
     suite = example_suite(tmp_path / "suite")
     for number in range(2, 7):
-        clone_case(suite, VERIFIER, f"verifier-expired-report-00{number}")
+        clone_case(suite, VERIFIER, f"verifier-invalid-time-00{number}")
     clone_case(
         suite,
         CASES["core-validator"],
@@ -189,9 +189,9 @@ def _varied(tmp_path: Path) -> tuple[Path, Adapter]:
         issue="https://github.com/open-fitness-framework/off-specification/issues/7",
     )
     adapter = Adapter(tmp_path / "adapter")
-    adapter.case("verifier-expired-report-003", result={"accepted": True})
-    adapter.case("verifier-expired-report-004", exit=3, stderr="boom")
-    adapter.case("verifier-expired-report-005", output="pretty", stdout="hello")
+    adapter.case("verifier-invalid-time-003", result={"accepted": True})
+    adapter.case("verifier-invalid-time-004", exit=3, stderr="boom")
+    adapter.case("verifier-invalid-time-005", output="pretty", stdout="hello")
     adapter.case("validator-profile-unknown-member-002", result={"valid": True})
     return suite, adapter
 

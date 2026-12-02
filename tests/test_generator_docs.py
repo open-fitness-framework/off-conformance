@@ -63,7 +63,7 @@ def test_doc_examples_are_valid() -> None:
     """AC-33: the manifest example is the committed one; the sign examples are valid."""
     blocks = re.findall(r"```json\n(.*?)```", DOC, flags=re.DOTALL)
     manifest = (
-        EXAMPLES / "cases/core-verifier/verifier-expired-report-001/src/manifest.json"
+        EXAMPLES / "cases/core-verifier/verifier-invalid-time-001/src/manifest.json"
     ).read_text(encoding="utf-8")
     assert blocks[0] == manifest
     for block in blocks[1:]:

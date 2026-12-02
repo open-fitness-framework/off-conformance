@@ -55,14 +55,14 @@ fixtures/                    shared sources (committed)
 
 **Output paths** are relative paths with `/`; each segment uses only `A-Z a-z 0-9 . _ -` and does not start with a dot. An output must not lie under `src/`, must not be `case.json`, `artifacts.json` or `.gitignore`, and must not collide with another output, also when letter case is ignored or when one output would be a directory of another. Signed outputs end in `.jws` or `.jwt`, and no other output does; only key entries write `keys/TEST-ONLY-*`.
 
-Example (`cases/core-verifier/verifier-expired-report-001/src/manifest.json`):
+Example (`cases/core-verifier/verifier-invalid-time-001/src/manifest.json`):
 
 ```json
 {
   "artifacts": [
     {
       "id": "https://validator.example/reports/2026-0042",
-      "source": "fixtures:credentials/expired-report.credential.json",
+      "source": "fixtures:credentials/invalid-time-report.credential.json",
       "output": "report.jws",
       "sign": {
         "key": "issuer-a",
@@ -219,7 +219,7 @@ off-conformance generate [<suite dir>] [--case <id>]... [--out <dir>]
 
 ```
 $ off-conformance generate
-removed cases/core-verifier/verifier-expired-report-001/old-report.jws
+removed cases/core-verifier/verifier-invalid-time-001/old-report.jws
 core-evaluator: 1 case built, 0 files written, 0 files removed
 core-verifier: 1 case built, 2 files written, 1 file removed
 core-validator: 1 case built, 0 files written, 0 files removed
@@ -244,8 +244,8 @@ off-conformance check [<suite dir>] [--case <id>]...
 - a case directory without `src/manifest.json` (`manifest-missing`).
 
 ```
-$ off-conformance check --case verifier-expired-report-001
-verifier-expired-report-001: cases/core-verifier/verifier-expired-report-001/case.json#: generated-differs: case.json differs from the bytes regenerated from the sources; run off-conformance generate
+$ off-conformance check --case verifier-invalid-time-001
+verifier-invalid-time-001: cases/core-verifier/verifier-invalid-time-001/case.json#: generated-differs: case.json differs from the bytes regenerated from the sources; run off-conformance generate
 ```
 
 If a new version of `cryptography` or `rfc8785` ever changed RFC 6979 or JCS output, `check` would fail on every signed output; see the runbook in [`operations.md`](operations.md).

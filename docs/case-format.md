@@ -277,12 +277,12 @@ One complete `case.json` per class. They are the example cases of the tooling's 
 
 ### 8.2 Example: `core-verifier`
 
-`cases/core-verifier/verifier-expired-report-001/case.json`:
+`cases/core-verifier/verifier-invalid-time-001/case.json`:
 
 ```json
 {
-  "id": "verifier-expired-report-001",
-  "title": "Rejects a report whose validity period has ended.",
+  "id": "verifier-invalid-time-001",
+  "title": "Rejects a report whose validUntil is before its validFrom.",
   "class": "core-verifier",
   "specRefs": [
     {
@@ -296,7 +296,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
       "id": "https://validator.example/reports/2026-0042",
       "digest": {
         "algorithm": "sha-256",
-        "value": "a99de6bc3a40ce5181ee89e0f285d276bb2ceea61178f09919e11db0e83755f8"
+        "value": "1e3cdd99b95537777aa0536f0468dad7a5a6c38625432d6ff829815870ef8b44"
       }
     },
     "trustPolicy": {
@@ -311,7 +311,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
     "accepted": false,
     "reasons": {
       "mustInclude": [
-        "EXPIRED"
+        "INVALID_TIME"
       ],
       "mustNotInclude": [
         "INVALID_SIGNATURE"

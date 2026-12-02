@@ -28,7 +28,7 @@ from off_conformance.suite_check import check_suite
 
 REPO = Path(__file__).resolve().parents[1]
 VE = "core-verifier"
-VERIFIER = "verifier-expired-report-001"
+VERIFIER = "verifier-invalid-time-001"
 EVALUATOR = "evaluator-expired-report-001"
 ISSUER = "issuer-report-credential-001"
 VALIDATOR = "validator-profile-unknown-member-001"

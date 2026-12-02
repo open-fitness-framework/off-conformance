@@ -1,6 +1,6 @@
 {
-  "id": "verifier-expired-report-001",
-  "title": "Rejects a report whose validity period has ended.",
+  "id": "verifier-invalid-time-001",
+  "title": "Rejects a report whose validUntil is before its validFrom.",
   "class": "core-verifier",
   "specRefs": [
     {
@@ -29,7 +29,7 @@
     "accepted": false,
     "reasons": {
       "mustInclude": [
-        "EXPIRED"
+        "INVALID_TIME"
       ],
       "mustNotInclude": [
         "INVALID_SIGNATURE"
