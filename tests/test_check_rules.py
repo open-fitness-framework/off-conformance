@@ -781,6 +781,29 @@ EXAMPLES = [
         "/expected/errors/mustNotInclude/0",
     ),
     Example(
+        "unspecified-required-reason",
+        "code-unspecified",
+        edit(
+            EV,
+            setitem(
+                ["expected", "requirementResults", 0, "reasons", "mustInclude"], ["UNSPECIFIED"]
+            ),
+        ),
+        "/expected/requirementResults/0/reasons/mustInclude/0",
+    ),
+    Example(
+        "unspecified-required-verifier",
+        "code-unspecified",
+        edit(VE, setitem(["expected", "reasons", "mustInclude"], ["EXPIRED", "UNSPECIFIED"])),
+        "/expected/reasons/mustInclude/1",
+    ),
+    Example(
+        "unspecified-required-validator",
+        "code-unspecified",
+        edit(VA, setitem(["expected", "errors", "mustInclude", 0, "code"], "UNSPECIFIED")),
+        "/expected/errors/mustInclude/0",
+    ),
+    Example(
         "protected-header-missing",
         "issuer-protected-header",
         edit(IS, delitem(["expected", "protectedHeader"])),
@@ -1003,3 +1026,24 @@ def test_withdrawn_case_with_a_valid_replacement(tmp_path: Path) -> None:
     target.write_text(json.dumps(document))
     edit(VE, lambda d: _withdrawn(d, replacedBy="verifier-expired-report-002"))(suite)
     assert suite.findings() == ()
+
+
+def test_unspecified_is_allowed_under_must_not_include(tmp_path: Path) -> None:
+    """OFF §11: a case may forbid UNSPECIFIED; only requiring it is a code-unspecified finding."""
+    suite = Suite.create(tmp_path / "suite")
+    document = suite.load(EV)
+    document["expected"]["requirementResults"][0]["reasons"]["mustNotInclude"] = ["UNSPECIFIED"]
+    suite.save(EV, document)
+    assert [f.line() for f in suite.findings() if f.rule.startswith("code-")] == []
+
+
+@pytest.mark.parametrize("code", ["REPORT_UNAVAILABLE", "COVERAGE_NOT_ALLOWED"])
+def test_codes_added_by_the_specification_are_core_codes(tmp_path: Path, code: str) -> None:
+    """OFF §11 (off-specification#26, #18, #19): the core code list contains these codes."""
+    suite = Suite.create(tmp_path / "suite")
+    document = suite.load(EV)
+    document["expected"]["requirementResults"][0]["excludedTrace"][0]["reasons"] = {
+        "mustInclude": [code]
+    }
+    suite.save(EV, document)
+    assert [f.line() for f in suite.findings() if f.rule.startswith("code-")] == []

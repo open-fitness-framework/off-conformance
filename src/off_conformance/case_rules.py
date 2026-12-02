@@ -3,7 +3,8 @@
 Covers docs/case-format.md: ``id`` and ``class`` versus the directory names, the artifact index
 of accepted proposal #2 (paths confined to the case directory, exact letter case, SHA-256 digests,
 duplicate entries), the resolution of every ArtifactRef (OFF §4.3), duplicate requirement ids,
-codes in both halves of a code set, and ``requiresDomainSupport``.
+codes in both halves of a code set, UNSPECIFIED under ``mustInclude``, and
+``requiresDomainSupport``.
 """
 
 import hashlib
@@ -63,6 +64,9 @@ _CASE_FILE_RULES = {
     PathProblem.LETTER_CASE: "layout-missing-case-json",
     PathProblem.UNREADABLE: "unreadable",
 }
+
+UNSPECIFIED = "UNSPECIFIED"
+"""The generic code of OFF §11 that a case may forbid but never require."""
 
 Tokens = tuple[str | int, ...]
 RefKey = tuple[str, str]
@@ -227,8 +231,21 @@ def _code_set_findings(loaded: LoadedCase) -> Iterator[Finding]:
         return
     for path in _code_set_paths(document, document.get("class")):
         must = _get(document, *path, "mustInclude")
+        if not isinstance(must, list):
+            continue
+        for index, item in enumerate(must):
+            code = item.get("code") if isinstance(item, dict) else item
+            if code == UNSPECIFIED:
+                # OFF §11: UNSPECIFIED only when no listed code fits, so no case can require it.
+                yield loaded.case.finding(
+                    CASE_FILE,
+                    pointer([*path, "mustInclude", index]),
+                    "code-unspecified",
+                    "UNSPECIFIED must not be listed under mustInclude: OFF Section 11 allows it "
+                    "only when no listed code describes the situation",
+                )
         must_not = _get(document, *path, "mustNotInclude")
-        if not isinstance(must, list) or not isinstance(must_not, list):
+        if not isinstance(must_not, list):
             continue
         included = {json.dumps(item, sort_keys=True) for item in must}
         for index, item in enumerate(must_not):

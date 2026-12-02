@@ -80,6 +80,7 @@ RULES: dict[str, str] = {
     "validator-errors": "errors does not fit valid.",
     "code-unknown": "A code is not in the core code list of OFF §11.",
     "code-set-conflict": "The same code or entry is in both mustInclude and mustNotInclude.",
+    "code-unspecified": "UNSPECIFIED is listed under mustInclude.",
     "issuer-protected-header": "protectedHeader is missing or not an object.",
     "issuer-payload": "payload is missing.",
     # Generator (PROJ-4, docs/generator.md)

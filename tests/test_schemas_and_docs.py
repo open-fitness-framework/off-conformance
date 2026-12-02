@@ -47,7 +47,7 @@ def test_check_reads_the_committed_schemas() -> None:
 def test_schema_codes_are_the_core_code_list() -> None:
     schema = json.loads((REPO / "schema" / CASE_SCHEMA).read_text(encoding="utf-8"))
     codes = schema["$defs"]["code"]["enum"]
-    assert len(codes) == len(set(codes)) == 30
+    assert len(codes) == len(set(codes)) == 33
     for code in codes:
         assert f"`{code}`" in DOC
 

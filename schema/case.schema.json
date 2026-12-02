@@ -387,6 +387,7 @@
         "POLICY_UNAVAILABLE",
         "UNSUPPORTED_EXTENSION",
         "RESOURCE_LIMIT",
+        "REPORT_UNAVAILABLE",
         "INVALID_SIGNATURE",
         "UNTRUSTED_ISSUER",
         "UNAUTHORIZED_DEFINITION",
@@ -396,6 +397,7 @@
         "DEFINITION_MISMATCH",
         "PARAMETERS_MISMATCH",
         "METHOD_NOT_ALLOWED",
+        "COVERAGE_NOT_ALLOWED",
         "UNSUPPORTED_DEFINITION",
         "INVALID_TIME",
         "NOT_YET_VALID",
@@ -411,7 +413,8 @@
         "NO_ADMISSIBLE_EVIDENCE",
         "PREDICATE_SATISFIED",
         "PREDICATE_VIOLATED",
-        "CONFLICTING_EVIDENCE"
+        "CONFLICTING_EVIDENCE",
+        "UNSPECIFIED"
       ],
       "x-rule": "code-unknown",
       "x-message": "{value} is not a code of the core code list of OFF Section 11"

@@ -132,9 +132,10 @@ A **code set** is `{"mustInclude": [...], "mustNotInclude": [...]}`; both member
 - No code in `mustNotInclude` may appear.
 - Any other code an implementation reports is allowed and shown for information.
 - A code must not be in both lists of one code set.
-- Codes come from the **core code list** of §11 (families Core input, Core authentication, Core applicability, Core time, Core observation, Core outcome). The suite treats the list as closed; extension codes (such as `REVOKED`) are not allowed in core cases:
+- Codes come from the **core code list** of §11 (families Core input, Core authentication, Core applicability, Core time, Core observation, Core outcome, Core generic). The specification declares the list closed; extension codes (such as `REVOKED`) are not allowed in core cases:
 
-`INVALID_REQUEST`, `INVALID_PROFILE`, `POLICY_UNAVAILABLE`, `UNSUPPORTED_EXTENSION`, `RESOURCE_LIMIT`, `INVALID_SIGNATURE`, `UNTRUSTED_ISSUER`, `UNAUTHORIZED_DEFINITION`, `REPORT_ID_EQUIVOCATION`, `SUBJECT_MISMATCH`, `SCOPE_MISMATCH`, `DEFINITION_MISMATCH`, `PARAMETERS_MISMATCH`, `METHOD_NOT_ALLOWED`, `UNSUPPORTED_DEFINITION`, `INVALID_TIME`, `NOT_YET_VALID`, `EXPIRED`, `STALE_ASSESSMENT`, `EXECUTION_ERROR`, `INCONCLUSIVE`, `NOT_EXECUTED`, `INAPPLICABLE`, `INVALID_VALUE`, `UNIT_MISMATCH`, `DIGEST_MISMATCH`, `NO_ADMISSIBLE_EVIDENCE`, `PREDICATE_SATISFIED`, `PREDICATE_VIOLATED`, `CONFLICTING_EVIDENCE`.
+`INVALID_REQUEST`, `INVALID_PROFILE`, `POLICY_UNAVAILABLE`, `UNSUPPORTED_EXTENSION`, `RESOURCE_LIMIT`, `REPORT_UNAVAILABLE`, `INVALID_SIGNATURE`, `UNTRUSTED_ISSUER`, `UNAUTHORIZED_DEFINITION`, `REPORT_ID_EQUIVOCATION`, `SUBJECT_MISMATCH`, `SCOPE_MISMATCH`, `DEFINITION_MISMATCH`, `PARAMETERS_MISMATCH`, `METHOD_NOT_ALLOWED`, `COVERAGE_NOT_ALLOWED`, `UNSUPPORTED_DEFINITION`, `INVALID_TIME`, `NOT_YET_VALID`, `EXPIRED`, `STALE_ASSESSMENT`, `EXECUTION_ERROR`, `INCONCLUSIVE`, `NOT_EXECUTED`, `INAPPLICABLE`, `INVALID_VALUE`, `UNIT_MISMATCH`, `DIGEST_MISMATCH`, `NO_ADMISSIBLE_EVIDENCE`, `PREDICATE_SATISFIED`, `PREDICATE_VIOLATED`, `CONFLICTING_EVIDENCE`, `UNSPECIFIED`.
+- `UNSPECIFIED` is allowed only under `mustNotInclude`. §11 allows it only when no listed code describes the situation, so a case can never require it; `UNSPECIFIED` under `mustInclude` is a `code-unspecified` finding.
 
 ### 7.2 `core-evaluator`
 
@@ -519,6 +520,7 @@ The rules from `manifest-missing` on come from the generator (PROJ-4, [`generato
 | `validator-errors` | errors does not fit valid. |
 | `code-unknown` | A code is not in the core code list of OFF §11. |
 | `code-set-conflict` | The same code or entry is in both mustInclude and mustNotInclude. |
+| `code-unspecified` | UNSPECIFIED is listed under mustInclude. |
 | `issuer-protected-header` | protectedHeader is missing or not an object. |
 | `issuer-payload` | payload is missing. |
 | `manifest-missing` | A case directory has no src/manifest.json. |
