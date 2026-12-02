@@ -680,34 +680,34 @@ def _committed_outputs(case_dir: Path) -> Iterator[Path]:
         yield case_dir / entry["output"]
 
 
+def _git_ignored(git: str, paths: list[str]) -> list[str]:
+    """The paths ``git check-ignore`` reports as ignored.
+
+    The paths go to git as bytes: text mode would turn ``\n`` into ``\r\n`` on Windows, and
+    git would read every path with a trailing carriage return.
+    """
+    ignored = subprocess.run(  # noqa: S603 - fixed git command on repository paths
+        [git, "check-ignore", "--no-index", "--stdin"],
+        input="\n".join(paths).encode("utf-8") + b"\n",
+        capture_output=True,
+        cwd=REPO,
+        check=False,
+    )
+    assert ignored.returncode in (0, 1), ignored.stderr
+    return ignored.stdout.decode("utf-8").split()
+
+
 def test_committed_outputs_are_not_git_ignored_and_no_jws_is_committed() -> None:
     """AC-10: the readable outputs are committed; no JWS and no private key is."""
     git = shutil.which("git")
     if git is None or not (REPO / ".git").exists():
         pytest.skip("not a git checkout")
     paths = [
-        str(path.relative_to(REPO))
+        (path.relative_to(REPO)).as_posix()
         for case_dir in sorted(CLASS_DIR.iterdir())
         for path in _committed_outputs(case_dir)
     ]
     assert len(paths) > 41 * 3
-    ignored = subprocess.run(  # noqa: S603 - fixed git command on repository paths
-        [git, "check-ignore", "--no-index", "--stdin"],
-        input="\n".join(paths),
-        capture_output=True,
-        text=True,
-        cwd=REPO,
-        check=False,
-    )
-    assert ignored.returncode in (0, 1), ignored.stderr
-    assert ignored.stdout == "", "committed outputs ignored by git:\n" + ignored.stdout
+    assert _git_ignored(git, paths) == [], "committed outputs ignored by git"
     jws = [f"cases/core-verifier/{ident}/report.jwt" for ident in ID.values()]
-    ignored = subprocess.run(  # noqa: S603 - fixed git command on repository paths
-        [git, "check-ignore", "--no-index", "--stdin"],
-        input="\n".join(jws),
-        capture_output=True,
-        text=True,
-        cwd=REPO,
-        check=False,
-    )
-    assert ignored.stdout.split() == jws
+    assert _git_ignored(git, jws) == jws
