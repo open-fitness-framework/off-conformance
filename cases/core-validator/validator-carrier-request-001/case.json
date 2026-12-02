@@ -1,0 +1,29 @@
+{
+  "id": "validator-carrier-request-001",
+  "title": "Accepts the baseline evaluation request that the request cases of the validator class change.",
+  "description": "The baseline request follows §4.1 and §4.2 and the request rules of §9, so it is valid; every other request case of this class changes it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5233274f9e3f3f42d278949e3292bfd27fa565207489ee3e1d9eaf7399122412"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": true
+  }
+}

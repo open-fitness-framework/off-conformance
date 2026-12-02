@@ -1,0 +1,40 @@
+{
+  "id": "validator-unit-missing-001",
+  "title": "Rejects a decimal condition value without a unit.",
+  "description": "§4.2 requires a unit for decimal and integer typed values, so an expected decimal value with a missing unit is malformed and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "edcfea83fcc527d99cd52cd3a4505edddb9bb02c9bc3f4059570b7b5111e6bfa"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "validator-json-lone-surrogate-001",
+  "title": "Rejects a profile whose name contains an escaped lone surrogate.",
+  "description": "§4.1 requires invalid Unicode to be rejected; the escape \\ud800 is a lone surrogate that encodes no Unicode character, so the profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

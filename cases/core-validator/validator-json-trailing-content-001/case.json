@@ -1,0 +1,37 @@
+{
+  "id": "validator-json-trailing-content-001",
+  "title": "Rejects a profile followed by further non-whitespace content.",
+  "description": "§4.1 requires a profile to be one JSON value; trailing content after it (here a second value, {}) makes the bytes malformed JSON, reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "757776991b43a602d04eb3cbf62fe8638ec62febaa763e59677e651554040147"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

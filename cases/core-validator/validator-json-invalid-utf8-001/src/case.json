@@ -1,0 +1,37 @@
+{
+  "id": "validator-json-invalid-utf8-001",
+  "title": "Rejects a profile whose name contains a byte that is not valid UTF-8.",
+  "description": "§4.1 requires UTF-8 JSON and the rejection of invalid Unicode; the byte FF never occurs in UTF-8, so the profile is reported with INVALID_VALUE even though its type cannot be read.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

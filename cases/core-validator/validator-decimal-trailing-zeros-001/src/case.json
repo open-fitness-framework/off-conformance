@@ -1,0 +1,32 @@
+{
+  "id": "validator-decimal-trailing-zeros-001",
+  "title": "Accepts a decimal condition value with a trailing fractional zero.",
+  "description": "The decimal grammar of §4.2 allows trailing fractional zeroes and gives them no numerical effect, so the expected value \"0.980\" is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": true
+  }
+}

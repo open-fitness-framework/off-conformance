@@ -1,0 +1,38 @@
+{
+  "id": "validator-http-report-id-001",
+  "title": "Rejects a credential whose report id uses http instead of https.",
+  "description": "§4.1 requires HTTPS for report identifiers and §6.1 makes the credential id an HTTPS report identifier, so an id without an HTTPS identifier (http://issuer-a.example/reports/baseline) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "22124b81645501875608c6818e753eca9a7ef41f39711fb55068b167bdc7fc03"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/id"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

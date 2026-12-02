@@ -1,0 +1,44 @@
+{
+  "id": "validator-iri-non-ascii-001",
+  "title": "Rejects an iri measurement value that contains a non-ASCII character.",
+  "description": "§4.2 defines an iri value as an absolute URI with only ASCII characters, non-ASCII characters percent-encoded; a non-ASCII iri value (here with ß) is malformed and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "dd482286fba08028070af8a455477f7c766eb4fabde6580a17f409350488a81e"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/value/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

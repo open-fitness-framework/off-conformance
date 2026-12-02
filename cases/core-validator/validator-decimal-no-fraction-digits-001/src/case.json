@@ -1,0 +1,41 @@
+{
+  "id": "validator-decimal-no-fraction-digits-001",
+  "title": "Rejects a decimal condition value with a point but no fraction digits.",
+  "description": "The decimal grammar of §4.2 requires at least one digit after the point, so \"0.\" is malformed and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/condition/expected/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "validator-parameter-negative-zero-001",
+  "title": "Rejects the profile parameter number -0.",
+  "description": "§4.1 says a number in parameters MUST NOT be -0 (negative zero), so the profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5bfb754fd1a42b6199fbded213d91aba9ebc653d083afb70b64ebec1bfab7bd6"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/statement/parameters/sampleSize"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

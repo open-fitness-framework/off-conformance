@@ -1,0 +1,15 @@
+{
+  "artifacts": [
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "source": "profile.json",
+      "output": "profile.json",
+      "raw": true
+    },
+    {
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json",
+      "index": false
+    }
+  ]
+}

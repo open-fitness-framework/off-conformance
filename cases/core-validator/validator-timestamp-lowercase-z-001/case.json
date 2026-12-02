@@ -1,0 +1,41 @@
+{
+  "id": "validator-timestamp-lowercase-z-001",
+  "title": "Rejects an evaluatedAt timestamp ending in a lower-case z.",
+  "description": "The timestamp form of §4.2 is YYYY-MM-DDTHH:MM:SSZ with an upper-case Z and field names and values are case-sensitive (§4.1), so a timestamp ending in z is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "9"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ff17ab13e25f26eca7af8837c4270dcca11c6c76cd79a8a1e0da4993255877fb"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME",
+          "pointer": "/evaluatedAt"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "validator-details-max-integer-001",
+  "title": "Accepts a details number equal to the largest allowed integer.",
+  "description": "§4.1 includes 9007199254740991 in the allowed range for a number in details, so the report body with this upper bound is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c7257bd0e1cfa7b8317449e645f9f865679f85021202678eb4828a90f4d01330"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "validator-json-duplicate-nested-member-001",
+  "title": "Rejects a profile whose requirement has the member description twice.",
+  "description": "§4.1 requires duplicate member names to be rejected in every object, also nested ones, so a requirement with a duplicate member makes the profile malformed (INVALID_VALUE). Both copies carry the same value.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "37d31048a6bc7c9b2a3f6afdea524ac3edfb70f3fcbb7c5f5c184af74f9b128a"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

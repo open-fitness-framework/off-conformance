@@ -1,0 +1,38 @@
+{
+  "id": "validator-timestamp-fraction-001",
+  "title": "Rejects an evaluatedAt timestamp with fractional seconds.",
+  "description": "The timestamp form of §4.2 is YYYY-MM-DDTHH:MM:SSZ with no fractional seconds, so evaluatedAt \"2026-06-15T12:00:00.000Z\" is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME",
+          "pointer": "/evaluatedAt"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

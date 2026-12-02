@@ -1,0 +1,41 @@
+{
+  "id": "validator-integer-negative-zero-001",
+  "title": "Rejects the integer measurement value -0.",
+  "description": "The integer grammar of §4.2 is 0|-?[1-9][0-9]* and §4.2 declares negative zero invalid, so a record value of type integer with value \"-0\" is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/value/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "validator-duration-fraction-001",
+  "title": "Rejects a fractional maxAssessmentAgeSeconds.",
+  "description": "The duration rule of §4.2 allows only integral seconds in integer notation, so maxAssessmentAgeSeconds 1.5 is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "5.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8c1675e655feff22d1a6661f5bb7f3c64e60f8f58593991931e213bf4a622501"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME",
+          "pointer": "/maxAssessmentAgeSeconds"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

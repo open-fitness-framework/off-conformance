@@ -1,0 +1,29 @@
+{
+  "id": "validator-carrier-policy-001",
+  "title": "Accepts the baseline trust policy that the policy cases of the validator class change.",
+  "description": "The baseline trust policy follows §4.1 and §4.2 and the policy rules of §8.2, so it is valid; every other policy case of this class changes it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": true
+  }
+}

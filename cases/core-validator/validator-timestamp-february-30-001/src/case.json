@@ -1,0 +1,38 @@
+{
+  "id": "validator-timestamp-february-30-001",
+  "title": "Rejects an evaluatedAt timestamp on 30 February.",
+  "description": "§4.2 requires a valid UTC calendar timestamp in the timestamp form; 2026-02-30 is no calendar date, so the request is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME",
+          "pointer": "/evaluatedAt"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "validator-decimal-negative-zero-001",
+  "title": "Rejects the decimal condition value -0.",
+  "description": "§4.2 declares negative zero invalid although it matches the decimal grammar's shape, so the expected value \"-0\" is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "fef60bf951b0400440bdfb130121eb6e2677897673b08d53a01b68e807ece9a9"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/condition/expected/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

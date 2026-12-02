@@ -1,0 +1,29 @@
+{
+  "id": "validator-kid-fragment-001",
+  "title": "Accepts a policy key id that is an HTTPS URI with a fragment.",
+  "description": "§4.1 allows an absolute URI to contain a fragment and requires only HTTPS for key identifiers, so the key id https://issuer-a.example#signing-key is valid; the fragment differs from carrier A3's #key-1.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "611cb7e98ab945e435c16964f0aab64d5c1d059f754d31dd0a2eb555b57fd95b"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": true
+  }
+}

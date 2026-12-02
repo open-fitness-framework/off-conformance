@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8c1675e655feff22d1a6661f5bb7f3c64e60f8f58593991931e213bf4a622501"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}
