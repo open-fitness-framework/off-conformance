@@ -5,11 +5,14 @@ fixture world); the expected results themselves come from the specification and 
 not computed here.
 """
 
+import atexit
 import base64
+import functools
 import json
 import re
 import shutil
 import subprocess
+import tempfile
 from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
@@ -187,16 +190,31 @@ def _load(path: Path) -> Json:
     return json.loads(path.read_bytes())
 
 
+@functools.cache
+def _generated() -> Path:
+    """The class directory of a generated copy of the repository's suite.
+
+    It has the git-ignored files (copies of shared fixtures, JWS) that a fresh checkout lacks,
+    so the tests do not depend on a previous ``generate`` in the working tree.
+    """
+    root = Path(tempfile.mkdtemp(prefix="off-conformance-proj6-"))
+    atexit.register(shutil.rmtree, root, ignore_errors=True)
+    copy_sources(REPO, root)
+    result = generate_suite(root)
+    assert not result.errors, result.errors
+    return root / "cases" / "core-evaluator"
+
+
 def _case(ident: str) -> Json:
-    return _load(CLASS_DIR / ident / "case.json")
+    return _load(_generated() / ident / "case.json")
 
 
 def _index_file(ident: str, artifact: Json) -> Json:
-    index = _load(CLASS_DIR / ident / "artifacts.json")["artifacts"]
+    index = _load(_generated() / ident / "artifacts.json")["artifacts"]
     entry = next(
         e for e in index if e["id"] == artifact["id"] and e["digest"] == artifact["digest"]
     )
-    return _load(CLASS_DIR / ident / entry["path"])
+    return _load(_generated() / ident / entry["path"])
 
 
 def _request(ident: str) -> Json:
@@ -385,7 +403,7 @@ def test_row_17_requests_differ_only_in_report_order_or_duplication() -> None:
     assert order == list(reversed(ten))
     duplicate, two = _request(ID["17b"])["reportResources"], _request(ID["2"])["reportResources"]
     assert duplicate == two * 2
-    index = _load(CLASS_DIR / ID["17b"] / "artifacts.json")["artifacts"]
+    index = _load(_generated() / ID["17b"] / "artifacts.json")["artifacts"]
     assert sum(entry["id"] == two[0]["id"] for entry in index) == 1
 
 
@@ -495,13 +513,9 @@ def _verifies(jws: str, jwk: Json) -> bool:
 
 
 @pytest.fixture(scope="module")
-def generated(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """A generated copy of the repository's suite, including the git-ignored JWS."""
-    root = tmp_path_factory.mktemp("suite")
-    copy_sources(REPO, root)
-    result = generate_suite(root)
-    assert not result.errors, result.errors
-    return root
+def generated() -> Path:
+    """The root of the generated copy of the suite, including the git-ignored JWS."""
+    return _generated().parent.parent
 
 
 def test_signed_reports_are_what_the_cases_claim(generated: Path) -> None:
@@ -542,7 +556,7 @@ def test_report_times_of_the_time_rows() -> None:
     """Rows 12, 14 and 15: the times the derivations rely on (§10.2)."""
 
     def credential(number: str, name: str) -> Json:
-        return _load(CLASS_DIR / ID[number] / "reports" / f"{name}.credential.json")
+        return _load(_generated() / ID[number] / "reports" / f"{name}.credential.json")
 
     stale = credential("12", "reissued")["credentialSubject"]["offReport"]
     assert stale["assessment"]["endedAt"] == "2026-05-06T12:00:00Z"  # 40 days before
@@ -558,7 +572,7 @@ def test_extension_rows_declare_e1_in_the_request() -> None:
     for number in ("23a", "23b"):
         assert _request(ID[number])["requiredExtensions"] == e1
     assert _profile(ID["23a"])["requiredExtensions"] == e1
-    assert _load(CLASS_DIR / ID["23b"] / "trust-policy.json")["requiredExtensions"] == e1
+    assert _load(_generated() / ID["23b"] / "trust-policy.json")["requiredExtensions"] == e1
 
 
 # AC-14 -----------------------------------------------------------------------------------------
