@@ -1,0 +1,38 @@
+{
+  "id": "verifier-alg-es384-001",
+  "title": "Rejects a report whose header says ES384 over an ES256 signature.",
+  "description": "§8.1 requires rejecting unnegotiated algorithms: the header names ES384, which the baseline and the policy key do not allow, even though the signature itself is ES256 over the header; the defect is at the JOSE level, so INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9e2ee4b910dcc0ef128ff14c2bd4195651fb9ede61b1c2e5dfa478a8b74a63e3"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

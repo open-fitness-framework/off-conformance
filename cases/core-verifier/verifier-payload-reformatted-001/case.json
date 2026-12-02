@@ -1,0 +1,38 @@
+{
+  "id": "verifier-payload-reformatted-001",
+  "title": "Rejects a report whose payload was reformatted after signing.",
+  "description": "§8.1 requires verifying the original payload bytes without reformatting or canonicalizing them; the payload was reformatted after signing into an indented form of the same JSON, so the signature does not verify: INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "32c2ad1ed99aebbe6c8900fb65f2d45d43f8fb1cb4c7ee754b5d4283f0aec8e1"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

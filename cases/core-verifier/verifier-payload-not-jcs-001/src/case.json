@@ -1,0 +1,32 @@
+{
+  "id": "verifier-payload-not-jcs-001",
+  "title": "Accepts a report whose payload is the credential indented, not in JCS form, signed as it is.",
+  "description": "§8.1 requires verifying the original payload bytes and forbids reformatting or canonicalizing them; it does not require JCS, so an indented payload that was signed as it is must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

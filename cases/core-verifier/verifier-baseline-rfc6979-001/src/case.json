@@ -1,0 +1,35 @@
+{
+  "id": "verifier-baseline-rfc6979-001",
+  "title": "Accepts the baseline report credential signed with ES256 and an RFC 6979 nonce.",
+  "description": "The baseline: the fixed protected header, the JCS credential as payload and a 64-byte R||S ES256 signature by the key the trust policy lists for the kid and issuer satisfy §8.1 and §8.2, so the report must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "verifier-payload-tampered-001",
+  "title": "Rejects a report whose validUntil was changed after signing.",
+  "description": "One payload value (validUntil, one year later) was changed after signing, so the signature over the original bytes does not verify and §8.1 rejects the report with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "49c4d6c590f79b4f1e62eff9bc5763ede1eb1f4cb92b9cd762195739f649a1e3"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

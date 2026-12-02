@@ -1,0 +1,44 @@
+{
+  "id": "verifier-validity-order-001",
+  "title": "Rejects a validly signed report whose validUntil is before its validFrom.",
+  "description": "§6.1 requires validUntil to be later than validFrom, a consistency rule of the credential's own time fields that needs no clock; the defect is a time field, so §6.3 and §8.1 exclude the report with INVALID_TIME.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "64321d826b1cd48cae61f8eba1c569cd18434a0e963dfb782c3a515cea269004"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_TIME"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

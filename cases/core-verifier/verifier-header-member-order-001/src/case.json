@@ -1,0 +1,32 @@
+{
+  "id": "verifier-header-member-order-001",
+  "title": "Accepts a protected header with the four required members in another order.",
+  "description": "§8.1 fixes which members the protected header has, not their order, and the signature covers the original header bytes; a header with kid, cty, typ, alg in this order must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

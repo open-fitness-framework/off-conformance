@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bf3e10293b1a034dea2bfd22ec29171e593d3ca29f9d257096d319123e32d144"
+      },
+      "path": "report.jwt"
+    },
+    {
+      "id": "https://policies.example/roads/issuer-a-two-keys",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "45e028d1902f3f5af074096029c046e5ab78c3e009bcaefd333b5e3219b983af"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}

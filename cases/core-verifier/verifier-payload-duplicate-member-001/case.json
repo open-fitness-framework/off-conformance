@@ -1,0 +1,47 @@
+{
+  "id": "verifier-payload-duplicate-member-001",
+  "title": "Rejects a validly signed report whose payload contains the member id twice.",
+  "description": "§4.1 and §8.1 require rejecting duplicate JSON members; a duplicate member in the payload puts it outside the credential shape, so the report is excluded with INVALID_VALUE (§6.3).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "934275d5b949f098583f1a84c5d1e17d9f72c18b5672b9b06e891f1f65c5e50e"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_VALUE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

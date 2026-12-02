@@ -1,0 +1,44 @@
+{
+  "id": "verifier-proof-member-001",
+  "title": "Rejects a validly signed report whose credential has an embedded proof member.",
+  "description": "The baseline of §8.1 has no embedded proof member and §6.1 does not list one, so the payload is outside the credential shape and the report is excluded with INVALID_VALUE (§6.3).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "fbf53d8c1ae88b5a09a54c7e6155b9aa0e007692b9c5a6743be82c65760c006a"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_VALUE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

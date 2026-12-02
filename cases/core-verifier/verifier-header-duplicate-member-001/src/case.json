@@ -1,0 +1,41 @@
+{
+  "id": "verifier-header-duplicate-member-001",
+  "title": "Rejects a report whose protected header contains alg twice.",
+  "description": "§4.1 and §8.1 require rejecting duplicate JSON members, and a duplicate member in the protected header is a JOSE-level defect, so INVALID_SIGNATURE even though both values are ES256 and the signature verifies.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

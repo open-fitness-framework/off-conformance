@@ -1,0 +1,56 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "source": "fixtures:credentials/baseline.credential.json",
+      "output": "report.jwt",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://issuer-a.example#key-1",
+        "operations": [
+          {
+            "op": "payload-set",
+            "member": "iss",
+            "value": "https://issuer-a.example"
+          },
+          {
+            "op": "payload-set",
+            "member": "iat",
+            "value": 1781085600
+          },
+          {
+            "op": "payload-set",
+            "member": "exp",
+            "value": 1812621600
+          },
+          {
+            "op": "payload-set",
+            "member": "nbf",
+            "value": 1781085600
+          }
+        ],
+        "credentialOutput": "report.credential.json"
+      }
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "source": "fixtures:policies/baseline.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json",
+      "index": false
+    },
+    {
+      "source": "fixtures:definitions/schema-conformity-1.json",
+      "output": "definitions/schema-conformity-1.json",
+      "index": false
+    },
+    {
+      "source": "fixtures:definitions/schema-conformity-2.json",
+      "output": "definitions/schema-conformity-2.json",
+      "index": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "source": "fixtures:credentials/baseline.credential.json",
+      "output": "report.jwt",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://issuer-a.example#key-1",
+        "operations": [
+          {
+            "op": "payload-bytes",
+            "value": "{\n  \"@context\": [\n    \"https://www.w3.org/ns/credentials/v2\",\n    {\n      \"OffFitnessReportCredential\": \"https://www.open-fitness-framework.org/spec/0.3/FitnessReportCredential\",\n      \"OffAssetSnapshot\": \"https://www.open-fitness-framework.org/spec/0.3/AssetSnapshot\",\n      \"offReport\": {\n        \"@id\": \"https://www.open-fitness-framework.org/spec/0.3/report\",\n        \"@type\": \"@json\"\n      }\n    }\n  ],\n  \"id\": \"https://issuer-a.example/reports/baseline\",\n  \"type\": [\n    \"VerifiableCredential\",\n    \"OffFitnessReportCredential\"\n  ],\n  \"issuer\": \"https://issuer-a.example\",\n  \"validFrom\": \"2026-06-10T10:00:00Z\",\n  \"validUntil\": \"2027-06-10T10:00:00Z\",\n  \"credentialSubject\": {\n    \"id\": \"https://data.example/roads/snapshots/2026-06-01\",\n    \"type\": \"OffAssetSnapshot\",\n    \"offReport\": {\n      \"specVersion\": \"0.3-draft\",\n      \"subject\": {\n        \"assetId\": \"https://data.example/roads\",\n        \"representationId\": \"https://data.example/roads/geopackage\",\n        \"snapshotId\": \"https://data.example/roads/snapshots/2026-06-01\",\n        \"digestKind\": \"content\",\n        \"digest\": {\n          \"algorithm\": \"sha-256\",\n          \"value\": \"1ac17d79b91559dcde75730baf275cb3ac2a8f05ea28365d44c0846b79a5d437\"\n        }\n      },\n      \"scope\": {\n        \"kind\": \"whole\"\n      },\n      \"coverage\": {\n        \"kind\": \"complete\"\n      },\n      \"issuedAt\": \"2026-06-10T10:00:00Z\",\n      \"assessment\": {\n        \"id\": \"https://issuer-a.example/runs/baseline\",\n        \"operator\": \"https://issuer-a.example\",\n        \"mode\": \"earl:automatic\",\n        \"method\": {\n          \"id\": \"https://methods.example/roads-quality/1\",\n          \"digest\": {\n            \"algorithm\": \"sha-256\",\n            \"value\": \"86c8697c1f11f588d6ed4ccfc58dcd6d2048e05589766f8e12f615838cae79be\"\n          }\n        },\n        \"startedAt\": \"2026-06-10T08:00:00Z\",\n        \"endedAt\": \"2026-06-10T09:00:00Z\",\n        \"tools\": [\n          {\n            \"id\": \"https://tools.example/roads-checker\",\n            \"version\": \"1.0.0\"\n          }\n        ]\n      },\n      \"assertions\": [\n        {\n          \"id\": \"height-completeness\",\n          \"kind\": \"measurement\",\n          \"definition\": {\n            \"id\": \"https://definitions.example/completeness/1\",\n            \"digest\": {\n              \"algorithm\": \"sha-256\",\n              \"value\": \"805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232\"\n            }\n          },\n          \"parameters\": {\n            \"attribute\": \"height\"\n          },\n          \"executionStatus\": \"completed\",\n          \"value\": {\n            \"type\": \"decimal\",\n            \"value\": \"0.987\",\n            \"unit\": \"http://qudt.org/vocab/unit/UNITLESS\"\n          },\n          \"evidence\": [],\n          \"limitations\": []\n        }\n      ],\n      \"evidence\": []\n    }\n  }\n}\n"
+          }
+        ]
+      }
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "source": "fixtures:policies/baseline.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json",
+      "index": false
+    },
+    {
+      "source": "fixtures:definitions/schema-conformity-1.json",
+      "output": "definitions/schema-conformity-1.json",
+      "index": false
+    },
+    {
+      "source": "fixtures:definitions/schema-conformity-2.json",
+      "output": "definitions/schema-conformity-2.json",
+      "index": false
+    }
+  ]
+}

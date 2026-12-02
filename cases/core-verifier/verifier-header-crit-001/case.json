@@ -1,0 +1,38 @@
+{
+  "id": "verifier-header-crit-001",
+  "title": "Rejects a report whose protected header has a crit member.",
+  "description": "§8.1 fixes exactly four protected header members, so a crit member is an unknown header member and the report is rejected at the JOSE level with INVALID_SIGNATURE.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0a34330abbb7392b53b4a8f6e7fa60e8ff8ef0900938bab9f2c2f3e5f9154a9a"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": false,
+    "reasons": {
+      "mustInclude": [
+        "INVALID_SIGNATURE"
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

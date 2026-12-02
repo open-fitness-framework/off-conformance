@@ -1,0 +1,32 @@
+{
+  "id": "verifier-nonce-label-001",
+  "title": "Accepts the baseline credential signed with a valid nonce that is not RFC 6979.",
+  "description": "§8.1 requires a valid ES256 signature, not a particular nonce derivation; a signature with a non-RFC 6979 nonce verifies under the policy key, so the report must be accepted.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "verifier-short-s-001",
+  "title": "Accepts a signature whose s has a leading zero byte.",
+  "description": "The JOSE encoding of §8.1 is the 32-byte big-endian R and S, so an s below 2^248 starts with a zero byte and the signature is still 64 bytes and valid; a verifier that strips or rejects the zero byte fails.",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0e692454f56e47a2396d4a2ad3c302364ba2bc5940e56088804fe3d6d263286c"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}
