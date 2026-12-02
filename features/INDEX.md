@@ -13,7 +13,7 @@ Next free ID: PROJ-15
 | PROJ-5 | Adapter protocol (versioned document) and runner with JSON, JUnit and text reports | Product | Deployed | [PROJ-5-adapter-protocol-runner](PROJ-5-adapter-protocol-runner/) |
 | PROJ-6 | Core evaluator cases from Section 15.1 | Product | Approved | [PROJ-6-core-evaluator-cases](PROJ-6-core-evaluator-cases/) |
 | PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Approved | [PROJ-7-verifier-cases](PROJ-7-verifier-cases/) |
-| PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Architected | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
+| PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Approved | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
 | PROJ-9 | Issuer cases and output validation | Product | Roadmap | |
 | PROJ-10 | Time, matching, admission and inventory cases | Product | Roadmap | |
 | PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Roadmap | |
