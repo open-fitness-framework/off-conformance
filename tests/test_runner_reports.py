@@ -168,8 +168,7 @@ def test_text_report(mixed: tuple[Path, str]) -> None:
     assert "  additional codes: INVALID_VALUE" in lines
     assert any(line.startswith("FAIL verifier-invalid-time-002 (§8.1): ") for line in lines)
     assert any(
-        line.startswith("FAIL verifier-invalid-time-003 (§8.1): harness failure:")
-        for line in lines
+        line.startswith("FAIL verifier-invalid-time-003 (§8.1): harness failure:") for line in lines
     )
     assert "\\x07" in text and "\x07" not in text
     disputed = lines.index("Disputed")
