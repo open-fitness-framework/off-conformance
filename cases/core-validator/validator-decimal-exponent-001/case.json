@@ -1,0 +1,41 @@
+{
+  "id": "validator-decimal-exponent-001",
+  "title": "Rejects a decimal condition value in exponent notation.",
+  "description": "The decimal grammar of §4.2 is -?(0|[1-9][0-9]*)(\\.[0-9]+)? and forbids exponent notation, so the expected value \"9.8e-1\" is malformed (INVALID_VALUE) although it denotes 0.98.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "daf6500978dfce60d549e044e724ca3605be7b3146b7a77f543fc1b5cb7c8838"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/condition/expected/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

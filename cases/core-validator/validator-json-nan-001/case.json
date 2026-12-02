@@ -1,0 +1,40 @@
+{
+  "id": "validator-json-nan-001",
+  "title": "Rejects a profile with NaN as a number in its parameters.",
+  "description": "§4.1 requires non-finite numbers to be rejected; NaN is not a JSON number at all, so a profile with a non-finite number in its parameters is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4092d55d8b0945d0fd7c8f091815538cc4d2b9acad2853a3fb29c310b7e51c09"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

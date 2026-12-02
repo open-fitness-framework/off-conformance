@@ -1,0 +1,41 @@
+{
+  "id": "validator-boolean-as-string-001",
+  "title": "Rejects a boolean measurement value written as the string \"true\".",
+  "description": "§4.2 represents a boolean typed value as a JSON boolean, so the string \"true\" is malformed and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/value/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

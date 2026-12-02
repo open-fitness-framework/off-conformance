@@ -1,0 +1,41 @@
+{
+  "id": "validator-integer-fraction-001",
+  "title": "Rejects an integer measurement value written with a fraction.",
+  "description": "The integer grammar of §4.2 has no fraction, so a record value of type integer with value \"5.0\" is malformed (INVALID_VALUE) although it denotes an integer.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/value/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

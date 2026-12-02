@@ -1,0 +1,41 @@
+{
+  "id": "validator-parameter-fraction-001",
+  "title": "Rejects a profile parameter number written with a fraction.",
+  "description": "§4.1 requires every number in parameters to be an integer in integer notation and calls 5.0 invalid even though its value is an integer, so the profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ccf4aad8abb526723ea64728777f5a6835fbe68b1f4decd217107c5117bcb06e"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/statement/parameters/sampleSize"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

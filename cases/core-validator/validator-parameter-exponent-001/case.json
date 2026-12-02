@@ -1,0 +1,41 @@
+{
+  "id": "validator-parameter-exponent-001",
+  "title": "Rejects a profile parameter number written with an exponent.",
+  "description": "§4.1 forbids exponents for a number in parameters, so 1e2 is invalid although it denotes the integer 100, and the profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f2afc798aa6fe4445b77bc72523743166b6412c3684a0727c8fb4e4455921f64"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/statement/parameters/sampleSize"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

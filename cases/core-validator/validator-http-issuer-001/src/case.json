@@ -1,0 +1,38 @@
+{
+  "id": "validator-http-issuer-001",
+  "title": "Rejects a credential whose issuer uses http instead of https.",
+  "description": "§4.1 requires HTTPS for issuer identifiers and §6.1 makes the issuer an HTTPS identity, so a credential issuer without an HTTPS identifier (http://issuer-a.example) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/issuer"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

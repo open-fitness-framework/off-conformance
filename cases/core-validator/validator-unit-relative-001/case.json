@@ -1,0 +1,44 @@
+{
+  "id": "validator-unit-relative-001",
+  "title": "Rejects a decimal condition value whose unit is not an absolute URI.",
+  "description": "§4.2 requires an absolute unit URI (§4.1: a URI with a scheme), so the relative unit \"m\" is malformed and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "723f791ae4400b3f8869960ddbc3a992aded2208375df54314f2b82fb358ea08"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/condition/expected/unit"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "validator-duration-negative-001",
+  "title": "Rejects a negative maxAssessmentAgeSeconds.",
+  "description": "The duration rule of §4.2 allows only nonnegative integral seconds (0|[1-9][0-9]*), so maxAssessmentAgeSeconds -1 is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "5.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME",
+          "pointer": "/maxAssessmentAgeSeconds"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

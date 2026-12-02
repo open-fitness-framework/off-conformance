@@ -1,0 +1,37 @@
+{
+  "id": "validator-json-duplicate-member-001",
+  "title": "Rejects a profile whose top-level member version appears twice.",
+  "description": "§4.1 requires duplicate member names to be rejected, so a profile with a duplicate member is malformed and reported with INVALID_VALUE. Both copies carry the same value, so only duplicate detection, not a value check, finds the defect.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b90bb9031180a88b41c595f62921fcb9e21fbb4b48ea8aa781e27f1ea26aa868"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

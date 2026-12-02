@@ -1,0 +1,37 @@
+{
+  "id": "validator-json-bom-001",
+  "title": "Rejects a profile that starts with a UTF-8 byte order mark.",
+  "description": "§4.1 requires core objects to be UTF-8 JSON; a byte order mark is not part of a JSON text (RFC 8259 section 8.1), so a profile with a byte order mark before its value is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b1eb6d4c87f41e8b26d03c338b350e636ee6b7770a1a8828c4a0ca65b7037452"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

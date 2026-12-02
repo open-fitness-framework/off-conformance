@@ -1,0 +1,32 @@
+{
+  "id": "validator-carrier-report-001",
+  "title": "Accepts the baseline report body that the report cases of the validator class change.",
+  "description": "The report body of the baseline credential follows §4.1 and §4.2 and the report rules of §6.2 and §6.3, so it is valid; every other report body case of this class changes it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": true
+  }
+}

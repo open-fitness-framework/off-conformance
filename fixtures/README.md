@@ -1,6 +1,6 @@
 # Shared fixtures
 
-The synthetic fixture world of the core evaluator cases (PROJ-6) and the core verifier cases (PROJ-7). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
+The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7) and the core validator cases (PROJ-8). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
 
 ## Keys and issuers
 
@@ -17,6 +17,10 @@ Test keys are derived from their names (PROJ-4); no key file is committed. The t
 ## Verifier cases
 
 Every `core-verifier` case signs `credentials/baseline.credential.json` (A1 is the valid baseline JWS) and pins `policies/baseline.json`; each other case changes exactly one thing with one operation of the generator ([`docs/generator.md`](../docs/generator.md) section 6). The definitions are copied only because the policy and the credential pin their digests; they are not inputs of `verify`.
+
+## Validator cases
+
+The `core-validator` cases of §4.1 and §4.2 use five carrier objects: the baseline profile, the baseline report body (`report-bodies/baseline.json`), the baseline trust policy, the baseline request and the baseline credential (its JSON payload). The cases `validator-carrier-*-001` validate them unchanged; every other case changes one carrier in exactly one place, either in a case-specific source or, for byte-level defects, in a `raw` source. Outputs the carrier pins with `@digest:` (definitions; for the request also the profile, the policy and the signed baseline report) are built with `index: false`.
 
 ## Subject
 
@@ -47,6 +51,7 @@ Every request and every report binds this snapshot, unless a case changes it (§
 | `profiles/schema-conformity.json` | One requirement `schema-conformity`, parameter `schema`, condition `eq true`. |
 | `policies/baseline.json` | Baseline trust policy: `issuer-a` and `issuer-b`, all three definitions allowed for both, 30 days maximum age, `evidenceAccess` `summary`. |
 | `credentials/baseline.credential.json` | Baseline report `https://issuer-a.example/reports/baseline`: record `height-completeness`, completed measurement `0.987`. |
+| `report-bodies/baseline.json` | The report body (`offReport`) of `credentials/baseline.credential.json` as its own file, the `FitnessReport` carrier of the validator cases; a test keeps both identical. |
 | `credentials/forged-fail.credential.json` | Report `https://issuer-a.example/reports/forged-fail`: `0.95`, signed by `forger` under issuer-a's `kid`. |
 | `requests/baseline.json` | Baseline request: the subject, `evaluatedAt`, the baseline profile, policy and report. |
 

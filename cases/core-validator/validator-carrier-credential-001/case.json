@@ -1,0 +1,29 @@
+{
+  "id": "validator-carrier-credential-001",
+  "title": "Accepts the baseline report credential that the credential cases of the validator class change.",
+  "description": "The baseline credential payload follows §4.1 and §4.2 and the credential rules of §6.1, so it is valid; every other credential case of this class changes it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8d82bea014488e5860a4d655191cc6f5677fa171628c587d4cd8b771ef7fb9fc"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": true
+  }
+}

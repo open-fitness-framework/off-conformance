@@ -1,0 +1,41 @@
+{
+  "id": "validator-details-out-of-range-001",
+  "title": "Rejects a details number just above the largest allowed integer.",
+  "description": "§4.1 limits a number in details to the range -9007199254740991 to 9007199254740991, so 9007199254740992 is out of range and the report body is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ffce2653fea8117a33701742f5e90c922356e486d9362db623184553a1d3b98a"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/details/recordCount"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}
