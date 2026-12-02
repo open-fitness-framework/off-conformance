@@ -22,7 +22,7 @@ GENERATOR_EXAMPLES = Path(__file__).parent / "examples" / "generator"
 
 CASES = {
     "core-evaluator": "evaluator-expired-report-001",
-    "core-verifier": "verifier-expired-report-001",
+    "core-verifier": "verifier-invalid-time-001",
     "core-validator": "validator-profile-unknown-member-001",
     "core-issuer": "issuer-report-credential-001",
 }

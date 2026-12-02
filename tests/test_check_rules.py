@@ -751,7 +751,7 @@ EXAMPLES = [
     Example(
         "code-conflict",
         "code-set-conflict",
-        edit(VE, setitem(["expected", "reasons", "mustNotInclude"], ["EXPIRED"])),
+        edit(VE, setitem(["expected", "reasons", "mustNotInclude"], ["INVALID_TIME"])),
         "/expected/reasons/mustNotInclude/0",
     ),
     Example(
@@ -794,7 +794,7 @@ EXAMPLES = [
     Example(
         "unspecified-required-verifier",
         "code-unspecified",
-        edit(VE, setitem(["expected", "reasons", "mustInclude"], ["EXPIRED", "UNSPECIFIED"])),
+        edit(VE, setitem(["expected", "reasons", "mustInclude"], ["INVALID_TIME", "UNSPECIFIED"])),
         "/expected/reasons/mustInclude/1",
     ),
     Example(
@@ -1027,12 +1027,12 @@ def test_disputed_cases_are_checked_like_any_other(tmp_path: Path) -> None:
 
 def test_withdrawn_case_with_a_valid_replacement(tmp_path: Path) -> None:
     suite = Suite.create(tmp_path / "suite")
-    shutil.copytree(suite.case_dir(VE), suite.root / "cases" / VE / "verifier-expired-report-002")
-    target = suite.root / "cases" / VE / "verifier-expired-report-002" / "case.json"
+    shutil.copytree(suite.case_dir(VE), suite.root / "cases" / VE / "verifier-invalid-time-002")
+    target = suite.root / "cases" / VE / "verifier-invalid-time-002" / "case.json"
     document = json.loads(target.read_text())
-    document["id"] = "verifier-expired-report-002"
+    document["id"] = "verifier-invalid-time-002"
     target.write_text(json.dumps(document))
-    edit(VE, lambda d: _withdrawn(d, replacedBy="verifier-expired-report-002"))(suite)
+    edit(VE, lambda d: _withdrawn(d, replacedBy="verifier-invalid-time-002"))(suite)
     assert suite.findings() == ()
 
 

@@ -2,7 +2,7 @@
   "artifacts": [
     {
       "id": "https://validator.example/reports/2026-0042",
-      "source": "fixtures:credentials/expired-report.credential.json",
+      "source": "fixtures:credentials/invalid-time-report.credential.json",
       "output": "report.jws",
       "sign": {
         "key": "issuer-a",

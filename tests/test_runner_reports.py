@@ -27,25 +27,25 @@ def mixed(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, str]:
     """A run with every outcome: passed, failed, harness failure, skipped, withdrawn, disputed."""
     root = tmp_path_factory.mktemp("reports")
     suite = example_suite(root / "suite")
-    clone_case(suite, VERIFIER, "verifier-expired-report-002")
-    clone_case(suite, VERIFIER, "verifier-expired-report-003")
-    clone_case(suite, VERIFIER, "verifier-expired-report-004", status="disputed", issue=ISSUE)
+    clone_case(suite, VERIFIER, "verifier-invalid-time-002")
+    clone_case(suite, VERIFIER, "verifier-invalid-time-003")
+    clone_case(suite, VERIFIER, "verifier-invalid-time-004", status="disputed", issue=ISSUE)
     clone_case(
         suite,
         VERIFIER,
-        "verifier-expired-report-005",
+        "verifier-invalid-time-005",
         status="withdrawn",
         withdrawnReason="superseded",
         replacedBy=VERIFIER,
     )
     adapter = Adapter(root / "adapter")
     adapter.case(
-        "verifier-expired-report-002",
-        result={"accepted": False, "reasons": ["INVALID_SIGNATURE", "NOT_YET_VALID\u0007"]},
+        "verifier-invalid-time-002",
+        result={"accepted": False, "reasons": ["INVALID_SIGNATURE", "INVALID_VALUE\u0007"]},
     )
-    adapter.case("verifier-expired-report-003", exit=3)
-    adapter.case("verifier-expired-report-004", result={"accepted": True})
-    adapter.case(VERIFIER, result={"accepted": False, "reasons": ["EXPIRED", "INVALID_TIME"]})
+    adapter.case("verifier-invalid-time-003", exit=3)
+    adapter.case("verifier-invalid-time-004", result={"accepted": True})
+    adapter.case(VERIFIER, result={"accepted": False, "reasons": ["INVALID_TIME", "INVALID_VALUE"]})
     reports = root / "reports"
     capsys_out = _run(suite, adapter, reports)
     return reports, capsys_out
@@ -77,10 +77,10 @@ def test_summary_validates_and_has_every_part(mixed: tuple[Path, str]) -> None:
         ISSUER: "passed",
         VALIDATOR: "passed",
         VERIFIER: "passed",
-        "verifier-expired-report-002": "failed",
-        "verifier-expired-report-003": "harness-failure",
-        "verifier-expired-report-004": "failed",
-        "verifier-expired-report-005": "withdrawn",
+        "verifier-invalid-time-002": "failed",
+        "verifier-invalid-time-003": "harness-failure",
+        "verifier-invalid-time-004": "failed",
+        "verifier-invalid-time-005": "withdrawn",
     }
     assert summary["classes"]["core-verifier"] == {
         "passed": 1,
@@ -93,19 +93,19 @@ def test_summary_validates_and_has_every_part(mixed: tuple[Path, str]) -> None:
     }
     assert summary["totals"]["passed"] == 3
     verifier = next(case for case in summary["cases"] if case["id"] == VERIFIER)
-    assert verifier["additionalCodes"] == ["INVALID_TIME"]
+    assert verifier["additionalCodes"] == ["INVALID_VALUE"]
 
 
 def test_failure_messages_have_the_documented_form(mixed: tuple[Path, str]) -> None:
     """AC-30."""
     reports, _out = mixed
     summary = load_summary(reports)
-    failed = next(case for case in summary["cases"] if case["id"] == "verifier-expired-report-002")
+    failed = next(case for case in summary["cases"] if case["id"] == "verifier-invalid-time-002")
     assert failed["messages"] == [
-        "FAIL verifier-expired-report-002 (§8.1): reasons must include EXPIRED; "
-        "got [INVALID_SIGNATURE, NOT_YET_VALID\u0007] (accepted: false)",
-        "FAIL verifier-expired-report-002 (§8.1): reasons must not include INVALID_SIGNATURE; "
-        "got [INVALID_SIGNATURE, NOT_YET_VALID\u0007] (accepted: false)",
+        "FAIL verifier-invalid-time-002 (§8.1): reasons must include INVALID_TIME; "
+        "got [INVALID_SIGNATURE, INVALID_VALUE\u0007] (accepted: false)",
+        "FAIL verifier-invalid-time-002 (§8.1): reasons must not include INVALID_SIGNATURE; "
+        "got [INVALID_SIGNATURE, INVALID_VALUE\u0007] (accepted: false)",
     ]
     for case in summary["cases"]:
         for message in case["messages"]:
@@ -129,17 +129,17 @@ def test_junit_structure_and_schema(mixed: tuple[Path, str]) -> None:
     assert verifier.get("skipped") == "2"
     cases = {case.get("name"): case for case in verifier.findall("testcase")}
     assert all(case.get("classname") == "core-verifier" for case in cases.values())
-    failure = cases["verifier-expired-report-002"].find("failure")
+    failure = cases["verifier-invalid-time-002"].find("failure")
     assert failure is not None
-    assert failure.get("message", "").startswith("FAIL verifier-expired-report-002 (§8.1)")
+    assert failure.get("message", "").startswith("FAIL verifier-invalid-time-002 (§8.1)")
     assert "\\x07" in failure.get("message", "")
-    error = cases["verifier-expired-report-003"].find("error")
+    error = cases["verifier-invalid-time-003"].find("error")
     assert error is not None and "harness failure" in error.get("message", "")
-    disputed = cases["verifier-expired-report-004"].find("skipped")
+    disputed = cases["verifier-invalid-time-004"].find("skipped")
     assert disputed is not None
     assert disputed.get("message") == f"disputed: failed, see {ISSUE}"
     assert "the report must be rejected" in (disputed.text or "")
-    withdrawn = cases["verifier-expired-report-005"].find("skipped")
+    withdrawn = cases["verifier-invalid-time-005"].find("skipped")
     assert (
         withdrawn is not None and withdrawn.get("message") == f"withdrawn, replaced by {VERIFIER}"
     )
@@ -165,17 +165,17 @@ def test_text_report(mixed: tuple[Path, str]) -> None:
         "0 disputed passed, 1 disputed failed",
     ]
     assert f"PASS {VERIFIER}" in lines
-    assert "  additional codes: INVALID_TIME" in lines
-    assert any(line.startswith("FAIL verifier-expired-report-002 (§8.1): ") for line in lines)
+    assert "  additional codes: INVALID_VALUE" in lines
+    assert any(line.startswith("FAIL verifier-invalid-time-002 (§8.1): ") for line in lines)
     assert any(
-        line.startswith("FAIL verifier-expired-report-003 (§8.1): harness failure:")
+        line.startswith("FAIL verifier-invalid-time-003 (§8.1): harness failure:")
         for line in lines
     )
     assert "\\x07" in text and "\x07" not in text
     disputed = lines.index("Disputed")
     withdrawn = lines.index("Withdrawn")
     assert disputed < withdrawn
-    assert lines[withdrawn + 1] == f"WITHDRAWN verifier-expired-report-005: replaced by {VERIFIER}"
+    assert lines[withdrawn + 1] == f"WITHDRAWN verifier-invalid-time-005: replaced by {VERIFIER}"
     evaluator = (reports / "report-core-evaluator.txt").read_text(encoding="utf-8").splitlines()
     assert evaluator[evaluator.index("Skipped") + 1].startswith(
         "SKIP evaluator-expired-report-001: definition support: missing"

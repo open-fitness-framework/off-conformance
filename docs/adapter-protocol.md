@@ -70,13 +70,15 @@ The result is the `FitnessDecision` of OFF §11. The runner checks it against th
 
 | Member | Presence | Content |
 |---|---|---|
-| `accepted` | Required | `true` if the report credential is accepted (signature, header, payload shape, trust policy, times; OFF §8), else `false`. |
+| `accepted` | Required | `true` if the report credential is accepted (signature, header, payload shape, trust policy; OFF §8.1, §8.2), else `false`. Of the time fields, only those that must be consistent within the credential itself are checked (e.g. `validUntil` later than `validFrom`, OFF §6.1). |
 | `reasons` | Required with `accepted: false` | Array of the specification's reason codes (OFF §11). Compared with the case. |
 | `details` | Optional | Array of `{"code": <implementation code>, "pointer": <JSON Pointer or "">}` for diagnosis. Never compared. |
 
+`verify` has no evaluation time and the adapter has no clock: expiry or validity relative to an evaluation time (EXPIRED, NOT_YET_VALID, STALE_ASSESSMENT) is not part of `verify`. It is checked by `evaluate` against the request's `evaluatedAt` (OFF §10.2).
+
 <!-- example: verify-result.schema.json -->
 ```json
-{"accepted":false,"details":[{"code":"jws.expired","pointer":"/validUntil"}],"reasons":["EXPIRED"]}
+{"accepted":false,"details":[{"code":"credential.validity-order","pointer":"/validUntil"}],"reasons":["INVALID_TIME"]}
 ```
 
 <!-- example: verify-result.schema.json -->
