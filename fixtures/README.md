@@ -1,6 +1,6 @@
 # Shared fixtures
 
-The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7) and the core validator cases (PROJ-8). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
+The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7) and the core validator cases (PROJ-8, PROJ-14). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
 
 ## Keys and issuers
 
@@ -21,6 +21,14 @@ Every `core-verifier` case signs `credentials/baseline.credential.json` (A1 is t
 ## Validator cases
 
 The `core-validator` cases of §4.1 and §4.2 use five carrier objects: the baseline profile, the baseline report body (`report-bodies/baseline.json`), the baseline trust policy, the baseline request and the baseline credential (its JSON payload). The cases `validator-carrier-*-001` validate them unchanged; every other case changes one carrier in exactly one place, either in a case-specific source or, for byte-level defects, in a `raw` source. Outputs the carrier pins with `@digest:` (definitions; for the request also the profile, the policy and the signed baseline report) are built with `index: false`.
+
+### Object validity per type (PROJ-14)
+
+The cases of PROJ-14 add the two definitions as carriers (`completeness-1` as the measurement, `schema-conformity-1` as the test), two hand-written decision carriers and one full variant per type that uses every optional core member, so a validator that rejects a legal optional member fails. The cases `validator-carrier-definition-*`, `validator-carrier-decision-*` and `validator-full-*` validate them unchanged; every other case changes one of them, or a PROJ-8 carrier, in exactly one place. A decision pins the baseline request by digest, so its case also builds the request and what the request pins (`index: false`).
+
+The decisions are written by hand from §11, not produced by an implementation. Their `decidedAt` equals the baseline `evaluatedAt`, and their traces name the baseline report by its credential `id` (or, in the full decision's excluded entry, by the `id` of its `reportResources` entry).
+
+The policy key of `validator-policy-key-private-001` carries a private member `d`. The fixture `policies/private-key-member.json` writes it as the placeholder `@key:issuer-a.d`, which the generator allows only in shared fixtures ([`docs/generator.md`](../docs/generator.md) section 3); the case's copy is git-ignored, so the private scalar of the test key is never committed.
 
 ## Subject
 
@@ -54,6 +62,14 @@ Every request and every report binds this snapshot, unless a case changes it (§
 | `report-bodies/baseline.json` | The report body (`offReport`) of `credentials/baseline.credential.json` as its own file, the `FitnessReport` carrier of the validator cases; a test keeps both identical. |
 | `credentials/forged-fail.credential.json` | Report `https://issuer-a.example/reports/forged-fail`: `0.95`, signed by `forger` under issuer-a's `kid`. |
 | `requests/baseline.json` | Baseline request: the subject, `evaluatedAt`, the baseline profile, policy and report. |
+| `definitions/completeness-full-1.json` | Full variant of a definition: `https://definitions.example/completeness-detailed/1`, the measurement of `completeness-1` with `requiredDetails`, `dependencies` (an illustrative schema reference) and `dimension`. |
+| `profiles/height-completeness-full.json` | Full variant of a profile: `https://profiles.example/roads/height-completeness-full`, the baseline profile with `classification` and a requirement `evidence` object (`allowedIssuers` issuer-a, `allowedMethods` the baseline method, `maxAssessmentAgeSeconds` one year, `allowedCoverage` `["complete"]`, `evidenceAccess` `summary`). |
+| `policies/full.json` | Full variant of a trust policy: `https://policies.example/roads/full`, the baseline policy with `allowedMethods` (the baseline method) and `allowedCoverage` `["complete"]`. |
+| `policies/private-key-member.json` | The baseline policy whose issuer-a key has a private member `d`, written as `@key:issuer-a.d` (only used by `validator-policy-key-private-001`). |
+| `report-bodies/full.json` | Full variant of a report body: the baseline body with `assessment.configuration`, `corrects`, the measurement record with `assertedBy`, `details` and a reference to the evidence item `run-log`, a test record `earl:cantTell` with reason EXECUTION_ERROR, an `inconclusive` measurement without a value and an evidence item with `description`. |
+| `decisions/baseline-fit.json` | Completed FIT decision `https://evaluator.example/decisions/baseline-fit` for the baseline request: requirement `completeness` PASS with PREDICATE_SATISFIED and an `acceptedTrace` entry for the baseline report. |
+| `decisions/baseline-error.json` | Error decision `https://evaluator.example/decisions/baseline-error` for the baseline request: `result` null, one error INVALID_PROFILE with a message. |
+| `decisions/full.json` | Full variant of a decision: completed NOT_ASSESSABLE, requirement `completeness` UNKNOWN with NO_ADMISSIBLE_EVIDENCE and `X_NO_TRUSTED_REPORT`, an `excludedTrace` entry without `assertion` with UNTRUSTED_ISSUER, two `limitations`. |
 
 Requests pin signed reports as `<report id>.jwt`; decision traces use the report id itself.
 

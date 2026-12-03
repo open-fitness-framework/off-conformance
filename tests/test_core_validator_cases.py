@@ -183,11 +183,12 @@ def _carrier_bytes(number: str) -> bytes:
 # AC-1, AC-5 ------------------------------------------------------------------------------------
 
 
-def test_core_validator_has_exactly_the_43_cases() -> None:
-    """AC-1: the 43 ids of the tables (A1-A5 included), nothing else in the class directory."""
-    names = sorted(path.name for path in CLASS_DIR.iterdir() if not path.name.startswith("."))
+def test_core_validator_has_the_43_cases() -> None:
+    """AC-1: the 43 ids of the tables (A1-A5 included) are in the class directory; the other
+    cases there are those of PROJ-14 (``test_core_validator_objects.py``)."""
+    names = {path.name for path in CLASS_DIR.iterdir() if not path.name.startswith(".")}
     assert len(TABLE) == 43
-    assert names == sorted(ID.values())
+    assert set(ID.values()) <= names
 
 
 @pytest.mark.parametrize("number", list(TABLE))
@@ -511,14 +512,14 @@ def test_rule_coverage_names_an_uncovered_rule() -> None:
 def test_all_cases_pass_with_the_fake_adapter(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """AC-8: the fake adapter answering exactly the expected results passes all 43 validator
-    cases and every other case."""
+    """AC-8 (and PROJ-14 AC-10): the fake adapter answering exactly the expected results passes
+    all 164 validator cases (43 of PROJ-8, 121 of PROJ-14) and every other case."""
     adapter = Adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, REPO, adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
-    assert classes["core-validator"]["passed"] == 43
+    assert classes["core-validator"]["passed"] == 164
     for totals in classes.values():
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 
@@ -576,7 +577,7 @@ def test_committed_outputs_are_not_git_ignored() -> None:
         pytest.skip("not a git checkout")
     paths = [
         path.relative_to(REPO).as_posix()
-        for case_dir in sorted(CLASS_DIR.iterdir())
+        for case_dir in sorted(CLASS_DIR / ident for ident in ID.values())
         for path in _committed_outputs(case_dir)
     ]
     assert len(paths) == 43 * 3 + len(BYTE_LEVEL) + len(VALUE_LEVEL)
