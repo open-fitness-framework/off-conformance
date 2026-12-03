@@ -19,7 +19,7 @@ Next free ID: PROJ-15
 | PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Roadmap | |
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Roadmap | |
 | PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
-| PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Architected | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
+| PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Approved | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
 
 **Build order:**
 ```
