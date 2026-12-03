@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-parameter-schema-type-001",
+  "title": "Rejects a definition whose parameterSchema is a string.",
+  "description": "§7.1 requires that parameterSchema is a JSON Schema object (draft 2020-12), so the string \"object\" is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:definition.json"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/parameterSchema"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

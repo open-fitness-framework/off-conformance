@@ -1,0 +1,37 @@
+{
+  "id": "validator-report-ended-after-issued-001",
+  "title": "Rejects a report body whose endedAt is after issuedAt.",
+  "description": "§6.2 requires endedAt not after issuedAt, and §4.1 reports the order of time fields with INVALID_TIME, so endedAt 10:30 after issuedAt 10:00 is reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

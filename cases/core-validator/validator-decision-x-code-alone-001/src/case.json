@@ -1,0 +1,34 @@
+{
+  "id": "validator-decision-x-code-alone-001",
+  "title": "Rejects a requirement result whose only reason is an X_ code.",
+  "description": "§11 allows an X_ code only in addition to a listed code, never instead of it, so the reasons [\"X_SATISFIED\"] are reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

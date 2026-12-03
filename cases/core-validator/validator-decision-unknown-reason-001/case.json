@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-unknown-reason-001",
+  "title": "Rejects a requirement result with the reason UNKNOWN_ISSUER.",
+  "description": "§11 makes the reason codes a closed list of reason codes and allows other codes only with the X_ prefix, so UNKNOWN_ISSUER is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1135cdd3bef3d78b0be4f9753e144bde864e5d4488dd02495186001901df8ac1"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirementResults/0/reasons/0"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

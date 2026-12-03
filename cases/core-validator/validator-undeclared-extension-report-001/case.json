@@ -1,0 +1,41 @@
+{
+  "id": "validator-undeclared-extension-report-001",
+  "title": "Rejects a report body with sampled coverage that does not declare E1.",
+  "description": "§2.2 requires a report body using extension semantics to declare them, so an undeclared E1 coverage in a report body (sampled with a samplingPlan, §4.5.1) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.5.1"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9bfb6e165bb3a80f80c9851b9bed265504eae489d73b77aedffbd0c2746dc83d"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/coverage"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

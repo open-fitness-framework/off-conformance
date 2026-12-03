@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-predicate-token-001",
+  "title": "Rejects an accepted trace entry whose predicate is UNKNOWN.",
+  "description": "§11 allows only PASS or FAIL as the acceptedTrace predicate token, so UNKNOWN is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirementResults/0/acceptedTrace/0/predicate"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "validator-carrier-decision-fit-001",
+  "title": "Accepts the completed FIT decision that the decision cases of the validator class change.",
+  "description": "The completed FIT decision has every member of §11, an empty errors array and the reason PREDICATE_SATISFIED for its PASS requirement result, so it is valid; the decision cases of this class change it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": true
+  }
+}

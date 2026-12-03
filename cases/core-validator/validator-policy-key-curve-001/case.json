@@ -1,0 +1,38 @@
+{
+  "id": "validator-policy-key-curve-001",
+  "title": "Rejects a trust policy key on the curve P-384.",
+  "description": "§8.2 requires a P-256 key curve for every policy key (§8.1), so crv P-384 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4c873211f38de073049c5da672bd95c6c0f0d87ba6915e0b6f381c8273e7b8ed"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/keys/0/key/crv"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

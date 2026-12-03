@@ -1,0 +1,35 @@
+{
+  "id": "validator-policy-key-private-001",
+  "title": "Rejects a trust policy key that contains its private member d.",
+  "description": "§8.2 requires a P-256 public JWK without a private member, so a key with d is reported with INVALID_VALUE; the private scalar is that of the test key issuer-a and exists only in the git-ignored generated copy.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "2020f0a54a65d9143ac99ba1346569491793a89cc4ce69377d22118e0cc2b024"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/keys/0/key/d"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

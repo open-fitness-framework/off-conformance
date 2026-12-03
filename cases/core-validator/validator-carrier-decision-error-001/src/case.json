@@ -1,0 +1,26 @@
+{
+  "id": "validator-carrier-decision-error-001",
+  "title": "Accepts the error decision that the error-decision cases of the validator class change.",
+  "description": "The error decision has result null and one error with a listed code and a message as §11 requires, so it is valid; the error-decision cases of this class change it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-error",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": true
+  }
+}

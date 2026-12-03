@@ -1,0 +1,38 @@
+{
+  "id": "validator-required-extensions-empty-001",
+  "title": "Rejects a profile with an empty requiredExtensions array.",
+  "description": "§4.1 says requiredExtensions is omitted when no extensions are needed and, when present, requiredExtensions is nonempty, so an empty array is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "930fb1a8ecb6d765f0cba6a85556696360b61f65d9e56137b1128b94fc9fde80"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requiredExtensions"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

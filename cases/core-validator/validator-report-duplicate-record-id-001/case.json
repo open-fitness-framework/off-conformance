@@ -1,0 +1,40 @@
+{
+  "id": "validator-report-duplicate-record-id-001",
+  "title": "Rejects a report body with two records of the same id.",
+  "description": "§4.1 and §6.3 require unique record ids within the report, so a second record with the same id is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cec19d953e8f3d86de94524ad50c7fc769197b6234643216dceaf31c7f44f546"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

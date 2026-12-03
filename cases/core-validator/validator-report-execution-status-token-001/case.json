@@ -1,0 +1,38 @@
+{
+  "id": "validator-report-execution-status-token-001",
+  "title": "Rejects a measurement whose executionStatus is failed.",
+  "description": "§6.3 allows only the executionStatus token completed, error, inconclusive, notExecuted or inapplicable, so failed is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "62f7d7eb55684d7f092fc966bc0f9d2f6019a81de622d8d6648a2a84e1991333"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/executionStatus"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessDecision",
+  "id": "https://evaluator.example/decisions/full",
+  "request": {
+    "id": "https://evaluator.example/requests/baseline",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "@digest:request.json"
+    }
+  },
+  "evaluator": {
+    "id": "https://evaluator.example/off-evaluator",
+    "version": "1.0.0"
+  },
+  "decidedAt": "2026-06-15T12:00:00Z",
+  "evaluationStatus": "completed",
+  "result": "NOT_ASSESSABLE",
+  "requirementResults": [
+    {
+      "id": "completeness",
+      "outcome": "UNKNOWN",
+      "reasons": [
+        "NO_ADMISSIBLE_EVIDENCE",
+        "X_NO_TRUSTED_REPORT"
+      ],
+      "acceptedTrace": [],
+      "excludedTrace": [
+        {
+          "report": "https://issuer-a.example/reports/baseline.jwt",
+          "reasons": []
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Submitted-only evidence set; no discovery was performed.",
+    "No revocation channel was checked."
+  ]
+}

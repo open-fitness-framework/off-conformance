@@ -1,0 +1,35 @@
+{
+  "id": "validator-type-value-001",
+  "title": "Rejects an object of type TrustPolicy validated as a FitnessProfile.",
+  "description": "§5.1 fixes the type value of the validated type FitnessProfile, so an object whose type is TrustPolicy is not a valid profile and is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/type"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

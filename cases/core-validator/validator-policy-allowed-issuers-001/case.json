@@ -1,0 +1,41 @@
+{
+  "id": "validator-policy-allowed-issuers-001",
+  "title": "Rejects a trust policy with allowedIssuers.",
+  "description": "§5.3 defines allowedIssuers only in a profile and §8.2 does not list it, so a policy with allowedIssuers has an undefined member and is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a2bf57eb3cf335a01d9dde8edd9f6a50f9247598e523260450ddf5964cb6f9de"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/allowedIssuers"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

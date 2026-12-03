@@ -1,0 +1,34 @@
+{
+  "id": "validator-request-report-digest-conflict-001",
+  "title": "Rejects a request that pins one report id with two different digests.",
+  "description": "§9 requires the same report resource id with the same digest, so a second entry with the same id and another digest is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9f880293e915e4fe10cb92379852f5578472e859522b221f351343649005edc1"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

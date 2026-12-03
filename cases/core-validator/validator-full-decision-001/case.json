@@ -1,0 +1,26 @@
+{
+  "id": "validator-full-decision-001",
+  "title": "Accepts a NOT_ASSESSABLE decision with an X_ code, an excluded report without assertion and limitations.",
+  "description": "Under §11 an UNKNOWN result with NO_ADMISSIBLE_EVIDENCE may add an X_ code, an excludedTrace entry may omit assertion and limitations may be nonempty, so the full decision is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "2d1c7afd87ddcf928300091d9cad154cfdac3e7b9395af5ee9a4025178c48989"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": true
+  }
+}

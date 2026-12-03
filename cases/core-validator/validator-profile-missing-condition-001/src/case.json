@@ -1,0 +1,40 @@
+{
+  "id": "validator-profile-missing-condition-001",
+  "title": "Rejects a profile whose requirement has no condition.",
+  "description": "§5.4 says a missing condition makes the profile invalid (§5.2: requirement condition is required), so it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.4"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "validator-missing-member-report-001",
+  "title": "Rejects a report body without coverage.",
+  "description": "§6.2 and §4.5 require report bodies to state coverage, so a report body without the required report body member coverage is invalid and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "4.5"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

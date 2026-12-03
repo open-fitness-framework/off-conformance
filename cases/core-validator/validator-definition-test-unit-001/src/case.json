@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-test-unit-001",
+  "title": "Rejects a test definition with a unit.",
+  "description": "§7.1 allows a unit only for decimal and integer measurements, so a test definition with a unit is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:definition.json"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/unit"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "validator-report-no-started-at-001",
+  "title": "Accepts a report body without startedAt.",
+  "description": "§6.2 makes the assessment startedAt optional, so the report body without it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": true
+  }
+}

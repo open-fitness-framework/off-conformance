@@ -1,0 +1,41 @@
+{
+  "id": "validator-undeclared-extension-credential-001",
+  "title": "Rejects a credential with credentialStatus whose report body does not declare E4.",
+  "description": "§2.2 requires a status-bearing report to declare E4 and §6.1 keeps credentialStatus absent in the core, so an undeclared E4 credentialStatus is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/credentialStatus"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "validator-profile-empty-allowed-coverage-001",
+  "title": "Accepts a profile whose allowedCoverage is an empty array.",
+  "description": "§5.3 makes allowedCoverage an optional array without a nonempty rule, and an empty set only admits nothing, so the profile is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": true
+  }
+}

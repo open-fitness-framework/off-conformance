@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-test-value-type-001",
+  "title": "Rejects a test definition with a valueType.",
+  "description": "§7.1 allows valueType only for a measurement, so a test definition with valueType boolean is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "057f5ac497c4439fddceb8d8ef88df753e60baa185beca74dac55725b24c5e08"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/valueType"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

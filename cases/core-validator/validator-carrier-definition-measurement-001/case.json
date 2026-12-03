@@ -1,0 +1,26 @@
+{
+  "id": "validator-carrier-definition-measurement-001",
+  "title": "Accepts the measurement definition that the definition cases of the validator class change.",
+  "description": "The definition completeness-1 has every member §7.1 requires for a decimal measurement and nothing else, so it is valid; the measurement definition cases of this class change it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": true
+  }
+}

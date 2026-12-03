@@ -1,0 +1,41 @@
+{
+  "id": "validator-report-evidence-http-href-001",
+  "title": "Rejects an evidence item whose href uses http.",
+  "description": "§4.1 and §6.4 require an HTTPS evidence retrieval link, so an http href is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.4"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a596272a85d9bc6d93134a6c609188f3b1307fc521a1d11bd3d1b4950b4e6113"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/evidence/0/href"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

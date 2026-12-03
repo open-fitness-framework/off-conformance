@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b0daa94d2152fe6609621b1d264db8adde73743d77a63e4ec712f42eee63cc44"
+      },
+      "path": "definition.json"
+    }
+  ]
+}

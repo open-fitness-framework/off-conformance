@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-empty-reasons-001",
+  "title": "Rejects a requirement result with an empty reasons array.",
+  "description": "§11 requires nonempty requirement reasons, so an empty array is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "2edde3cf36e69e5bc7ba379ba138c387e47cb02bf77c31091d4e5b8dc9e63afd"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirementResults/0/reasons"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

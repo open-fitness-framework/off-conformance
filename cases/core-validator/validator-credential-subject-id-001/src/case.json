@@ -1,0 +1,34 @@
+{
+  "id": "validator-credential-subject-id-001",
+  "title": "Rejects a credential whose subject id differs from the report body's snapshotId.",
+  "description": "§6.1 requires that the credentialSubject id equals the snapshotId of the report body, so another snapshot URI is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

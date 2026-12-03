@@ -1,0 +1,38 @@
+{
+  "id": "validator-report-record-kind-001",
+  "title": "Rejects a report body whose record kind is assessment.",
+  "description": "§6.3 allows only the record kind token test or measurement, so assessment is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/kind"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

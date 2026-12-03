@@ -1,0 +1,38 @@
+{
+  "id": "validator-digest-length-001",
+  "title": "Rejects a request whose profile digest has 63 characters.",
+  "description": "§4.3 requires a 64-character digest, so the profile's digest cut to 63 characters is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cef3a793b966b0f916dbaf65636722653f88e400d7ed7048dc94a44bfd5e087d"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/profile/digest/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

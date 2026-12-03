@@ -1,0 +1,38 @@
+{
+  "id": "validator-policy-allowed-methods-empty-001",
+  "title": "Rejects a trust policy with an empty allowedMethods array.",
+  "description": "§5.3 makes allowedMethods an optional nonempty array for the policy too (§8.2), so a policy without nonempty allowedMethods is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "142c6b69bf21c946b1c18ccd21d047b721005a3b5448a24ec18c1df3ba40606c"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/allowedMethods"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

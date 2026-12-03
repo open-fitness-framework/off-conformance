@@ -1,0 +1,44 @@
+{
+  "id": "validator-undeclared-extension-profile-001",
+  "title": "Rejects a profile with an E3 acceptance member it does not declare.",
+  "description": "§2.2 makes missing extension declarations invalid and §4.1 allows extension members only when declared, so an undeclared E3 member in a profile (acceptance, §5.4.1) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/acceptance"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

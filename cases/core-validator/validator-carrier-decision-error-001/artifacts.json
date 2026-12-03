@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/decisions/baseline-error",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e405e4f11d788feeac028fa245013547c1ded89eb804844b3c760bbdb0516dbf"
+      },
+      "path": "decision.json"
+    }
+  ]
+}

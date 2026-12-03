@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-kind-001",
+  "title": "Rejects a definition whose kind is metric.",
+  "description": "§7.1 allows only the definition kind token test or measurement, so the kind metric is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:definition.json"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/kind"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

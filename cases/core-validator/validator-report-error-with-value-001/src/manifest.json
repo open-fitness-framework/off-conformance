@@ -1,0 +1,14 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "source": "report-body.json",
+      "output": "report-body.json"
+    },
+    {
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json",
+      "index": false
+    }
+  ]
+}

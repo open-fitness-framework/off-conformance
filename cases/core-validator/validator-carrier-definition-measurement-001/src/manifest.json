@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://definitions.example/completeness/1",
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definition.json"
+    }
+  ]
+}

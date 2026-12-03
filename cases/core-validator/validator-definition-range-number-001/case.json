@@ -1,0 +1,38 @@
+{
+  "id": "validator-definition-range-number-001",
+  "title": "Rejects a decimal definition whose range minimum is a JSON number.",
+  "description": "§7.1 requires each range bound in the representation of valueType and §4.2 represents decimal as a string, so the JSON number 0 as minimum is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "4.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d48e4f64545ee79d61118818e2bcfcb8f1de5a62893793ee02b8be10d0326d1b"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/range/minimum"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-test-range-001",
+  "title": "Rejects a test definition with a range.",
+  "description": "§7.1 allows range only for a measurement, so a test definition with a range is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b0daa94d2152fe6609621b1d264db8adde73743d77a63e4ec712f42eee63cc44"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/range"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

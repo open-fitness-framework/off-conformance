@@ -1,0 +1,26 @@
+{
+  "id": "validator-full-report-001",
+  "title": "Accepts a report body that uses every optional core member and every record form.",
+  "description": "Under §6.2 to §6.4 configuration, corrects, assertedBy, details, a cantTell test with reason EXECUTION_ERROR, an inconclusive measurement without a value and an evidence description are all allowed, so the full report body is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": true
+  }
+}

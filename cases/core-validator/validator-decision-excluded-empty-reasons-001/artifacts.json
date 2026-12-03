@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/decisions/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "eccdbb3fcaa854631594d8646031fd20566e8bff32eca4bca9dca8fd96319f52"
+      },
+      "path": "decision.json"
+    }
+  ]
+}

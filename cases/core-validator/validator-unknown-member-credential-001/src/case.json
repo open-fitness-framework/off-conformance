@@ -1,0 +1,41 @@
+{
+  "id": "validator-unknown-member-credential-001",
+  "title": "Rejects a credential payload with an embedded proof member.",
+  "description": "§8.1 says the baseline has no embedded proof member and §4.1 allows only the members of §6.1 in the payload, so a proof member in the credential payload is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/proof"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

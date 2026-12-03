@@ -1,0 +1,26 @@
+{
+  "id": "validator-full-policy-001",
+  "title": "Accepts a trust policy that uses every optional core member.",
+  "description": "Under §8.2 allowedMethods, maxAssessmentAgeSeconds, allowedCoverage and evidenceAccess are optional core members of a trust policy, so the full policy is valid and a validator rejecting any of them fails.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": true
+  }
+}

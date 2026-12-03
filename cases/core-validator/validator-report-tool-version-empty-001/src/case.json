@@ -1,0 +1,35 @@
+{
+  "id": "validator-report-tool-version-empty-001",
+  "title": "Rejects a tool with an empty version.",
+  "description": "§6.2 requires a nonempty tool version string, so the version \"\" is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assessment/tools/0/version"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

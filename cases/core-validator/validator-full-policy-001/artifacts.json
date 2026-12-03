@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://policies.example/roads/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3dcc827601683edb226913011cf7d6799ac8d606d0296fc9ca39ef27943c3e5d"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}

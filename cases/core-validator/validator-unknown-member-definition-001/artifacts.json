@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "27ad65d42fafc8c388f88a9c74124ff32c6d1743480dee2fdd51c6278a138537"
+      },
+      "path": "definition.json"
+    }
+  ]
+}

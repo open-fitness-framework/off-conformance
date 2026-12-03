@@ -1,0 +1,35 @@
+{
+  "id": "validator-credential-context-v1-001",
+  "title": "Rejects a credential whose first @context entry is the VC 1.1 context.",
+  "description": "§6.1 requires the VC v2 context first, so the VC 1.1 context in its place is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d8d5a421f2746004028c585c0023d4ef0aed09f7c4b68963e30f731382e59638"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/@context/0"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

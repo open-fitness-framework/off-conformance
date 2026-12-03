@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-result-token-001",
+  "title": "Rejects a decision whose result is FITTING.",
+  "description": "§11 allows only the decision result token FIT, NOT_FIT, NOT_ASSESSABLE or null, so FITTING is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/result"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

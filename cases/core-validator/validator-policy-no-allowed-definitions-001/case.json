@@ -1,0 +1,35 @@
+{
+  "id": "validator-policy-no-allowed-definitions-001",
+  "title": "Rejects a trust policy whose issuer has no allowed definitions.",
+  "description": "§8.2 requires nonempty allowedDefinitions for every trusted issuer, so an empty array is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "741809051582fa1b7e9a68429c7c6c10c82cd1221097af3e29e8f71a23ff1192"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/allowedDefinitions"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

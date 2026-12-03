@@ -1,0 +1,32 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "AssertionDefinition",
+  "id": "https://definitions.example/completeness/1",
+  "version": "1",
+  "kind": "measurement",
+  "name": "Attribute completeness",
+  "assessedProperty": "Share of the records of the snapshot whose named attribute is present and non-null.",
+  "parameterSchema": {
+    "type": "object",
+    "required": [
+      "attribute"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "attribute": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "interpretation": "The denominator is the number of records of the snapshot; the numerator is the number of those records whose attribute is present and non-null. The value is numerator divided by denominator. Synthetic definition of the conformance suite.",
+  "indeterminateCases": [
+    "The snapshot contains no record (zero denominator): inconclusive, no value.",
+    "The attribute cannot be read from the records: error, no value."
+  ],
+  "valueType": "decimal",
+  "range": {
+    "minimum": "0",
+    "maximum": "1"
+  }
+}

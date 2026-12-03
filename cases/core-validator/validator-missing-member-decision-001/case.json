@@ -1,0 +1,34 @@
+{
+  "id": "validator-missing-member-decision-001",
+  "title": "Rejects a decision without limitations.",
+  "description": "§11 marks limitations as required, so a decision without the required decision member limitations is invalid and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3fa54862992ffc108cda0221c542054c8c5598a082f36a1e1f082bc2b067f95d"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

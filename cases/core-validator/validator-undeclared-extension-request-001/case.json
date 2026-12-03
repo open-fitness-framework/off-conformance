@@ -1,0 +1,44 @@
+{
+  "id": "validator-undeclared-extension-request-001",
+  "title": "Rejects a request with verificationResources that does not declare E5.",
+  "description": "§2.2 and §4.1 allow extension members only when declared, so an undeclared E5 member in a request (verificationResources, §9.1) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "9.1"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9fd3c4b9c693d9d81765dc961318d9bbb12cdf548d988331f00e8ea1fc06c1eb"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/verificationResources"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

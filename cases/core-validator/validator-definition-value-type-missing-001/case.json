@@ -1,0 +1,34 @@
+{
+  "id": "validator-definition-value-type-missing-001",
+  "title": "Rejects a measurement definition without valueType.",
+  "description": "§7.1 makes valueType required for a measurement, so a measurement definition without it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e2a391611431703b400bad132704c8f9210e5cd8c8835ac86a8780f7bb5590a9"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

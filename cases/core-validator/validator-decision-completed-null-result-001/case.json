@@ -1,0 +1,34 @@
+{
+  "id": "validator-decision-completed-null-result-001",
+  "title": "Rejects a completed decision with result null.",
+  "description": "§11 requires that a completed decision has a result FIT, NOT_FIT or NOT_ASSESSABLE, so null is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1efc5210e164766aacbd63b648a5910beb3f2a3b1e280463f8bba293bfb67747"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

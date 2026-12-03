@@ -1,0 +1,38 @@
+{
+  "id": "validator-unknown-member-policy-001",
+  "title": "Rejects a trust policy with an undefined top-level member.",
+  "description": "§4.1 forbids members other than those specified, so an undefined member in a trust policy (note) makes it malformed and it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "653444c6c96f8fce7e57ff9367426ab1f4aa6a26133928f23fe3316923d70d20"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/note"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

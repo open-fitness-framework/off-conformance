@@ -1,0 +1,26 @@
+{
+  "id": "validator-report-manual-no-tools-001",
+  "title": "Accepts a manual assessment without tools.",
+  "description": "§6.2 requires a tool only for automatic and semi-automatic assessments and lets tools be empty for manual ones, so the report body with mode earl:manual and no tools is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": true
+  }
+}

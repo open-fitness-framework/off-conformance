@@ -1,0 +1,35 @@
+{
+  "id": "validator-credential-subject-type-001",
+  "title": "Rejects a credential whose subject type is AssetSnapshot.",
+  "description": "§6.1 requires the credentialSubject type OffAssetSnapshot, so AssetSnapshot is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "437a87631d9867557732536e302eaa56606cbd163d9a05f5562242d2363cec26"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/credentialSubject/type"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

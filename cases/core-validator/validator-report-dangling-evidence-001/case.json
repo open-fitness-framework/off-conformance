@@ -1,0 +1,41 @@
+{
+  "id": "validator-report-dangling-evidence-001",
+  "title": "Rejects a record that references an evidence id the report does not contain.",
+  "description": "§6.3 requires that every evidence reference resolves within the report (§6.4), so the reference missing-log is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.4"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bcb5df9d4abbc0d972a3bc890e64d33e66dc1209ad7708d9ba87752f8419861a"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/0/evidence/0"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "validator-credential-id-fragment-001",
+  "title": "Rejects a credential whose id has a fragment.",
+  "description": "§6.1 requires a report identifier without a fragment, so the id with #report is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4a30d8e7ed145336353d6b3c179acb6221969719621392f6a247f8ba13d895a1"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/id"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

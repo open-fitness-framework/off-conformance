@@ -1,0 +1,37 @@
+{
+  "id": "validator-credential-valid-until-equal-001",
+  "title": "Rejects a credential whose validUntil equals validFrom.",
+  "description": "§6.1 requires validUntil later than validFrom, and §4.1 reports the order of time fields with INVALID_TIME, so equal times are reported with INVALID_TIME.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "476a9c46da2f5c16d0e26002eb7099940e56662280dbaa2be8619006a91d2767"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_TIME"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

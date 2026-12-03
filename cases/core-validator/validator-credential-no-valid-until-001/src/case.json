@@ -1,0 +1,26 @@
+{
+  "id": "validator-credential-no-valid-until-001",
+  "title": "Accepts a report credential without validUntil.",
+  "description": "§6.1 makes validUntil an optional member of the credential, so the credential without it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "validator-report-completed-without-value-001",
+  "title": "Rejects a completed measurement without a value.",
+  "description": "§6.3 says a completed measurement has a value, so the record with executionStatus completed and no value is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "329fc2f6fdb4351ea1fd8ebdde184383e385ff3de33eab7d39cfffaca672f101"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

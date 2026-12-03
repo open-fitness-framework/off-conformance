@@ -1,0 +1,38 @@
+{
+  "id": "validator-digest-uppercase-001",
+  "title": "Rejects a request whose profile digest is uppercase hexadecimal.",
+  "description": "§4.3 requires a lowercase hexadecimal digest of 64 characters, so the profile's digest in uppercase is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "644cf17b34cec1ce51ccb029191253ee51853d09ed780b2a06612da60698851d"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/profile/digest/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

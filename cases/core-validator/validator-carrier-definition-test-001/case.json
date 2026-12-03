@@ -1,0 +1,26 @@
+{
+  "id": "validator-carrier-definition-test-001",
+  "title": "Accepts the test definition that the test-definition cases of the validator class change.",
+  "description": "The definition schema-conformity-1 is a test with every member §7.1 requires and no measurement-only member, so it is valid; the test definition cases of this class change it in exactly one place.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": true
+  }
+}

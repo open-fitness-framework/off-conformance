@@ -1,0 +1,38 @@
+{
+  "id": "validator-unknown-member-profile-001",
+  "title": "Rejects a profile with an undefined top-level member.",
+  "description": "§4.1 forbids members other than those specified, so an undefined member in a profile (note) makes it malformed and it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/note"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

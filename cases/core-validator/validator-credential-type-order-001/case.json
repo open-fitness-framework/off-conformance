@@ -1,0 +1,35 @@
+{
+  "id": "validator-credential-type-order-001",
+  "title": "Rejects a credential whose type entries are in reverse order.",
+  "description": "§6.1 fixes the credential type array as [\"VerifiableCredential\", \"OffFitnessReportCredential\"] and array order is significant, so the reversed array is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "50a3d20409e77f032e33b873df33f8624efa42653285f4cdc51d57e37afe9c81"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/type"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "validator-policy-algorithm-001",
+  "title": "Rejects a trust policy key with algorithm ES384.",
+  "description": "§8.2 requires the key algorithm ES256 (the baseline algorithm of §8.1), so ES384 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cddcd07c31f08c5c20b6eb3da3ead1e36d4c284c5bca606f849bf35ec91bf9ff"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/keys/0/algorithm"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

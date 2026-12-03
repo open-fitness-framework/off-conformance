@@ -1,0 +1,38 @@
+{
+  "id": "validator-profile-allowed-issuers-empty-001",
+  "title": "Rejects a profile whose evidence constraint has an empty allowedIssuers array.",
+  "description": "§5.3 makes allowedIssuers an optional nonempty array, so a requirement without nonempty allowedIssuers is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/evidence/allowedIssuers"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

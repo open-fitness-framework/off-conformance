@@ -1,0 +1,35 @@
+{
+  "id": "validator-policy-no-keys-001",
+  "title": "Rejects a trust policy whose issuer has no keys.",
+  "description": "§8.2 requires nonempty keys for every trusted issuer, so an empty keys array is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/keys"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

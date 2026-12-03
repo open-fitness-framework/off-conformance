@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-unknown-error-code-001",
+  "title": "Rejects an error decision whose error code is BAD_PROFILE.",
+  "description": "§11 makes the error codes a closed list of error codes and BAD_PROFILE is neither listed nor X_-prefixed, so it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-error",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "efdb5f4151066bfcde5886f054b422c0ac17eff715314b29977d5af355c25f27"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/errors/0/code"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

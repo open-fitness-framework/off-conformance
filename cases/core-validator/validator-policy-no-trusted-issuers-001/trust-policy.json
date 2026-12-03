@@ -1,0 +1,9 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "TrustPolicy",
+  "id": "https://policies.example/roads/baseline",
+  "version": "1",
+  "trustedIssuers": [],
+  "maxAssessmentAgeSeconds": 2592000,
+  "evidenceAccess": "summary"
+}

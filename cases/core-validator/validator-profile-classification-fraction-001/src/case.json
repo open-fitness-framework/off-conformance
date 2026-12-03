@@ -1,0 +1,38 @@
+{
+  "id": "validator-profile-classification-fraction-001",
+  "title": "Rejects a profile whose classification contains the number 1.5.",
+  "description": "§4.1 number rules in classification apply (§5.1), and numbers there must be integers in integer notation, so the fraction 1.5 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/classification/priority"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

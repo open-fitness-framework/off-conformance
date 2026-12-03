@@ -1,0 +1,38 @@
+{
+  "id": "validator-definition-value-type-token-001",
+  "title": "Rejects a measurement definition whose valueType is float.",
+  "description": "§7.1 allows only the valueType token boolean, decimal, integer, string or iri of §4.2, so float is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "4.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8eadc5be061387440a9c371dbdd6540037237725b95314511a5b94b63f9cc7ba"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/valueType"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}
