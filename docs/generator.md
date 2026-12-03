@@ -85,6 +85,7 @@ A placeholder is a whole JSON string value:
 
 - `@digest:<output>`: the SHA-256 (64 lower-case hexadecimal characters) of another output of the same case, e.g. `"value": "@digest:report.jws"` inside an ArtifactRef of `src/case.json`. The target can be any output, also one with `index: false`, a git-ignored one, `case.json` or `artifacts.json`.
 - `@key:<name>.x`, `@key:<name>.y`: the base64url public coordinate of the name-derived key (section 4), e.g. in a trust policy.
+- `@key:<name>.d`: the base64url private scalar of the name-derived key (32 bytes, big-endian). Allowed only in a shared fixture that a case copies without signing: the copy is git-ignored, so the private scalar never reaches Git (used by the validator case of a trust policy whose key has a private member). Anywhere else, in a case source, a signed source or an operation value, it is an error. `check` does not count a `d` member whose value is this placeholder as private key material.
 - `@@` at the start of a string escapes a literal `@`: `"@@digest:x"` becomes `"@digest:x"`.
 - Any other string of the form `@<word>:...` is an error, so a misspelt placeholder never passes silently. Other strings that start with `@` stay as they are.
 

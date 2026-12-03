@@ -21,6 +21,7 @@ from off_conformance.findings import Finding, pointer, quote, sorted_findings
 from off_conformance.generator import CaseBuild, Kind, build_case, stale_files
 from off_conformance.layout import CLASSES, UnknownCaseError, find_cases, select_cases
 from off_conformance.manifest import is_key_path, is_signed_path
+from off_conformance.placeholders import is_private_key_placeholder
 
 __all__ = ["CLASSES", "CheckResult", "UnknownCaseError", "check_format", "check_suite"]
 
@@ -159,7 +160,7 @@ def _decodes_to_object(segment: bytes) -> bool:
 
 def _private_jwk_pointer(value: object, tokens: list[str | int]) -> str | None:
     if isinstance(value, dict):
-        if "kty" in value and "d" in value:
+        if "kty" in value and "d" in value and not is_private_key_placeholder(value["d"]):
             return pointer(tokens)
         items: list[tuple[str | int, object]] = list(value.items())
     elif isinstance(value, list):
