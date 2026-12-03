@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "735349f76a9f511b2eda9447e5585ad79989c5e44752dde9b5e5692b3c2c51da"
+      },
+      "path": "report-body.json"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "validator-missing-member-definition-001",
+  "title": "Rejects a measurement definition without indeterminateCases.",
+  "description": "§7.1 marks indeterminateCases as required, so a definition without the required definition member indeterminateCases is invalid and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "6932b0ac718f3b2097ebf40c2b0a051034df516e092f2f1bd0734a654b0013bf"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

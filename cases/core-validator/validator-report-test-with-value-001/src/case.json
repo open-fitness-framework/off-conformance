@@ -1,0 +1,38 @@
+{
+  "id": "validator-report-test-with-value-001",
+  "title": "Rejects a test record that has a value.",
+  "description": "§6.3 says a test record has no value, so the test record with a value is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions/1/value"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

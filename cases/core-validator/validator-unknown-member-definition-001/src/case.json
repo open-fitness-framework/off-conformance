@@ -1,0 +1,38 @@
+{
+  "id": "validator-unknown-member-definition-001",
+  "title": "Rejects a definition with an undefined top-level member.",
+  "description": "§4.1 forbids members other than those specified, so an undefined member in a definition (note) makes it malformed and it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:definition.json"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/note"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

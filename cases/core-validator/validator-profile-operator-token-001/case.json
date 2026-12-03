@@ -1,0 +1,38 @@
+{
+  "id": "validator-profile-operator-token-001",
+  "title": "Rejects a profile whose condition operator is ge.",
+  "description": "§5.2 allows only the condition operator token eq, ne, lt, lte, gt or gte, so the operator ge is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b390a32261307930bb8b056a458b4f0eddd92b4bd5427650832bb0fbfbc632a5"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/condition/operator"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "validator-undeclared-extension-policy-001",
+  "title": "Rejects a trust policy with allowNoCredentialStatus that does not declare E4.",
+  "description": "§2.2 and §4.1 allow extension members only when declared, so an undeclared E4 member in a trust policy (allowNoCredentialStatus, §8.3) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.3"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "679999ee3530a9696c9c5973ce929358cfd68bdb56fd43e6189a4a5922a5cb9a"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/allowNoCredentialStatus"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

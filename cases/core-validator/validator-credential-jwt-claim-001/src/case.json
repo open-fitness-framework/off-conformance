@@ -1,0 +1,41 @@
+{
+  "id": "validator-credential-jwt-claim-001",
+  "title": "Rejects a credential payload with the registered JWT claim iat.",
+  "description": "§8.1 requires no registered JWT claims in the payload and §4.1 allows only the members of §6.1, so iat is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/iat"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

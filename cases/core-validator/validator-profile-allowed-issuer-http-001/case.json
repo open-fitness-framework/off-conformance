@@ -1,0 +1,41 @@
+{
+  "id": "validator-profile-allowed-issuer-http-001",
+  "title": "Rejects a profile whose allowedIssuers entry uses http.",
+  "description": "§4.1 requires HTTPS for issuer identifiers and §5.3 makes allowedIssuers an array of issuer URIs, so an entry that is no HTTPS issuer in allowedIssuers is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "60bd2721646e143676b8e6216047f48b1062d9f2b3f43fdc3919e82010a8d0ea"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/evidence/allowedIssuers/0"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "validator-request-selection-scope-001",
+  "title": "Rejects a request with a selection scope that does not declare E1.",
+  "description": "§2.2 makes missing declarations invalid and §4.5 keeps scope whole in the core, so an undeclared E1 selection scope (§4.5.1) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.5"
+    },
+    {
+      "section": "4.5.1"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/scope"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

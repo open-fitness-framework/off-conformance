@@ -1,0 +1,38 @@
+{
+  "id": "validator-policy-http-key-id-001",
+  "title": "Rejects a trust policy key id with http.",
+  "description": "§4.1 requires an HTTPS key identifier and §8.2 makes the key id the JWS kid, so the id http://issuer-a.example#key-1 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "35360440a154ece5a9d6d4d56ce20f15b7785d0d8817085b012cd0bbdc5a7876"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/trustedIssuers/0/keys/0/id"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

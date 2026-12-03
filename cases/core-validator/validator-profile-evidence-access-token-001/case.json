@@ -1,0 +1,38 @@
+{
+  "id": "validator-profile-evidence-access-token-001",
+  "title": "Rejects a profile whose evidenceAccess is full.",
+  "description": "§5.3 allows only the evidenceAccess token summary or retrievable, so full is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "64fad0e1768733bedbccf9798931eb89d39aedbb0942274ce740d710d3272a37"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/evidence/evidenceAccess"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "validator-report-evidence-role-token-001",
+  "title": "Rejects an evidence item whose role is data.",
+  "description": "§6.4 allows only the evidence role token log, result, reference, method or other, so data is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.4"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "687b2bea8705195dd9c0b42a816bd7507df53fabbb5ab92f7b7bc1e297a5c0f3"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/evidence/0/role"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "validator-request-repeated-report-resource-001",
+  "title": "Accepts a request that lists the same report resource twice with the same digest.",
+  "description": "§9 only requires entries with the same id to have the same digest, so a repeated identical reportResources entry is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": true
+  }
+}

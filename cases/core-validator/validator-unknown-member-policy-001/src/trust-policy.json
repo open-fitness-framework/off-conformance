@@ -1,0 +1,87 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "TrustPolicy",
+  "id": "https://policies.example/roads/baseline",
+  "version": "1",
+  "trustedIssuers": [
+    {
+      "issuer": "https://issuer-a.example",
+      "keys": [
+        {
+          "id": "https://issuer-a.example#key-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:issuer-a.x",
+            "y": "@key:issuer-a.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/completeness-1.json"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-1.json"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/2",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-2.json"
+          }
+        }
+      ]
+    },
+    {
+      "issuer": "https://issuer-b.example",
+      "keys": [
+        {
+          "id": "https://issuer-b.example#key-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:issuer-b.x",
+            "y": "@key:issuer-b.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/completeness-1.json"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-1.json"
+          }
+        },
+        {
+          "id": "https://definitions.example/schema-conformity/2",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/schema-conformity-2.json"
+          }
+        }
+      ]
+    }
+  ],
+  "maxAssessmentAgeSeconds": 2592000,
+  "evidenceAccess": "summary",
+  "note": "Synthetic note."
+}

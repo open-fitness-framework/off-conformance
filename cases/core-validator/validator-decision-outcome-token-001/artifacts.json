@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "15363e436aa85fbaa58d1f4f76367ad1e4c7102d686475dc9fc22d6419e9378e"
+      },
+      "path": "decision.json"
+    }
+  ]
+}

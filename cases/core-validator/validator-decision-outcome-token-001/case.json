@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-outcome-token-001",
+  "title": "Rejects a requirement result whose outcome is PASSED.",
+  "description": "§11 allows only the requirement outcome token PASS, FAIL, UNKNOWN or CONFLICT, so PASSED is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "15363e436aa85fbaa58d1f4f76367ad1e4c7102d686475dc9fc22d6419e9378e"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirementResults/0/outcome"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

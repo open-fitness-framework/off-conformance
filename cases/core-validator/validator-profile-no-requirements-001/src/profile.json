@@ -1,0 +1,12 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://profiles.example/roads/height-completeness",
+  "version": "1",
+  "name": "Road heights",
+  "purpose": {
+    "id": "https://purposes.example/road-height-model",
+    "description": "Build a height model of the road network."
+  },
+  "requirements": []
+}

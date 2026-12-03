@@ -1,0 +1,34 @@
+{
+  "id": "validator-missing-member-request-001",
+  "title": "Rejects a request without evaluatedAt.",
+  "description": "§9 marks evaluatedAt as required, so a request without the required request member evaluatedAt is invalid and reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5f697bb33d3026fc2fd27892c30281dceff52265dc63f2c1160ded2a399cedf9"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "validator-request-digest-kind-001",
+  "title": "Rejects a request whose subject digestKind is file.",
+  "description": "§4.4 allows only the digestKind token content or manifest, so file is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.4"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "34b0e606b3e01623b95a793878898a5f4d843f4be7499d64156ca76a768fbbda"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/subject/digestKind"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

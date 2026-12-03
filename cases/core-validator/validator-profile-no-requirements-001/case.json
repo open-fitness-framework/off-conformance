@@ -1,0 +1,38 @@
+{
+  "id": "validator-profile-no-requirements-001",
+  "title": "Rejects a profile with an empty requirements array.",
+  "description": "§5.4 says an empty requirements array makes the profile invalid (§5.1: nonempty requirements), so it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.4"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f3e4e25987a81451ec52738c6ead3d7368ef7facbffaf564f31f1ba06a151e75"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

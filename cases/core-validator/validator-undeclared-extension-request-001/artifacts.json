@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9fd3c4b9c693d9d81765dc961318d9bbb12cdf548d988331f00e8ea1fc06c1eb"
+      },
+      "path": "request.json"
+    }
+  ]
+}

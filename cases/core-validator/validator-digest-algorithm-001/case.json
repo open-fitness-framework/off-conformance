@@ -1,0 +1,38 @@
+{
+  "id": "validator-digest-algorithm-001",
+  "title": "Rejects a request whose profile digest algorithm is sha-512.",
+  "description": "§4.3 fixes the digest algorithm sha-256 in this draft, so sha-512 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "022d90b0d6454a315b7db91dea8151b640a548af3494c168d69ff7e7d9eb99c2"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/profile/digest/algorithm"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

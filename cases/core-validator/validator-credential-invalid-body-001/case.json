@@ -1,0 +1,38 @@
+{
+  "id": "validator-credential-invalid-body-001",
+  "title": "Rejects a credential whose embedded report body has no assertions.",
+  "description": "§6.1 carries the report body in offReport and §6.2 requires nonempty assertions, so the credential fails because its embedded report body is valid only with records and is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c939b4e0bff9dd44c90faf31b06f482ed9cad5327a42011199029626125d9ca1"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/credentialSubject/offReport/assertions"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

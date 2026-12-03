@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-excluded-empty-reasons-001",
+  "title": "Rejects an excluded trace entry with an empty reasons array.",
+  "description": "§11 requires nonempty excludedTrace reasons, so an excluded entry with reasons [] is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirementResults/0/excludedTrace/0/reasons"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

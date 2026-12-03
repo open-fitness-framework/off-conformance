@@ -1,0 +1,34 @@
+{
+  "id": "validator-policy-key-off-curve-001",
+  "title": "Rejects a trust policy key whose coordinates are not a point on P-256.",
+  "description": "§8.2 requires a valid P-256 public key, so a key point on P-256 is required and the fixed point (the base point's x with its y plus one) is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

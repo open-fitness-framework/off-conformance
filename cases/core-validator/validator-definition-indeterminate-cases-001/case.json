@@ -1,0 +1,35 @@
+{
+  "id": "validator-definition-indeterminate-cases-001",
+  "title": "Rejects a definition whose indeterminateCases is a string.",
+  "description": "§7.1 requires that indeterminateCases is an array of descriptions, so a single string is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ee662528493ae8f884b5db8ba79f1cdca5c8a441cfeaebbdaa6c452eefa2d49b"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/indeterminateCases"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

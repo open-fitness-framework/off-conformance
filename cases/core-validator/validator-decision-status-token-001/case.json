@@ -1,0 +1,35 @@
+{
+  "id": "validator-decision-status-token-001",
+  "title": "Rejects a decision whose evaluationStatus is failed.",
+  "description": "§11 allows only the evaluationStatus token completed or error, so failed is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "393d2190f7e2fe77864301cf68c3a453adff25ab7130637c023fa647a9906ea4"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/evaluationStatus"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

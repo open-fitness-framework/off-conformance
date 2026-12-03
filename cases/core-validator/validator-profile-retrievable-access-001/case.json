@@ -1,0 +1,44 @@
+{
+  "id": "validator-profile-retrievable-access-001",
+  "title": "Rejects a profile that requires retrievable evidence without declaring E2.",
+  "description": "§5.3 says retrievable requires E2 and §2.2 makes missing declarations invalid, so retrievable evidenceAccess without E2 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "5.3.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e20ca0f1f9d9959082ea83bc9b208b5d84d5f48488b290babce942d8d6a7b897"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/evidence/evidenceAccess"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

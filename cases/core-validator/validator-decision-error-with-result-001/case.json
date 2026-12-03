@@ -1,0 +1,34 @@
+{
+  "id": "validator-decision-error-with-result-001",
+  "title": "Rejects an error decision with result NOT_FIT.",
+  "description": "§11 requires that an error decision has result null, so NOT_FIT is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-error",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "68bfd6f90ef5e4fac06c3387e13111e786a7b852edd9b36ad8d27ce93278c700"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

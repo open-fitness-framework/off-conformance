@@ -1,0 +1,26 @@
+{
+  "id": "validator-request-no-reports-001",
+  "title": "Accepts a request with an empty reportResources array.",
+  "description": "§9 says reportResources may be empty, so the request without reports is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "validator-unknown-member-report-001",
+  "title": "Rejects a report body with an undefined top-level member.",
+  "description": "§4.1 forbids members other than those specified, so an undefined member in a report body (note) makes it malformed and it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "76abd76abbd6b8be1471a0d7770b462131ebb35ea2d2cd6e714ec79b5264a0ef"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/note"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

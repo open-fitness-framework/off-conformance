@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "source": "fixtures:definitions/schema-conformity-1.json",
+      "output": "definition.json"
+    }
+  ]
+}

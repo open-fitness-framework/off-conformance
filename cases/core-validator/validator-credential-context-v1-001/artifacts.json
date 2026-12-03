@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d8d5a421f2746004028c585c0023d4ef0aed09f7c4b68963e30f731382e59638"
+      },
+      "path": "credential.json"
+    }
+  ]
+}

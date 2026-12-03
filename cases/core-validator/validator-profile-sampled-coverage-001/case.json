@@ -1,0 +1,44 @@
+{
+  "id": "validator-profile-sampled-coverage-001",
+  "title": "Rejects a profile that allows sampled coverage without declaring E1.",
+  "description": "§5.3 says including sampled requires E1 and §2.2 makes missing declarations invalid, so sampled allowedCoverage without E1 is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "4.5.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e6cf8bb6cc536c4927be893577b07a15dde1f6f95656bb69b79e7e276b6ee9d4"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/requirements/0/evidence/allowedCoverage/0"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

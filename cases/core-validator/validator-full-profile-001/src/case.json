@@ -1,0 +1,26 @@
+{
+  "id": "validator-full-profile-001",
+  "title": "Accepts a profile that uses every optional core member.",
+  "description": "Under §5.1 and §5.3 classification and a requirement evidence object with allowedIssuers, allowedMethods, maxAssessmentAgeSeconds, allowedCoverage and evidenceAccess are optional core members, so the full profile is valid and a validator rejecting any of them fails.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness-full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": true
+  }
+}

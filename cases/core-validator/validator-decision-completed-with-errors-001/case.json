@@ -1,0 +1,34 @@
+{
+  "id": "validator-decision-completed-with-errors-001",
+  "title": "Rejects a completed decision with an error.",
+  "description": "§11 requires that a completed decision has no errors (errors is empty), so a completed decision with one error is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/baseline-fit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1f43ff17b664a5012718d55d4c968d6f7b42b4118712ac222bddb28d86afe87c"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

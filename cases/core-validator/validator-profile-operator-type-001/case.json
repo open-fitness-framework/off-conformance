@@ -1,0 +1,40 @@
+{
+  "id": "validator-profile-operator-type-001",
+  "title": "Rejects a profile that compares a boolean expected value with gte.",
+  "description": "§5.2 says a condition using an operator that is invalid for its expected type makes the profile invalid, and §4.2 allows only eq and ne for boolean, so the operator valid for the expected type rule fails and the profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "789041a1571f33b7daab68be3360c25076c6f4363d2714be35af530561aae9df"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

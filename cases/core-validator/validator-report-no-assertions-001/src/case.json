@@ -1,0 +1,35 @@
+{
+  "id": "validator-report-no-assertions-001",
+  "title": "Rejects a report body with an empty assertions array.",
+  "description": "§6.2 requires nonempty assertions, so a report body without records is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assertions"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

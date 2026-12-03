@@ -1,0 +1,38 @@
+{
+  "id": "validator-unknown-member-request-001",
+  "title": "Rejects a request with an undefined top-level member.",
+  "description": "§4.1 forbids members other than those specified, so an undefined member in a request (note) makes it malformed and it is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/requests/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c11426645e119f9b4c799a69794b7503cb3dd684c0ceb11e241b9303fb4411ec"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/note"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

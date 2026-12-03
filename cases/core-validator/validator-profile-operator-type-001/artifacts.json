@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "789041a1571f33b7daab68be3360c25076c6f4363d2714be35af530561aae9df"
+      },
+      "path": "profile.json"
+    }
+  ]
+}

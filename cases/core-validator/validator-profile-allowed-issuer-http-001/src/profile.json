@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://profiles.example/roads/height-completeness-full",
+  "version": "1",
+  "name": "Road heights",
+  "purpose": {
+    "id": "https://purposes.example/road-height-model",
+    "description": "Build a height model of the road network."
+  },
+  "requirements": [
+    {
+      "id": "completeness",
+      "description": "At least 0.98 of the road records have a height.",
+      "statement": {
+        "definition": {
+          "id": "https://definitions.example/completeness/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/completeness-1.json"
+          }
+        },
+        "parameters": {
+          "attribute": "height"
+        }
+      },
+      "condition": {
+        "operator": "gte",
+        "expected": {
+          "type": "decimal",
+          "value": "0.98",
+          "unit": "http://qudt.org/vocab/unit/UNITLESS"
+        }
+      },
+      "evidence": {
+        "allowedIssuers": [
+          "http://issuer-a.example"
+        ],
+        "allowedMethods": [
+          {
+            "id": "https://methods.example/roads-quality/1",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "86c8697c1f11f588d6ed4ccfc58dcd6d2048e05589766f8e12f615838cae79be"
+            }
+          }
+        ],
+        "maxAssessmentAgeSeconds": 31536000,
+        "allowedCoverage": [
+          "complete"
+        ],
+        "evidenceAccess": "summary"
+      }
+    }
+  ],
+  "classification": {
+    "dimension": "https://dimensions.example/completeness",
+    "priority": 1
+  }
+}

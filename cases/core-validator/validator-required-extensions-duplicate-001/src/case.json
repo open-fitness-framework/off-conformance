@@ -1,0 +1,40 @@
+{
+  "id": "validator-required-extensions-duplicate-001",
+  "title": "Rejects a profile that lists the E3 extension URI twice.",
+  "description": "§4.1 requires requiredExtensions without duplicates, so listing the provisional E3 URI of §2.2 twice makes the profile invalid and it is reported with INVALID_VALUE whether or not E3 is supported.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

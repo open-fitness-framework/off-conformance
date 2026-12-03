@@ -1,0 +1,38 @@
+{
+  "id": "validator-report-media-type-001",
+  "title": "Rejects an evidence item whose mediaType is json.",
+  "description": "§6.4 requires media type syntax type/subtype (RFC 6838, RFC 9110), so json without a subtype is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.4"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/evidence/0/mediaType"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "validator-credential-context-inline-missing-001",
+  "title": "Rejects a credential whose @context lacks the inline context.",
+  "description": "§6.1 requires the VC v2 context followed by the fixed inline context entry, so an @context without the inline context entry is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a32d511a8c52c8f401fbc550e179ee9c4ed6be2da9e3a87f546ab1d08de96c41"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/@context"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

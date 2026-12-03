@@ -1,0 +1,38 @@
+{
+  "id": "validator-spec-version-001",
+  "title": "Rejects a profile whose specVersion is 0.2-draft.",
+  "description": "§4.1 and §5.1 say specVersion is 0.3-draft throughout, so a profile with specVersion 0.2-draft is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "21c5932a236fc51e2ba61da3f3e68f4c0724d4d87e0827b55319e4d3c0848803"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/specVersion"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "validator-full-definition-001",
+  "title": "Accepts a measurement definition that uses every optional core member.",
+  "description": "Under §7.1 requiredDetails, dependencies and dimension are optional members of a definition, so the full definition is valid and a validator rejecting any of them fails.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://definitions.example/completeness-detailed/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3a34905d7462d7db8d14a2c1964b47fc34f84d3c6089719bf91302bcc4a7fcaf"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": true
+  }
+}

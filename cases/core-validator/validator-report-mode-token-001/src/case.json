@@ -1,0 +1,35 @@
+{
+  "id": "validator-report-mode-token-001",
+  "title": "Rejects a report body whose assessment mode is earl:auto.",
+  "description": "§6.2 allows only the assessment mode token earl:automatic, earl:manual, earl:semiAuto, earl:undisclosed or earl:unknownMode, so earl:auto is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "type": "FitnessReport"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/assessment/mode"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}
