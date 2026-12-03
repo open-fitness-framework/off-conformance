@@ -1,10 +1,12 @@
 """Placeholders in generator sources (the notation of the ``off-specification`` example build).
 
 A JSON string value is a placeholder if it is ``@digest:<output>`` (the SHA-256 of another output
-of the same case) or ``@key:<name>.x`` / ``@key:<name>.y`` (a base64url public coordinate of a
-name-derived key). A string that starts with ``@@`` stands for itself with one ``@`` less. Any
-other string of the form ``@<word>:...`` is an error, so a misspelt placeholder never passes. In
-raw sources the same tokens, including their quotes, are replaced on the bytes.
+of the same case), ``@key:<name>.x`` / ``@key:<name>.y`` (a base64url public coordinate of a
+name-derived key) or ``@key:<name>.d`` (its base64url private scalar; the generator allows it only
+in shared fixtures, whose copies are git-ignored). A string that starts with ``@@`` stands for
+itself with one ``@`` less. Any other string of the form ``@<word>:...`` is an error, so a
+misspelt placeholder never passes. In raw sources the same tokens, including their quotes, are
+replaced on the bytes.
 """
 
 import re
@@ -21,7 +23,8 @@ _RAW_TOKEN = re.compile(rb'"@([^"\\\x00-\x1f]*)"')
 
 @dataclass(frozen=True)
 class Placeholder:
-    """A placeholder: ``kind`` is ``digest`` or ``key``; ``at`` locates it in its file."""
+    """A placeholder: ``kind`` is ``digest`` or ``key`` (``coordinate`` ``x``, ``y`` or ``d``);
+    ``at`` locates it in its file."""
 
     kind: str
     target: str
@@ -53,9 +56,11 @@ def interpret(text: str, at: str) -> Placeholder | str:
         return Placeholder("digest", target, "", at)
     if text.startswith("@key:"):
         name, dot, coordinate = text[len("@key:") :].rpartition(".")
-        if not dot or coordinate not in ("x", "y"):
+        if not dot or coordinate not in ("x", "y", "d"):
             raise PlaceholderError(
-                at, "placeholder-invalid", f"{text!r} must be @key:<name>.x or @key:<name>.y"
+                at,
+                "placeholder-invalid",
+                f"{text!r} must be @key:<name>.x, @key:<name>.y or @key:<name>.d",
             )
         problem = key_name_problem(name)
         if problem is not None:
@@ -136,3 +141,14 @@ def substitute_raw(data: bytes, resolve: Callable[[Placeholder], str]) -> bytes:
         position = match.end()
     parts.append(data[position:])
     return b"".join(parts)
+
+
+def is_private_key_placeholder(value: object) -> bool:
+    """Whether ``value`` is exactly a well-formed ``@key:<name>.d`` placeholder string."""
+    if not isinstance(value, str) or not value.startswith("@key:"):
+        return False
+    try:
+        found = interpret(value, "")
+    except PlaceholderError:
+        return False
+    return isinstance(found, Placeholder) and found.coordinate == "d"

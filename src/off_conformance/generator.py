@@ -19,7 +19,7 @@ from off_conformance.ecdsa import NonceError, Signer
 from off_conformance.findings import Finding, sorted_findings
 from off_conformance.jsonio import Json, JsonSourceError, format_json, parse_json
 from off_conformance.jws import Jws, JwsError, SignatureCheckError, build_jws
-from off_conformance.keys import TestKey, derive_key
+from off_conformance.keys import TestKey, b64url, derive_key
 from off_conformance.layout import CLASSES, find_cases, select_cases
 from off_conformance.manifest import (
     CASE_OUTPUT,
@@ -202,6 +202,8 @@ class _Builder:
         if placeholder.kind == "digest":
             return sha256_hex(self.outputs[placeholder.target])
         key = self.key(placeholder.target)
+        if placeholder.coordinate == "d":
+            return b64url(key.d.to_bytes(32, "big"))
         return key.x_b64 if placeholder.coordinate == "x" else key.y_b64
 
     def substitute(self, source: _Source) -> Json:
@@ -216,8 +218,23 @@ class _Builder:
             return self.formatted(source.file, self.substitute(source))
 
         node = _Node(path, kind, produce)
-        self.add_deps(node, source.file, self.placeholders(source))
+        found = self.placeholders(source)
+        if kind is not Kind.FIXTURE_COPY:
+            self.no_private_scalar(source.file, found)
+        self.add_deps(node, source.file, found)
         return node
+
+    def no_private_scalar(self, file: str, found: Iterable[Placeholder]) -> None:
+        """``@key:<name>.d`` only in copies of shared fixtures, which are git-ignored."""
+        for placeholder in found:
+            if placeholder.kind == "key" and placeholder.coordinate == "d":
+                raise self.error(
+                    file,
+                    placeholder.at,
+                    "placeholder-invalid",
+                    "@key:<name>.d (a private scalar) is allowed only in a shared fixture "
+                    "copied without signing, whose copy is git-ignored",
+                )
 
     def formatted(self, file: str, value: Json) -> bytes:
         try:
@@ -282,6 +299,8 @@ class _Builder:
             raise self.error(self.manifest_file, entry.at, "manifest-invalid", "raw and sign")
         deps = self.placeholders(source)
         operation_deps = self.operation_placeholders(sign.operations)
+        self.no_private_scalar(source.file, deps)
+        self.no_private_scalar(self.manifest_file, operation_deps)
         jws_node = _Node(entry.output, Kind.SIGNED, lambda: self.signed(entry, source).compact)
         self.add_deps(jws_node, source.file, deps)
         self.add_deps(jws_node, self.manifest_file, operation_deps)
