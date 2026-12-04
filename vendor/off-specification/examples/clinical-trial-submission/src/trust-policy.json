@@ -1,0 +1,131 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "TrustPolicy",
+  "id": "https://aurelia-pharma.example/policies/regulatory-submission",
+  "version": "4",
+  "requiredExtensions": [
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E1",
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E2",
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E4"
+  ],
+  "trustedIssuers": [
+    {
+      "issuer": "https://conformiq.example/issuer",
+      "keys": [
+        {
+          "id": "https://conformiq.example/issuer#2026",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:conformiq.x",
+            "y": "@key:conformiq.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://defs.subdata-wg.example/fda-trc-dataset-content/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "3160b1184b875132ad53b052936aab5c31393bcd6e2b68ea62b425974cc3546f"
+          }
+        },
+        {
+          "id": "https://defs.subdata-wg.example/define-xml-validity/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "520d93f515318c2cac24c0f45abb2c58586fc443bc9d846175339c8a8b805008"
+          }
+        },
+        {
+          "id": "https://defs.subdata-wg.example/conformance-rule-violations/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "311291e7e84c68f5b29339e499ea3af8aeb77baf97a019ae156553a2f938c9d7"
+          }
+        }
+      ]
+    },
+    {
+      "issuer": "https://corecheck.example/issuer",
+      "keys": [
+        {
+          "id": "https://corecheck.example/issuer#svc-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:corecheck.x",
+            "y": "@key:corecheck.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://defs.subdata-wg.example/conformance-rule-violations/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "311291e7e84c68f5b29339e499ea3af8aeb77baf97a019ae156553a2f938c9d7"
+          }
+        }
+      ]
+    },
+    {
+      "issuer": "https://clinaudit.example/issuer",
+      "keys": [
+        {
+          "id": "https://clinaudit.example/issuer#audit-2026",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:clinaudit.x",
+            "y": "@key:clinaudit.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/source-data-error-rate-1.0.json"
+          }
+        }
+      ]
+    },
+    {
+      "issuer": "https://aurelia-pharma.example/data-management",
+      "keys": [
+        {
+          "id": "https://aurelia-pharma.example/data-management#dm-1",
+          "algorithm": "ES256",
+          "key": {
+            "kty": "EC",
+            "crv": "P-256",
+            "x": "@key:dm.x",
+            "y": "@key:dm.y"
+          }
+        }
+      ],
+      "allowedDefinitions": [
+        {
+          "id": "https://defs.subdata-wg.example/database-lock-attestation/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "459fdcbd4d0feac1550c80ab87125670baca6676063923891feac51879cd9d2a"
+          }
+        }
+      ]
+    }
+  ],
+  "maxAssessmentAgeSeconds": 15552000,
+  "allowedCoverage": [
+    "complete",
+    "sampled"
+  ],
+  "evidenceAccess": "retrievable",
+  "allowNoCredentialStatus": false,
+  "maxStatusAgeSeconds": 86400
+}

@@ -36,6 +36,8 @@ build-backend = "uv_build"
 line-length = 100
 target-version = "py312"
 src = ["src", "tests"]
+# The vendored OFF examples (PROJ-11) are an unchanged copy, never linted or run.
+extend-exclude = ["vendor"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S"]
@@ -45,7 +47,7 @@ select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

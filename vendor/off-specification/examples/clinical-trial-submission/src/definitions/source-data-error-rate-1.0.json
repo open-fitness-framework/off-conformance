@@ -1,0 +1,57 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "AssertionDefinition",
+  "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+  "version": "1.0.0",
+  "kind": "measurement",
+  "name": "Error rate of critical data points against source documents",
+  "assessedProperty": "How often the values of critical data points in a tabulation dataset differ from the source documents they were transcribed from.",
+  "parameterSchema": {
+    "type": "object",
+    "required": [
+      "criticalFields",
+      "confidenceLevel"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "criticalFields": {
+        "type": "object",
+        "required": [
+          "id",
+          "digest"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "object"
+          }
+        }
+      },
+      "confidenceLevel": {
+        "type": "string",
+        "pattern": "^0\\.[0-9]+$"
+      }
+    }
+  },
+  "interpretation": "The population is every critical data point, as listed in the pinned criticalFields document, of every subject in the snapshot. A data point is discrepant if its value differs from the source document after the normalisations listed in criticalFields. With complete coverage, the value is the number of discrepant data points divided by the population size. With sampled coverage, the audited data points are selected according to the pinned sampling plan, and the value is the one-sided upper confidence bound at confidenceLevel for the proportion of discrepant data points, computed with the exact Clopper-Pearson method and treating the audited data points as a simple random sample of the population. In both cases the value is rounded upward to six decimal places.",
+  "indeterminateCases": [
+    "No data point was audited: inconclusive, no value.",
+    "Source documents are unavailable for more than 5 % of the selected data points: inconclusive, no value."
+  ],
+  "valueType": "decimal",
+  "unit": "http://qudt.org/vocab/unit/UNITLESS",
+  "range": {
+    "minimum": "0",
+    "maximum": "1"
+  },
+  "requiredDetails": {
+    "dataPointsAudited": "Number of data points compared with source, as an integer string.",
+    "discrepancies": "Number of discrepant data points found, as an integer string.",
+    "observedRate": "discrepancies divided by dataPointsAudited, rounded upward to six decimal places, as a decimal string.",
+    "sitesAudited": "Number of sites whose documents were consulted, as an integer string.",
+    "subjectsAudited": "Number of subjects whose data points were audited, as an integer string."
+  },
+  "dimension": "https://defs.subdata-wg.example/dimensions/accuracy"
+}

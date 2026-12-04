@@ -5,3 +5,5 @@ cases/** -text
 fixtures/** -text
 tests/examples/**/cases/** -text
 tests/examples/**/fixtures/** -text
+# The vendored OFF examples are byte-exact copies of the specification repository (PROJ-11).
+vendor/** -text

@@ -1,0 +1,184 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://aurelia-pharma.example/profiles/fda-sdtm-submission-readiness",
+  "version": "1.0.0",
+  "name": "SDTM submission readiness for FDA NDAs, studies starting after 15 March 2025",
+  "purpose": {
+    "id": "https://aurelia-pharma.example/purposes/fda-nda-sdtm-submission",
+    "description": "Submit SDTM tabulation data to the FDA as part of an NDA without technical rejection and with data that are conformant, accurate against source, and derived from a properly locked database. SDTMIG 3.4 and Define-XML 2.1. Not a statement that the FDA will accept the submission."
+  },
+  "requiredExtensions": [
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E1"
+  ],
+  "requirements": [
+    {
+      "id": "trc-content",
+      "description": "Trial summary with study start date, demographics and define.xml are present (TRC rules 1734 and 1736).",
+      "statement": {
+        "definition": {
+          "id": "https://defs.subdata-wg.example/fda-trc-dataset-content/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "3160b1184b875132ad53b052936aab5c31393bcd6e2b68ea62b425974cc3546f"
+          }
+        },
+        "parameters": {
+          "criteria": {
+            "id": "https://www.fda.gov/media/87056/download",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "b6b92b06a03c1e8d4aef61fa1cfd0d89142429c17825ee889603b7305553cefa"
+            }
+          },
+          "rules": [
+            "1734",
+            "1736"
+          ],
+          "standard": "SDTM"
+        }
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "define-xml",
+      "description": "define.xml is valid against the Define-XML 2.1 schema.",
+      "statement": {
+        "definition": {
+          "id": "https://defs.subdata-wg.example/define-xml-validity/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "520d93f515318c2cac24c0f45abb2c58586fc443bc9d846175339c8a8b805008"
+          }
+        },
+        "parameters": {
+          "schemaBundle": {
+            "id": "https://subdata-wg.example/bundles/define-xml-2.1-schemas.zip",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "a64ad23a42c6fbf46370831f0bd7fa1a209ab51d9108aa9844a55f63907d6f96"
+            }
+          }
+        }
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    },
+    {
+      "id": "conformance",
+      "description": "No error-level violations of the CDISC SDTMIG 3.4 conformance rules and the FDA Business Rules v1.5.",
+      "statement": {
+        "definition": {
+          "id": "https://defs.subdata-wg.example/conformance-rule-violations/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "311291e7e84c68f5b29339e499ea3af8aeb77baf97a019ae156553a2f938c9d7"
+          }
+        },
+        "parameters": {
+          "ruleSets": [
+            {
+              "id": "https://subdata-wg.example/rulesets/cdisc-sdtmig-3.4-conformance-2026-11.json",
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "9518e4cdb1c45c8378cef3f4ae2e879a452ed0cbf2061ec8b97ad3bae83ad4ec"
+              }
+            },
+            {
+              "id": "https://subdata-wg.example/rulesets/fda-business-rules-1.5-sdtm-2026-11.json",
+              "digest": {
+                "algorithm": "sha-256",
+                "value": "cc4d878dd469d2f400f94e530ee0b5b01b45f85d30e8fdb2b0482d4748e480df"
+              }
+            }
+          ],
+          "terminology": {
+            "id": "https://subdata-wg.example/terminology/cdisc-ct-sdtm-2026-q3.json",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "bc8ff968d0f57a15afbf965b9f4540e75e63a72b4e97ee2668467dca36dcc49c"
+            }
+          },
+          "minimumSeverity": "error"
+        }
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "integer",
+          "value": "0",
+          "unit": "http://qudt.org/vocab/unit/NUM"
+        }
+      }
+    },
+    {
+      "id": "source-accuracy",
+      "description": "The 95 % upper confidence bound of the critical-field error rate against source is at most 0.5 %.",
+      "statement": {
+        "definition": {
+          "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "@digest:definitions/source-data-error-rate-1.0.json"
+          }
+        },
+        "parameters": {
+          "criticalFields": {
+            "id": "https://aurelia-pharma.example/standards/critical-fields/v3.json",
+            "digest": {
+              "algorithm": "sha-256",
+              "value": "71de39fdbce74d9a28590f10cd0f5a307c4697dd104a733d6ce0eebf073874f0"
+            }
+          },
+          "confidenceLevel": "0.95"
+        }
+      },
+      "condition": {
+        "operator": "lte",
+        "expected": {
+          "type": "decimal",
+          "value": "0.005",
+          "unit": "http://qudt.org/vocab/unit/UNITLESS"
+        }
+      },
+      "evidence": {
+        "allowedCoverage": [
+          "complete",
+          "sampled"
+        ]
+      }
+    },
+    {
+      "id": "database-lock",
+      "description": "Data management attests a documented database lock from which the snapshot derives.",
+      "statement": {
+        "definition": {
+          "id": "https://defs.subdata-wg.example/database-lock-attestation/1.0",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "459fdcbd4d0feac1550c80ab87125670baca6676063923891feac51879cd9d2a"
+          }
+        },
+        "parameters": {}
+      },
+      "condition": {
+        "operator": "eq",
+        "expected": {
+          "type": "boolean",
+          "value": true
+        }
+      }
+    }
+  ]
+}
