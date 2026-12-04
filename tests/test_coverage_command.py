@@ -253,11 +253,12 @@ def test_gate_arithmetic() -> None:
 
 
 def test_repository_gate_matches_setup_json() -> None:
-    """AC-14: setup.json runs coverage with --fail-under at exactly the reached gate value."""
+    """AC-14 (PROJ-15 AC-11): setup.json runs coverage with --fail-under at exactly the
+    reached gate value, which is 100."""
     setup = json.loads((REPO / ".factory" / "setup.json").read_bytes())
     command = setup["checks"]["coverage"]
-    assert command.startswith("uv run --locked off-conformance coverage --fail-under ")
-    assert command.rsplit(" ", 1)[1] == coverage_report(REPO).gate.text
+    assert command == "uv run --locked off-conformance coverage --fail-under 100"
+    assert coverage_report(REPO).gate.text == "100.0"
     run_checks = (REPO / ".github" / "scripts" / "run-checks").read_text(encoding="utf-8")
     assert "coverage)" in run_checks
 

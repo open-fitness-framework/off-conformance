@@ -93,7 +93,11 @@
       "section": "2.2",
       "level": "MUST",
       "class": "core",
-      "text": "The evaluation request MUST declare the union of the extensions needed by its profile and trust policy."
+      "text": "The evaluation request MUST declare the union of the extensions needed by its profile and trust policy.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "In the core the union of declared extensions is empty; a missing declaration can only occur together with an extension the core evaluator rejects with UNSUPPORTED_EXTENSION anyway, so the rule becomes observable in the extension classes."
+      }
     },
     {
       "id": "3-1",
@@ -1067,11 +1071,7 @@
       "section": "13",
       "level": "MUST",
       "class": "core",
-      "text": "Failure to fetch a required resource is diagnosed according to its role; it MUST NOT be converted to acceptance.",
-      "justification": {
-        "category": "out-of-band",
-        "reason": "Diagnosing a failed retrieval concerns network retrieval, which the adapter protocol does not allow."
-      }
+      "text": "Failure to fetch a required resource is diagnosed according to its role; it MUST NOT be converted to acceptance."
     },
     {
       "id": "13-8",

@@ -131,22 +131,22 @@ Reads `inventory/statements.json` and the `case.json` of every case as it is on 
 ```
 off-conformance coverage (OFF 0.3-draft)
 Spec text: off-specification commit 8c3a7b8ca497ec5735e658ee5a4fca634bc27d3b
-Gate: 94.5 % of core MUST statements covered, covered-disputed or justified (121 of 128)
+Gate: 100.0 % of core MUST statements covered, covered-disputed or justified (128 of 128)
 
 Statements: 157
 By class:
-  core: 142 (covered 87, covered-disputed 3, justified 44, gap 8)
+  core: 142 (covered 95, covered-disputed 3, justified 44, gap 0)
   …
 By level:
   …
 By status:
   …
 
-Gaps (22):
-  2.2-2  §2.2  MUST  core  gap  The evaluation request MUST declare the union of the extensions needed by …
+Gaps (14):
+  4.5.1-1  §4.5.1  MUST  E1  gap  The evaluator MUST support the selector format; a record whose selector …
   …
 
-Covered and justified statements (135):
+Covered and justified statements (143):
   2-1  §2  MUST  core  justified  editorial: The sentence defines the keywords of …
   4.1-1  §4.1  MUST  core  covered  validator-json-bom-001, …
   …
@@ -164,4 +164,4 @@ Every statement appears with id, section, level, class and status, followed by i
 
 **Exit codes:** `0` the report was written (gaps alone never fail without `--fail-under`); `1` the gate value is below `--fail-under`; `2` usage error (invalid `--fail-under`, missing suite directory, forbidden report directory) or an inventory that is missing or invalid against its schema; `3` internal error.
 
-**In CI** `.factory/setup.json` runs `off-conformance coverage --fail-under <reached gate value>` as the check `coverage`, so coverage of the core MUSTs cannot silently drop. A follow-up feature closes the gaps and raises the value to 100.
+**In CI** `.factory/setup.json` runs `off-conformance coverage --fail-under 100` as the check `coverage`: every core MUST statement is covered or justified (PROJ-15 closed the last core gaps), and a change that leaves one uncovered fails CI. The remaining gaps are statements of the extensions E1 to E5; they are reported, not gated.
