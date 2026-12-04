@@ -26,8 +26,11 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
+from fake_adapter import evaluate
 from helpers import copy_sources
+from off_conformance.compare import compare_evaluator
 from off_conformance.generator import generate_suite
+from off_conformance.selection import Case
 from runner_support import Adapter, load_summary, run
 from test_core_evaluator_cases import ID as PROJ6_IDS
 
@@ -832,3 +835,51 @@ def test_fake_adapter_passes_all_evaluator_cases(
 
 def _disputed_ids() -> set[str]:
     return {CASES[row] for row in DISPUTED}
+
+
+# Edge cases ------------------------------------------------------------------------------------
+
+
+def _compare(row: str, decision: Json) -> list[str]:
+    case = Case(CASES[row], "core-evaluator", "active", _generated() / CASES[row], _case(row))
+    return compare_evaluator(case, decision).failures
+
+
+def _decision(row: str) -> Json:
+    return evaluate(_case(row))
+
+
+def test_further_exclusions_and_x_codes_are_allowed() -> None:
+    """EC-1 and EC-4: an additional exclusion and an X_ code beside a listed code pass."""
+    decision = _decision("D2")
+    (result,) = decision["requirementResults"]
+    result["excludedTrace"].append(
+        {"report": A + "baseline-forged.jwt", "reasons": ["INVALID_SIGNATURE", "X_FORGED"]}
+    )
+    result["reasons"].append("X_ONE_SOURCE")
+    assert _compare("D2", decision) == []
+
+
+def test_identical_reports_pass_with_or_without_deduplication() -> None:
+    """EC-2: D3's accepted trace is a set; listing the baseline record twice also passes."""
+    decision = _decision("D3")
+    (result,) = decision["requirementResults"]
+    assert len(result["acceptedTrace"]) == 1
+    assert _compare("D3", decision) == []
+    result["acceptedTrace"] = result["acceptedTrace"] * 2
+    assert _compare("D3", decision) == []
+
+
+def test_unauthenticated_report_named_by_credential_id_fails() -> None:
+    """EC-3: A6 fails when the excluded report is named by its credential id."""
+    decision = _decision("A6")
+    (result,) = decision["requirementResults"]
+    result["excludedTrace"] = [{"report": A + "body-time-order", "reasons": ["INVALID_TIME"]}]
+    assert _compare("A6", decision)
+
+
+def test_wrong_code_of_a_disputed_case_fails_the_comparison() -> None:
+    """EC-5: the disputed cases still compare their proposed code (the runner lists them apart)."""
+    decision = _decision("E8")
+    decision["errors"] = [{"code": "INVALID_PROFILE", "message": "purpose"}]
+    assert _compare("E8", decision)
