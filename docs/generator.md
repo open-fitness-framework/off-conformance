@@ -35,11 +35,12 @@ fixtures/                    shared sources (committed)
 |---|---|
 | `id` | The artifact URI; it goes into `artifacts.json`. Required unless `index` is `false`. |
 | `output` | The path of the generated file in the case directory. |
-| `source` | A path below `src/` (e.g. `request.json` for `src/request.json`), or `fixtures:<path>` for a shared fixture below `fixtures/`. |
+| `source` | A path below `src/` (e.g. `request.json` for `src/request.json`), `fixtures:<path>` for a shared fixture below `fixtures/`, or `examples:<path>` for a file or signed report of the vendored specification examples (section 10). |
 | `key` | Instead of `source`: the name of a test key. The output is its private key file and must be `keys/TEST-ONLY-<name>.private.jwk.json`. Only in `core-issuer` cases. |
 | `raw` | Optional, default `false`. `true`: the source is copied byte for byte (for byte-level cases: duplicate members, odd numbers, a byte order mark, invalid UTF-8); only placeholder tokens are replaced, as text. |
 | `index` | Optional, default `true`. `false`: the output is not an input of the case and is not listed in `artifacts.json`. It can still be a `@digest:` target. |
 | `sign` | Optional: the output is a JWS of the source credential (section 5). Not together with `raw` or `key`. |
+| `select` | Optional, only with an `examples:` JSON source: a JSON Pointer; the output is the value it names, in the output format (section 10). |
 
 `sign` has the members:
 
@@ -200,9 +201,10 @@ JSON outputs that are not `raw`: UTF-8 without escaping non-ASCII characters, tw
 | `case.json`, `artifacts.json`, readable outputs, `credentialOutput` files, the case's `.gitignore` | yes, generated |
 | signed reports (`*.jws`, `*.jwt`) | no (git-ignored by the root `.gitignore`) |
 | `keys/TEST-ONLY-<name>.private.jwk.json` | no (git-ignored by the root `.gitignore`) |
-| copies of shared fixtures | no (git-ignored by the case's `.gitignore`, which `generate` writes) |
+| copies of shared fixtures and of vendored example files | no (git-ignored by the case's `.gitignore`, which `generate` writes) |
+| the vendored examples `vendor/off-specification/examples/` | yes, unchanged copies (section 10), including the published `TEST-ONLY-*.private.jwk.json` keys |
 
-The bytes of the files that are not committed are still fixed by the committed digests. `cases/**` and `fixtures/**` are marked `-text` in `.gitattributes`, so Git never changes their line endings. No JWS and no private key is ever committed, so secret scanners need no exceptions; `check` also guards against it.
+The bytes of the files that are not committed are still fixed by the committed digests. `cases/**`, `fixtures/**` and `vendor/**` are marked `-text` in `.gitattributes`, so Git never changes their line endings. No JWS is ever committed, and no private key except the published TEST-ONLY keys of the vendored examples (section 10), so secret scanners need no exceptions; `check` also guards against it.
 
 ## 9. Commands
 
@@ -214,7 +216,7 @@ off-conformance generate [<suite dir>] [--case <id>]... [--out <dir>]
 
 - Builds every case under `<suite dir>/cases` (default: the current directory) and makes each case directory exactly match its manifest: files whose bytes changed are written (unchanged files are not touched, so their modification time stays), files that are neither under `src/` nor outputs are removed.
 - `--case <id>` (repeatable) builds only these cases; an unknown id exits `2`.
-- `--out <dir>` writes a complete generated copy of the suite instead (`cases/` with `src/` and every generated file including JWS and keys, `fixtures/`, `schema/`, `LICENSE`, `LICENSE-DATA`) to a new or empty directory; the working tree is not touched. A non-empty directory exits `2`.
+- `--out <dir>` writes a complete generated copy of the suite instead (`cases/` with `src/` and every generated file including JWS and keys, `fixtures/`, `schema/`, `vendor/`, `LICENSE`, `LICENSE-DATA`) to a new or empty directory; the working tree is not touched. A non-empty directory exits `2`.
 - A case with an error is not written at all; the others are built. Errors use the line format of `check` (`<case id>: <file>#<JSON Pointer>: <rule>: <message>`, rules in [`case-format.md`](case-format.md) section 11) and exit `1`.
 - stdout: the errors, one line `removed <path>` per removed file, then per class the number of cases built, files written and files removed, and the total. Exit `0` on success, `1` with errors, `2` on a usage error, `3` on an internal error.
 
@@ -241,7 +243,7 @@ off-conformance check [<suite dir>] [--case <id>]...
 - generator errors of a case (the same lines as `generate`);
 - a committed output that is missing (`generated-missing`) or whose bytes differ from the regenerated ones (`generated-differs`), with the advice to run `off-conformance generate`; a git-ignored output may be missing, but if present it must be identical too;
 - a file in a case directory that is neither under `src/` nor an output (`stale-file`);
-- a file outside the git-ignored outputs, in `cases/` or `fixtures/`, that contains a JWS compact serialization (`committed-jws`) or a JWK with a `d` member (`committed-private-jwk`);
+- a file outside the git-ignored outputs, in `cases/`, `fixtures/` or `vendor/`, that contains a JWS compact serialization (`committed-jws`) or a JWK with a `d` member (`committed-private-jwk`); the only allowed private JWKs are the published keys `vendor/off-specification/examples/<example>/src/keys/TEST-ONLY-*.private.jwk.json` (section 10);
 - a case directory without `src/manifest.json` (`manifest-missing`).
 
 ```
@@ -250,3 +252,44 @@ verifier-invalid-time-001: cases/core-verifier/verifier-invalid-time-001/case.js
 ```
 
 If a new version of `cryptography` or `rfc8785` ever changed RFC 6979 or JCS output, `check` would fail on every signed output; see the runbook in [`operations.md`](operations.md).
+
+## 10. Vendored specification examples (PROJ-11)
+
+`vendor/off-specification/examples/` is an unchanged copy of `spec/0.3/examples/` of the specification repository at a pinned commit; `vendor/off-specification/SOURCE.md` names repository, commit, path and dates, `SHA256SUMS` the digest of every vendored file, and `LICENSE` is the Apache License 2.0 under which the specification publishes its examples. Only a person updates the copy, with `uv run python scripts/sync_examples.py <commit>` (runbook in [`operations.md`](operations.md)); `generate`, `check` and `run` never download anything.
+
+A case uses the examples with the source `examples:<path>`, where `<path>` is relative to the vendored `examples/` folder (`examples:appendix-a/request.json`):
+
+| `<path>` names | Output |
+|---|---|
+| a vendored file | Its bytes, unchanged: no placeholders, no reformatting. The case uses exactly the published bytes and digests. With `select`, the value the JSON Pointer names instead, in the output format (e.g. `"select": "/credentialSubject/offReport"`: the report body of an example credential). |
+| a signed report of an example (`<example>/report.jwt`, `<example>/reports/<name>.jwt`), which is not vendored | The report rebuilt as the example's own build makes it: from the entry of the example's `src/manifest.json` whose `output` is the report, the credential (`credentialOutput`), the key file and the `kid`; protected header `{"alg","cty","kid","typ"}` and payload in their JCS form, ES256 with the RFC 6979 nonce and the published key. Its SHA-256 must equal the digest the example's `artifacts.json` pins; otherwise `generate` fails with `example-report`, naming the example and the report. The output must end in `.jws` or `.jwt`. |
+| a published key `<example>/src/keys/TEST-ONLY-<name>.private.jwk.json` | Its bytes, written to `keys/TEST-ONLY-<name>.private.jwk.json`; only in `core-issuer` cases. |
+
+- `raw` and `sign` are not allowed with an `examples:` source (copies are always byte-exact, and an example's reports are named directly). A path that names no vendored file and no signed report of an example is an `example-unknown` error.
+- Every example output is git-ignored: signed reports and keys by the root `.gitignore`, the other copies by the case's `.gitignore`.
+- The vendored keys are not derived from names (section 4): they are the specification's published TEST-ONLY keys. They are the only private keys committed to the repository; `check` reports a private JWK anywhere else, and a JWS anywhere outside the git-ignored outputs, also in `vendor/`.
+
+Example (`cases/core-issuer/issuer-e2e-appendix-a-report-001/src/manifest.json`):
+
+```json
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "examples:appendix-a/report.credential.json",
+      "select": "/credentialSubject/offReport",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/appendix-a/src/keys/TEST-ONLY-issuer.private.jwk.json",
+      "source": "examples:appendix-a/src/keys/TEST-ONLY-issuer.private.jwk.json",
+      "output": "keys/TEST-ONLY-issuer.private.jwk.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "examples:appendix-a/report.credential.json",
+      "output": "expected-credential.json"
+    }
+  ]
+}
+```
