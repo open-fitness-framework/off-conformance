@@ -33,14 +33,14 @@
   "evaluatedAt": "2026-06-15T12:00:00Z",
   "reportResources": [
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-pass.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "15645df72221ae6a92141358bca4c26cce901f183b42066fcca5cc1f55e3b595"
       }
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-fail.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "b0ecbf28d57ea226ad92537de53cb22f2a30e33f1a5a6add2b529390e6a95726"

@@ -31,7 +31,7 @@
       "output": "definitions/schema-conformity-2.json"
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-pass.jwt",
       "source": "equivocal-pass.credential.json",
       "output": "reports/equivocal-pass.jwt",
       "sign": {
@@ -41,7 +41,7 @@
       }
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-fail.jwt",
       "source": "equivocal-fail.credential.json",
       "output": "reports/equivocal-fail.jwt",
       "sign": {

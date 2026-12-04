@@ -33,14 +33,14 @@
   "evaluatedAt": "2026-06-15T12:00:00Z",
   "reportResources": [
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-pass.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "@digest:reports/equivocal-pass.jwt"
       }
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-fail.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "@digest:reports/equivocal-fail.jwt"

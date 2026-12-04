@@ -4,7 +4,7 @@
       "id": "https://evaluator.example/requests/report-id-equivocation",
       "digest": {
         "algorithm": "sha-256",
-        "value": "cd8df376fb6958c5559b00ce2b6b6cd1ac368a02079fc0344e5e12218868fc77"
+        "value": "939f2dd45de16c23d84a3ae29a161c883290bc4abeb8729934bd83609f0693ec"
       },
       "path": "request.json"
     },
@@ -49,7 +49,7 @@
       "path": "definitions/schema-conformity-2.json"
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-pass.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "15645df72221ae6a92141358bca4c26cce901f183b42066fcca5cc1f55e3b595"
@@ -57,7 +57,7 @@
       "path": "reports/equivocal-pass.jwt"
     },
     {
-      "id": "https://issuer-a.example/reports/equivocal.jwt",
+      "id": "https://issuer-a.example/reports/equivocal-fail.jwt",
       "digest": {
         "algorithm": "sha-256",
         "value": "b0ecbf28d57ea226ad92537de53cb22f2a30e33f1a5a6add2b529390e6a95726"
