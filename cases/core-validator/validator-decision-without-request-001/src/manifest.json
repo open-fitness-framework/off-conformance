@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/decisions/full",
+      "source": "decision.json",
+      "output": "decision.json"
+    }
+  ]
+}

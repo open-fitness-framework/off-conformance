@@ -1,0 +1,68 @@
+{
+  "id": "evaluator-profile-reformatted-001",
+  "title": "A profile whose indexed bytes are only a reformatted, JCS-equal copy does not satisfy the pinned digest: INVALID_PROFILE.",
+  "description": "The digest of an ArtifactRef covers the complete content bytes before JSON reformatting, so a JCS-equal copy with other whitespace and member order has another digest and does not satisfy the pin (§4.3). The pinned profile is unresolved, so the evaluation fails with evaluationStatus error, result null and INVALID_PROFILE (§10.1, §4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "statements": [
+    "4.3-1"
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/profile-reformatted",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessDecision",
+  "id": "https://evaluator.example/decisions/baseline-fit",
+  "request": {
+    "id": "https://evaluator.example/requests/baseline",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "@digest:baseline-request.json"
+    }
+  },
+  "evaluator": {
+    "id": "https://evaluator.example/off-evaluator",
+    "version": "1.0.0"
+  },
+  "decidedAt": "2026-06-15T12:00:00Z",
+  "evaluationStatus": "completed",
+  "result": "FIT",
+  "requirementResults": [
+    {
+      "id": "completeness",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://issuer-a.example/reports/baseline",
+          "assertion": "height-completeness",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": []
+    }
+  ],
+  "errors": [],
+  "limitations": []
+}

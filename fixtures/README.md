@@ -42,6 +42,15 @@ Each of the 42 `core-evaluator` cases of PROJ-10 changes the PROJ-6 baseline cas
 - The forged variant with the baseline report's own id (`evaluator-forged-same-id-001`) is the baseline credential with the value `0.95`, signed by `forger` and pinned as `https://issuer-a.example/reports/baseline-forged.jwt`.
 - Another assessment method is `https://methods.example/roads-quality/2` with the illustrative digest of `roads quality method 2`.
 
+## Core coverage gaps (PROJ-15)
+
+The five cases of PROJ-15 add no fixture; each changes one PROJ-14 carrier or the PROJ-6 baseline evaluation in one place:
+
+- `validator-decision-without-request-001`: the full decision without `request`; `validator-profile-import-member-001`: the baseline profile with a last member `imports`, an array with one ArtifactRef to `profiles/schema-conformity.json` (built `index: false`).
+- `evaluator-undeclared-extension-report-001`: the baseline credential as `https://issuer-a.example/reports/undeclared-extension`, whose body has the E1 `coverage` of the PROJ-14 validator case (sampled, with a `samplingPlan`) and no `requiredExtensions`.
+- `evaluator-profile-reformatted-001`: the request pins the baseline profile bytes (`profile.json`, `index: false`); the index lists the profile id only for `profile-reformatted.json`, a `raw` source with other whitespace and member order (JCS-equal).
+- `evaluator-decision-as-report-001`: `decisions/baseline-fit.json`, signed by `issuer-a` like a report, is the only report resource. Its source pins the case's copy of the baseline request, `baseline-request.json` (`index: false`, with the baseline report it pins), because the case's own `request.json` pins the signed decision.
+
 ## Subject
 
 Every request and every report binds this snapshot, unless a case changes it (§4.4):

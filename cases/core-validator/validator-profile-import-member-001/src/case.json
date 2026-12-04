@@ -1,0 +1,42 @@
+{
+  "id": "validator-profile-import-member-001",
+  "title": "Rejects a profile that imports another profile: the evaluated profile must be self-contained and flattened.",
+  "description": "§5.1 defines no imports and requires the evaluated profile to be a self-contained, flattened object with explicit requirements, and §4.1 makes an undefined member malformed, so a profile with an imports member naming another profile is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "statements": [
+    "4.1-4",
+    "5.1-4"
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE",
+          "pointer": "/imports"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

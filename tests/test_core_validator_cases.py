@@ -26,7 +26,7 @@ from helpers import copy_sources, is_e2e
 from off_conformance.generator import generate_suite
 from off_conformance.jsonio import JsonNumber, parse_json
 from off_conformance.strict_json import parse_strict
-from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
+from runner_support import E2E_PASSED, PROJ15_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-validator"
@@ -513,13 +513,15 @@ def test_all_cases_pass_with_the_fake_adapter(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """AC-8 (and PROJ-14 AC-10): the fake adapter answering exactly the expected results passes
-    all 164 validator cases (43 of PROJ-8, 121 of PROJ-14) and every other case."""
+    all 166 validator cases (43 of PROJ-8, 121 of PROJ-14, 2 of PROJ-15) and every other case."""
     adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
-    assert classes["core-validator"]["passed"] == 164 + E2E_PASSED["core-validator"]
+    assert classes["core-validator"]["passed"] == (
+        164 + E2E_PASSED["core-validator"] + PROJ15_PASSED["core-validator"]
+    )
     for totals in classes.values():
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 

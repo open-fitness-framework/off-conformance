@@ -1,0 +1,85 @@
+{
+  "id": "evaluator-decision-as-report-001",
+  "title": "A signed FIT decision supplied as a report is no substitute for the requirement: it is excluded with INVALID_VALUE.",
+  "description": "An evaluator must not accept a previous FIT label as a substitute for the underlying requirements (§11), and a FitnessDecision is not a report credential (§6.1), so the decision signed like a report by the trusted issuer is excluded with INVALID_VALUE and named by its reportResources id (§10.2). The requirement is UNKNOWN with NO_ADMISSIBLE_EVIDENCE and the decision NOT_ASSESSABLE.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "11"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "10.2"
+    }
+  ],
+  "statements": [
+    "11-8"
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/decision-as-report",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b5f08995c1731bd91a2e0f592ed96ec32c8cd8ae7ce6be6c26d3fa723604e3ce"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/decision-as-report.jwt",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_VALUE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
