@@ -1,0 +1,55 @@
+{
+  "id": "issuer-decimal-trailing-zeros-001",
+  "title": "Keeps a decimal value with a trailing zero as written.",
+  "description": "§4.2 carries decimals as strings that are not normalised and §6.1 embeds the body as offReport, so the measurement value \"0.980\" stays \"0.980\" in the credential and does not become \"0.98\".",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:keys/TEST-ONLY-issuer-a.private.jwk.json"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-credential.json"
+      }
+    }
+  }
+}

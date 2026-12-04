@@ -1,0 +1,55 @@
+{
+  "id": "issuer-integer-edges-001",
+  "title": "Carries integers at the ends of the allowed range unchanged.",
+  "description": "§4.1 allows integers from -9007199254740991 to 9007199254740991 and §6.1 embeds the body as offReport, so the details numbers 9007199254740991, -9007199254740991 and 0 stay the same integers in the credential.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5ea78f09f49b290bf6e6e398d22cb2fc0926a1a547ea6007984dcdd180978dee"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e244688cc55db7e0f8a73f76edaacf01f46c4bbfcaaf1faff2bba3228f34a4e5"
+      }
+    }
+  }
+}

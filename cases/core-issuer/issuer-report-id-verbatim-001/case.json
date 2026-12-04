@@ -1,0 +1,55 @@
+{
+  "id": "issuer-report-id-verbatim-001",
+  "title": "Copies the input report id into the credential id exactly.",
+  "description": "§6.1 sets the credential id to the input id and §4.1 compares identifiers as exact strings, so the query and the percent-encoding %7E are kept, not normalised.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline?rev=%7E2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline?rev=%7E2",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline?rev=%7E2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "dda91102d7ca521ff6f363d8525746931b1a42e986989edbe7e8f2250cfbf596"
+      }
+    }
+  }
+}

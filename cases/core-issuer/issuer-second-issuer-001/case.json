@@ -1,0 +1,52 @@
+{
+  "id": "issuer-second-issuer-001",
+  "title": "Signs the baseline body for a second issuer with that issuer's key and kid.",
+  "description": "§6.1 takes the credential id and issuer from the inputs and §8.1 puts the input kid into the protected header, so when issuer-b signs, the header kid and the credential id and issuer are issuer-b's while the body stays unchanged.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-b.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      }
+    },
+    "id": "https://issuer-b.example/reports/baseline",
+    "issuer": "https://issuer-b.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-b.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-b",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d23b39d175fd51abb593cd9349de8596840ab56026cd8693d95f4d0b79d9a19f"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-b.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-b.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1f62d5269f018db83b885611c42a76cd9f22cc122dd02075ad1b86ce8740cce2"
+      }
+    }
+  }
+}
