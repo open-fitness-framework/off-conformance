@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ccdc4b4ad96930442fb5579fa9888b38f6c33774a7f0e704fa1010da412b8ca9"
+      },
+      "path": "reports/orbitview-harz-mosaic-2024-07-v1.credential.json"
+    }
+  ]
+}

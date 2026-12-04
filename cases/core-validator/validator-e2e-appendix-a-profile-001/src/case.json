@@ -1,0 +1,32 @@
+{
+  "id": "validator-e2e-appendix-a-profile-001",
+  "title": "Accepts the fitness profile profile.json of Appendix A as a valid FitnessProfile.",
+  "description": "The worked example of Appendix A (building heights for 3D city modelling) publishes profile.json as an exact-byte FitnessProfile; it follows §4.1 and the rules of its type (§5.1, §5.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://profiles.example.org/building-heights/1.0.0.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:profile.json"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": true
+  }
+}

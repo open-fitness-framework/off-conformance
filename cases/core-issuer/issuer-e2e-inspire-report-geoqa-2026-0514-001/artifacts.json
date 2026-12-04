@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geoqa.example/reports/2026-0514",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ec4022885a2397bafe011a75ce930387707ad0b7639c686db0637f89a558c598"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/inspire-road-network/src/keys/TEST-ONLY-geoqa.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "86951d18c746153d4afff30e117b11ae2c74bff1701d1a938e7ce444d5d730b0"
+      },
+      "path": "keys/TEST-ONLY-geoqa.private.jwk.json"
+    },
+    {
+      "id": "https://geoqa.example/reports/2026-0514",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "414f2391d1975cb5c744a8dd9359f50173481bb76bf57c6f9eb4c7ce1f207886"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

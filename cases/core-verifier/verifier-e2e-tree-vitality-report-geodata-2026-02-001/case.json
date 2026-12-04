@@ -1,0 +1,35 @@
+{
+  "id": "verifier-e2e-tree-vitality-report-geodata-2026-02-001",
+  "title": "Accepts the tree vitality report dop20-harz-2026-02-qa with the example's trust policy.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\": the report reports/geodata-dop20-harz-2026-02-qa.jwt is the ES256 JWS of reports/geodata-dop20-harz-2026-02-qa.credential.json signed with the example's published key https://geodata.example/off/issuer#key-2026, which the example's trust policy lists for https://geodata.example/off/issuer, so it is accepted (§8.1, §8.2).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "024fb9a32f78be2eac8f73a07435a8cfaa16d0e7d07d014244e0c599944b6390"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://canopy.example/policies/imagery/4.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a363160cc05287b8f257d8969580a526a545d487e818e62b0208285b706aee68"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

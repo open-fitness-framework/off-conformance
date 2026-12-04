@@ -1,0 +1,59 @@
+{
+  "id": "evaluator-e2e-clinical-request-2026-11-20-001",
+  "title": "A core evaluator answers the clinical trial request of 2026-11-20 with UNSUPPORTED_EXTENSION.",
+  "description": "Guide \"Checking clinical trial data before an FDA submission\", request of 2026-11-20: profile, trust policy and request declare extensions a core evaluator does not support, so it returns an evaluation error with UNSUPPORTED_EXTENSION and result null (§2.2, §10.1); the documented FIT decision needs E1, E2 and E4.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "2.2"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "11"
+    },
+    {
+      "section": "15.1",
+      "row": "Core: unsupported extension in profile or policy"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-20.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:requests/aur-301-2026-11-20.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://aurelia-pharma.example/policies/regulatory-submission/4.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/source-data-error-rate-1.0.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "UNSUPPORTED_EXTENSION"
+      ]
+    }
+  }
+}

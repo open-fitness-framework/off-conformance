@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geoqa.example/reports/2026-0311",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f676c19a8ba9d1df9a64dcb51555780eccfd82c45144ea71c9c59666dd2592e2"
+      },
+      "path": "reports/geoqa-2026-0311.credential.json"
+    }
+  ]
+}

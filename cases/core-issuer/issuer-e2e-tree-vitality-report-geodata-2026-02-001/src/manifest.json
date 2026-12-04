@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "source": "examples:tree-vitality-orthoimagery/reports/geodata-dop20-harz-2026-02-qa.credential.json",
+      "select": "/credentialSubject/offReport",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-geodata.private.jwk.json",
+      "source": "examples:tree-vitality-orthoimagery/src/keys/TEST-ONLY-geodata.private.jwk.json",
+      "output": "keys/TEST-ONLY-geodata.private.jwk.json"
+    },
+    {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "source": "examples:tree-vitality-orthoimagery/reports/geodata-dop20-harz-2026-02-qa.credential.json",
+      "output": "expected-credential.json"
+    }
+  ]
+}

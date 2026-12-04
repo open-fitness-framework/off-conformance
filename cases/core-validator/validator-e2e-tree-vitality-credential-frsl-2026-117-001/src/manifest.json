@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://frsl.example/reports/2026-117",
+      "source": "examples:tree-vitality-orthoimagery/reports/frsl-2026-117.credential.json",
+      "output": "reports/frsl-2026-117.credential.json"
+    }
+  ]
+}

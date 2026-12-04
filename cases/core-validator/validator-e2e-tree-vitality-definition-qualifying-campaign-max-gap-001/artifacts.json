@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/qualifying-campaign-max-gap/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "848e374af2c14382765cbbace6477d807d00336ed728e30e44915bdbb6219e15"
+      },
+      "path": "definitions/qualifying-campaign-max-gap-1.0.json"
+    }
+  ]
+}

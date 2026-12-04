@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://city.example/decisions/2026-11-28-1.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c30d3956110484bf0a522a45503a5a62e8a5afd7950855e6d715b424a7e352a0"
+      },
+      "path": "expected-decision.json"
+    }
+  ]
+}

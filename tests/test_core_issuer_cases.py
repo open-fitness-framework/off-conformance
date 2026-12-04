@@ -26,12 +26,12 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
-from helpers import copy_sources
+from helpers import copy_sources, is_e2e
 from off_conformance.compare import compare_issuer
 from off_conformance.generator import generate_suite
 from off_conformance.keys import CURVE_ORDER, derive_key
 from off_conformance.selection import Case
-from runner_support import Adapter, load_summary, run
+from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-issuer"
@@ -231,8 +231,9 @@ EXPECTED_CHANGES: dict[str, set[str]] = {
 
 def test_core_issuer_has_exactly_the_11_cases() -> None:
     """AC-1: the class directory holds exactly the cases of the spec tables."""
-    assert sorted(path.name for path in CLASS_DIR.iterdir()) == sorted(ID.values())
-    assert sorted(path.name for path in _generated().iterdir()) == sorted(ID.values())
+    own = sorted(ID.values())
+    assert sorted(path.name for path in CLASS_DIR.iterdir() if not is_e2e(path)) == own
+    assert sorted(path.name for path in _generated().iterdir() if not is_e2e(path)) == own
 
 
 @pytest.mark.parametrize("number", NUMBERS)
@@ -657,12 +658,12 @@ def test_all_cases_pass_with_the_fake_adapter(
 ) -> None:
     """AC-11: the fake adapter signing each case with its key and expected credential passes all
     11 issuer cases and every other case."""
-    adapter = Adapter(tmp_path / "adapter")
+    adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
-    assert classes["core-issuer"]["passed"] == 11
+    assert classes["core-issuer"]["passed"] == 11 + E2E_PASSED["core-issuer"]
     for totals in classes.values():
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 
@@ -670,7 +671,7 @@ def test_all_cases_pass_with_the_fake_adapter(
 def test_sources_use_example_names_only() -> None:
     """Every URI host in the issuer sources is a reserved .example name (or a context URL)."""
     allowed = {"www.w3.org", "www.open-fitness-framework.org", "qudt.org"}
-    for path in sorted(CLASS_DIR.glob("*/src/*.json")):
+    for path in sorted(path for path in CLASS_DIR.glob("*/src/*.json") if not is_e2e(path)):
         for text in _strings(_load(path)):
             for host in re.findall(r"https?://([^/#?\s\"]+)", text):
                 assert host.endswith(".example") or host in allowed, (path, text)

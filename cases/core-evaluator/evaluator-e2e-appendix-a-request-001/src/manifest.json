@@ -1,0 +1,34 @@
+{
+  "artifacts": [
+    {
+      "id": "https://city.example/evaluations/2026-11-28-1.json",
+      "source": "examples:appendix-a/request.json",
+      "output": "request.json"
+    },
+    {
+      "id": "https://city.example/policies/off/3.json",
+      "source": "examples:appendix-a/trust-policy.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://defs.example.org/off/attribute-completeness/1.0",
+      "source": "examples:appendix-a/definitions/attribute-completeness-1.0.json",
+      "output": "definitions/attribute-completeness-1.0.json"
+    },
+    {
+      "id": "https://defs.example.org/off/schema-conformity/1.0",
+      "source": "examples:appendix-a/definitions/schema-conformity-1.0.json",
+      "output": "definitions/schema-conformity-1.0.json"
+    },
+    {
+      "id": "https://profiles.example.org/building-heights/1.0.0.json",
+      "source": "examples:appendix-a/profile.json",
+      "output": "profile.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042.jwt",
+      "source": "examples:appendix-a/report.jwt",
+      "output": "report.jwt"
+    }
+  ]
+}

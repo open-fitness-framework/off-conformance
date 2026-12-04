@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-inspire-definition-network-property-population-001",
+  "title": "Accepts the assertion definition definitions/network-property-population-1.0.json of the INSPIRE road network guide as a valid AssertionDefinition.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\" publishes definitions/network-property-population-1.0.json as an exact-byte AssertionDefinition; it follows §4.1 and the rules of its type (§7.1), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://defs.inspire-community.example/network-property-population/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "6a9186f177ad09ee15d1e79938c70c9bd7a5160c82e9b46419885d144c15b9b2"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": true
+  }
+}

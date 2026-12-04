@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "source": "examples:tree-vitality-orthoimagery/reports/geodata-dop20-harz-2026-02-qa.credential.json",
+      "output": "reports/geodata-dop20-harz-2026-02-qa.credential.json"
+    }
+  ]
+}

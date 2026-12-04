@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://canopy.example/decisions/2026-11-16-b",
+      "source": "examples:tree-vitality-orthoimagery/expected-decisions/2026-11-16-b.json",
+      "output": "expected-decisions/2026-11-16-b.json"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "verifier-e2e-inspire-report-netqa-2026-03-001",
+  "title": "Accepts the INSPIRE road network report geobasis-tn-ro-2026-03 with the example's trust policy.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\": the report reports/netqa-geobasis-tn-ro-2026-03.jwt is the ES256 JWS of reports/netqa-geobasis-tn-ro-2026-03.credential.json signed with the example's published key https://netqa.example/issuer#bot-1, which the example's trust policy lists for https://netqa.example/issuer, so it is accepted (§8.1, §8.2).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a2cc2da96d3bacd19f4a78f4cc376a84c4cf2934185f2b8d2fe1c6ebf145638c"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "48d759b8042727f01c8b1d0b7e96d9ce6e2f67f0726accf7a9426ce4cec32d7a"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

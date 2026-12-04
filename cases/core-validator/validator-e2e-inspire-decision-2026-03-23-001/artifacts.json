@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-coordination.example/decisions/2026-03-23-geobasis-tn-ro",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7bd7b969fe62f63b0fd3fcc9816986e0d1030361fe0c11651ba491778a6c1e93"
+      },
+      "path": "expected-decisions/2026-03-23-geobasis-tn-ro.json"
+    }
+  ]
+}

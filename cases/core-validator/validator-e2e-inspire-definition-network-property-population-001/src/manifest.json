@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.inspire-community.example/network-property-population/1.0",
+      "source": "examples:inspire-road-network/definitions/network-property-population-1.0.json",
+      "output": "definitions/network-property-population-1.0.json"
+    }
+  ]
+}

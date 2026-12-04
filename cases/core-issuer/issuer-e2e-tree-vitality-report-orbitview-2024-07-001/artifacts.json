@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "32c2a36609782b7464196bc35229ee732d7a9c98fec0dfc2dfb8cf6c94b82b8c"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-orbitview.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7e253c8ef5c27c41371de8304e25b1fb43cad2efd2c7ab10abe1c66eea76cbdd"
+      },
+      "path": "keys/TEST-ONLY-orbitview.private.jwk.json"
+    },
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ccdc4b4ad96930442fb5579fa9888b38f6c33774a7f0e704fa1010da412b8ca9"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

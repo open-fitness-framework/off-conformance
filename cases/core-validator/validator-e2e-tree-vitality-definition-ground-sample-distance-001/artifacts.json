@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/ground-sample-distance/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "dea697abbda09c6bdc8108cb63f7f992b901d61177f634fa486c3fc374a74d69"
+      },
+      "path": "definitions/ground-sample-distance-1.0.json"
+    }
+  ]
+}

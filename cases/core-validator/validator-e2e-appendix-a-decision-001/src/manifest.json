@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://city.example/decisions/2026-11-28-1.json",
+      "source": "examples:appendix-a/expected-decision.json",
+      "output": "expected-decision.json"
+    }
+  ]
+}

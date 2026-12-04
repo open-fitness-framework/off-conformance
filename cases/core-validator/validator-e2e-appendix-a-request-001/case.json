@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-appendix-a-request-001",
+  "title": "Accepts the evaluation request request.json of Appendix A as a valid EvaluationRequest.",
+  "description": "The worked example of Appendix A (building heights for 3D city modelling) publishes request.json as an exact-byte EvaluationRequest; it follows §4.1 and the rules of its type (§9), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "9"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://city.example/evaluations/2026-11-28-1.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e059464a7f97c0e33f6837c2059c31982dc8cfd18fc2c8b0caffe9a45298c9b2"
+      }
+    },
+    "type": "EvaluationRequest"
+  },
+  "expected": {
+    "valid": true
+  }
+}

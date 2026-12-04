@@ -1,0 +1,179 @@
+{
+  "id": "evaluator-e2e-inspire-request-2026-03-23-001",
+  "title": "Evaluates the INSPIRE road network request of 2026-03-23 to its documented NOT_FIT decision.",
+  "description": "Guide \"Checking INSPIRE conformity of a road network\", request of 2026-03-23: sequences and road-class FAIL on admitted evidence, so the documented decision is NOT_FIT (§10.4, §10.5); the netqa linkNode record with other parameters is excluded with PARAMETERS_MISMATCH (§10.3).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.3"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://inspire-coordination.example/evaluations/2026-03-23-geobasis-tn-ro.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0707ce447a0c8989e75b23cdab1cc4178db8f6151478668423d4256b3b58a9d7"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "48d759b8042727f01c8b1d0b7e96d9ce6e2f67f0726accf7a9426ce4cec32d7a"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.inspire-community.example/xsd-validity/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "414c0daf6fad95a49ad5dafe5d401274dba7a5ae2d2a2f03a0af318f10a7b563"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/link-node-connectivity-errors/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "e264670d9a78f55776445ee55ce5a38c5833c605798c4b9e705feb68d6163b18"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/link-sequence-continuity-errors/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ea7bad45275f39979ed6a23cb5d1c2581da839a15f0e0683f1708b24b6b1b4f7"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/network-property-population/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "6a9186f177ad09ee15d1e79938c70c9bd7a5160c82e9b46419885d144c15b9b2"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "schema",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "assertion": "schema",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "link-node",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "assertion": "linkNode",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+            "assertion": "linkNode",
+            "reasons": {
+              "mustInclude": [
+                "PARAMETERS_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sequences",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "assertion": "sequences",
+            "predicate": "FAIL"
+          },
+          {
+            "report": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+            "assertion": "sequences",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "road-class",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "assertion": "roadClass",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "form-of-way",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "assertion": "formOfWay",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

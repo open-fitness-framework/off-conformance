@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/qualifying-campaign-span/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4b954a07b3d1618d03788b52e71d81103c03fa16ae2059eb009e52693a58722a"
+      },
+      "path": "definitions/qualifying-campaign-span-1.0.json"
+    }
+  ]
+}

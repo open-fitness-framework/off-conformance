@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-inspire-trust-policy-001",
+  "title": "Accepts the trust policy trust-policy.json of the INSPIRE road network guide as a valid TrustPolicy.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\" publishes trust-policy.json as an exact-byte TrustPolicy; it follows §4.1 and the rules of its type (§8.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": true
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-tree-vitality-trust-policy-001",
+  "title": "Accepts the trust policy trust-policy.json of the tree vitality guide as a valid TrustPolicy.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\" publishes trust-policy.json as an exact-byte TrustPolicy; it follows §4.1 and the rules of its type (§8.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://canopy.example/policies/imagery/4.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a363160cc05287b8f257d8969580a526a545d487e818e62b0208285b706aee68"
+      }
+    },
+    "type": "TrustPolicy"
+  },
+  "expected": {
+    "valid": true
+  }
+}

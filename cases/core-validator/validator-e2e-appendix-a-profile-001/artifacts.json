@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://profiles.example.org/building-heights/1.0.0.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a52e5d37cded9b4c8807d493785e76d32767d8bea825ec4138a51c5cab52b0bc"
+      },
+      "path": "profile.json"
+    }
+  ]
+}

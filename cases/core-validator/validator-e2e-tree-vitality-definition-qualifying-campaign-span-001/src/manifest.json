@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/qualifying-campaign-span/1.0",
+      "source": "examples:tree-vitality-orthoimagery/definitions/qualifying-campaign-span-1.0.json",
+      "output": "definitions/qualifying-campaign-span-1.0.json"
+    }
+  ]
+}

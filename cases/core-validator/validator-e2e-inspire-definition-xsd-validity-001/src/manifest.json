@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.inspire-community.example/xsd-validity/1.0",
+      "source": "examples:inspire-road-network/definitions/xsd-validity-1.0.json",
+      "output": "definitions/xsd-validity-1.0.json"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "evaluator-e2e-tree-vitality-request-2026-11-27-a-001",
+  "title": "Evaluates the tree vitality request 2026-11-27-a to its documented FIT decision.",
+  "description": "Guide \"Selecting orthoimagery for tree-vitality training data\", request 2026-11-27-a: the geodata report passes gsd and bands and the frsl report passes coverage, span, max-gap and representation, so all six requirements PASS and the documented decision is FIT (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://canopy.example/evaluations/2026-11-27-a.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0d773c6ccc6bbc886f96d0253ea8561d7d26d4f13a634a6d0659bb23a32d96e0"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://canopy.example/policies/imagery/4.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "a363160cc05287b8f257d8969580a526a545d487e818e62b0208285b706aee68"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.eo-fitness.example/aoi-valid-coverage/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "dff8df45c56a23283fbe12f21c4f769a97b17011416bb185a6a037bdbe8d528f"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/ground-sample-distance/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "dea697abbda09c6bdc8108cb63f7f992b901d61177f634fa486c3fc374a74d69"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/band-composition/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "83523dab4dbe397171b6ed7c603d72cadc3a9cb7d3bbbc72cf6e3e22aee09d4e"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/qualifying-campaign-span/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4b954a07b3d1618d03788b52e71d81103c03fa16ae2059eb009e52693a58722a"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/qualifying-campaign-max-gap/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "848e374af2c14382765cbbace6477d807d00336ed728e30e44915bdbb6219e15"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/vitality-class-representation/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "8923a8a069626f117c635e9f674406af30e9fe6493ee0e14cfe0b95db52023b6"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "coverage",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://frsl.example/reports/2026-117",
+            "assertion": "coverage",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "gsd",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+            "assertion": "gsd",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "bands",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+            "assertion": "bands",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "span",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://frsl.example/reports/2026-117",
+            "assertion": "span",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "max-gap",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://frsl.example/reports/2026-117",
+            "assertion": "maxGap",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "representation",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://frsl.example/reports/2026-117",
+            "assertion": "representation",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

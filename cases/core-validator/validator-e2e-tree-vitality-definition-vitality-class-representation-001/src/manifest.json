@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/vitality-class-representation/1.0",
+      "source": "examples:tree-vitality-orthoimagery/definitions/vitality-class-representation-1.0.json",
+      "output": "definitions/vitality-class-representation-1.0.json"
+    }
+  ]
+}

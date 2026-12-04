@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/vitality-class-representation/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8923a8a069626f117c635e9f674406af30e9fe6493ee0e14cfe0b95db52023b6"
+      },
+      "path": "definitions/vitality-class-representation-1.0.json"
+    }
+  ]
+}

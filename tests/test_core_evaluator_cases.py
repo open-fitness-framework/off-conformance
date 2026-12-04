@@ -23,9 +23,9 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
-from helpers import copy_sources
+from helpers import copy_sources, is_e2e
 from off_conformance.generator import generate_suite
-from runner_support import Adapter, load_summary, run
+from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-evaluator"
@@ -462,7 +462,10 @@ def _strings(value: Json) -> Iterator[str]:
 
 def _sources() -> list[Path]:
     return sorted(
-        [*(REPO / "fixtures").rglob("*.json"), *CLASS_DIR.glob("*/src/*.json")],
+        [
+            *(REPO / "fixtures").rglob("*.json"),
+            *(path for path in CLASS_DIR.glob("*/src/*.json") if not is_e2e(path)),
+        ],
     )
 
 
@@ -598,12 +601,13 @@ def test_all_cases_pass_with_the_fake_adapter(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """AC-14: the fake adapter answering exactly the expected results passes every case."""
-    adapter = Adapter(tmp_path / "adapter")
+    adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     totals = load_summary(report_dir)["classes"]["core-evaluator"]
-    assert totals["passed"] == 29 + 38  # PROJ-6 and the active PROJ-10 cases (D5 withdrawn)
+    # PROJ-6, the active PROJ-10 cases (D5 withdrawn) and the PROJ-11 end-to-end cases
+    assert totals["passed"] == 29 + 38 + E2E_PASSED["core-evaluator"]
     assert totals["disputedPassed"] == 3  # PROJ-10 C6, E6, E8
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 
@@ -618,7 +622,7 @@ def _committed_outputs(case_dir: Path) -> Iterator[Path]:
         sign = entry.get("sign") or {}
         if "credentialOutput" in sign:
             yield case_dir / sign["credentialOutput"]
-        if sign or "key" in entry or entry.get("source", "").startswith("fixtures:"):
+        if sign or "key" in entry or entry.get("source", "").startswith(("fixtures:", "examples:")):
             continue
         yield case_dir / entry["output"]
 

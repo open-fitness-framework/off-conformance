@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "source": "examples:inspire-road-network/reports/netqa-geobasis-tn-ro-2026-03.credential.json",
+      "select": "/credentialSubject/offReport",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/inspire-road-network/src/keys/TEST-ONLY-netqa.private.jwk.json",
+      "source": "examples:inspire-road-network/src/keys/TEST-ONLY-netqa.private.jwk.json",
+      "output": "keys/TEST-ONLY-netqa.private.jwk.json"
+    },
+    {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "source": "examples:inspire-road-network/reports/netqa-geobasis-tn-ro-2026-03.credential.json",
+      "output": "expected-credential.json"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-appendix-a-decision-001",
+  "title": "Accepts the documented decision expected-decision.json of Appendix A as a valid FitnessDecision.",
+  "description": "The worked example of Appendix A (building heights for 3D city modelling) publishes expected-decision.json as an exact-byte FitnessDecision; it follows §4.1 and the rules of its type (§11), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://city.example/decisions/2026-11-28-1.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-decision.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": true
+  }
+}

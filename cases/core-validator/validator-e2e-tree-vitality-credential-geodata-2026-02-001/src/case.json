@@ -1,0 +1,32 @@
+{
+  "id": "validator-e2e-tree-vitality-credential-geodata-2026-02-001",
+  "title": "Accepts the report credential reports/geodata-dop20-harz-2026-02-qa.credential.json of the tree vitality guide as a valid FitnessReportCredential.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\" publishes reports/geodata-dop20-harz-2026-02-qa.credential.json as an exact-byte FitnessReportCredential; it follows §4.1 and the rules of its type (§6.1, §6.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/geodata-dop20-harz-2026-02-qa.credential.json"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": true
+  }
+}

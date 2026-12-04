@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+      "source": "examples:inspire-road-network/trust-policy.json",
+      "output": "trust-policy.json"
+    }
+  ]
+}

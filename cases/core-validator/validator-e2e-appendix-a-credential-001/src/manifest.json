@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "source": "examples:appendix-a/report.credential.json",
+      "output": "report.credential.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geoqa.example/reports/2026-0311",
+      "source": "examples:inspire-road-network/reports/geoqa-2026-0311.credential.json",
+      "output": "reports/geoqa-2026-0311.credential.json"
+    }
+  ]
+}

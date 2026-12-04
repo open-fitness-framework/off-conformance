@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/aoi-valid-coverage/1.0",
+      "source": "examples:tree-vitality-orthoimagery/definitions/aoi-valid-coverage-1.0.json",
+      "output": "definitions/aoi-valid-coverage-1.0.json"
+    }
+  ]
+}

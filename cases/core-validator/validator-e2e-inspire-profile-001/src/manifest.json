@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-community.example/profiles/tn-ro-technical-conformity/1.0.0.json",
+      "source": "examples:inspire-road-network/profile.json",
+      "output": "profile.json"
+    }
+  ]
+}

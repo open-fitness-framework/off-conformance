@@ -1,0 +1,32 @@
+{
+  "id": "validator-e2e-inspire-credential-netqa-2026-03-001",
+  "title": "Accepts the report credential reports/netqa-geobasis-tn-ro-2026-03.credential.json of the INSPIRE road network guide as a valid FitnessReportCredential.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\" publishes reports/netqa-geobasis-tn-ro-2026-03.credential.json as an exact-byte FitnessReportCredential; it follows §4.1 and the rules of its type (§6.1, §6.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "6.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bb85e3ea40b0c7ec6bc8bf7200c665adbfa2fa9ccfe82ffcb356dbd7975a396f"
+      }
+    },
+    "type": "FitnessReportCredential"
+  },
+  "expected": {
+    "valid": true
+  }
+}

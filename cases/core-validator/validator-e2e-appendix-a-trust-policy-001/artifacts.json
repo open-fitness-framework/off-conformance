@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://city.example/policies/off/3.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "645d25f48e242cf99079ed1481e33e9c0d2ba07910145d375e9ec62f0944cf4a"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}
