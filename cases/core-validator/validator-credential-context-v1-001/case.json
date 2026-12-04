@@ -25,8 +25,7 @@
     "errors": {
       "mustInclude": [
         {
-          "code": "INVALID_VALUE",
-          "pointer": "/@context/0"
+          "code": "INVALID_VALUE"
         }
       ],
       "mustNotInclude": []

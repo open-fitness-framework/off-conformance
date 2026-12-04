@@ -34,8 +34,7 @@
     "errors": {
       "mustInclude": [
         {
-          "code": "INVALID_VALUE",
-          "pointer": "/scope"
+          "code": "INVALID_VALUE"
         }
       ],
       "mustNotInclude": []

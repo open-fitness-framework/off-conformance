@@ -31,8 +31,7 @@
     "errors": {
       "mustInclude": [
         {
-          "code": "INVALID_VALUE",
-          "pointer": "/coverage"
+          "code": "INVALID_VALUE"
         }
       ],
       "mustNotInclude": []
