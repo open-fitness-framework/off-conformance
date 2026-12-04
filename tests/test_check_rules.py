@@ -898,7 +898,13 @@ def test_every_rule_has_an_invalid_example() -> None:
     """AC-38: at least one invalid example per finding rule (the generator's rules have theirs
     in test_generator_errors.py)."""
     covered = {example.rule for example in EXAMPLES + PERMISSION_EXAMPLES}
-    assert sorted(set(RULES) - GENERATOR_RULES - covered) == []
+    assert sorted(set(RULES) - GENERATOR_RULES - INVENTORY_RULES - covered) == []
+
+
+INVENTORY_RULES = frozenset(
+    list(RULES)[list(RULES).index("statements") : list(RULES).index("manifest-missing")]
+)
+"""The PROJ-12 rules; their invalid examples are in test_statement_inventory.py."""
 
 
 def test_two_cases_with_the_same_id_are_both_reported(tmp_path: Path) -> None:

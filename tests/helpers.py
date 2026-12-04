@@ -124,10 +124,11 @@ def is_e2e(path: Path) -> bool:
 
 
 def copy_sources(source: Path, target: Path) -> None:
-    """Copy ``fixtures/``, the vendored examples (``vendor/``) and the ``src/`` directory of every
-    case from ``source`` to ``target``."""
+    """Copy ``fixtures/``, the vendored examples and spec text (``vendor/``), the statement
+    inventory (``inventory/``) and the ``src/`` directory of every case from ``source`` to
+    ``target``."""
     target.mkdir(parents=True, exist_ok=True)
-    for name in ("fixtures", "vendor"):
+    for name in ("fixtures", "vendor", "inventory"):
         if (source / name).is_dir():
             shutil.copytree(source / name, target / name)
     for src in sorted((source / "cases").glob("*/*/src")):
