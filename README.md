@@ -42,3 +42,4 @@ All checks are listed in [`.factory/setup.json`](.factory/setup.json); conventio
 
 - Code, schemas and tooling: [Apache License 2.0](LICENSE).
 - Test cases and fixtures (`cases/`, `fixtures/` and everything generated from them): [CC BY-SA 4.0](LICENSE-DATA). See `LICENSE-DATA` for the attribution to use when you share them.
+- The vendored worked examples of the OFF specification (`vendor/off-specification/`): unchanged copies under the [Apache License 2.0](vendor/off-specification/LICENSE); source and commit in [`SOURCE.md`](vendor/off-specification/SOURCE.md). The cases built from them are licensed like every case.
