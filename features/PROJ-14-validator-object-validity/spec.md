@@ -89,7 +89,7 @@ All cases are `core-validator`, status `active`, `extensions` `[]`, `specRefs` n
 | B18 | `validator-required-extensions-empty-001` | profile | `requiredExtensions` `[]` | `/requiredExtensions` |
 | B19 | `validator-required-extensions-duplicate-001` | profile | `requiredExtensions` with the E3 URI twice | – |
 | B20 | `validator-undeclared-extension-profile-001` | profile | E3 `acceptance` without declaring E3 | `/acceptance` |
-| B21 | `validator-undeclared-extension-report-001` | report body | E1 sampled `coverage` without declaring E1 | `/coverage` |
+| B21 | `validator-undeclared-extension-report-001` | report body | E1 sampled `coverage` without declaring E1 | – |
 | B22 | `validator-undeclared-extension-policy-001` | policy | E4 `allowNoCredentialStatus` without declaring E4 | `/allowNoCredentialStatus` |
 | B23 | `validator-undeclared-extension-credential-001` | credential | E4 `credentialStatus` while the report body does not declare E4 | `/credentialStatus` |
 | B24 | `validator-undeclared-extension-request-001` | request | E5 `verificationResources` without declaring E5 | `/verificationResources` |
@@ -150,7 +150,7 @@ All cases are `core-validator`, status `active`, `extensions` `[]`, `specRefs` n
 | F2 | `validator-digest-algorithm-001` | request | Profile digest `algorithm` `sha-512` | `/profile/digest/algorithm` |
 | F3 | `validator-digest-uppercase-001` | request | Profile digest `value` in uppercase hex | `/profile/digest/value` |
 | F4 | `validator-digest-length-001` | request | Profile digest `value` with 63 characters | `/profile/digest/value` |
-| F5 | `validator-request-selection-scope-001` | request | E1 selection `scope` without declaring E1 | `/scope` |
+| F5 | `validator-request-selection-scope-001` | request | E1 selection `scope` without declaring E1 | – |
 | F6 | `validator-request-digest-kind-001` | request | `subject.digestKind` `file` | `/subject/digestKind` |
 
 ### G. Report bodies (§6.2–§6.4)
@@ -183,7 +183,7 @@ All cases are `core-validator`, status `active`, `extensions` `[]`, `specRefs` n
 | # | Case id | Carrier | Defect | Code / pointer |
 |---|---|---|---|---|
 | H1 | `validator-credential-context-inline-missing-001` | credential | `@context` without the inline context | `/@context` |
-| H2 | `validator-credential-context-v1-001` | credential | First `@context` entry the VC 1.1 context | `/@context/0` |
+| H2 | `validator-credential-context-v1-001` | credential | First `@context` entry the VC 1.1 context | – |
 | H3 | `validator-credential-type-order-001` | credential | `type` entries in reverse order | `/type` |
 | H4 | `validator-credential-id-fragment-001` | credential | `id` with a fragment | `/id` |
 | H5 | `validator-credential-valid-until-equal-001` | credential | `validUntil` equal to `validFrom` | INVALID_TIME, – |
@@ -254,3 +254,4 @@ All cases are `core-validator`, status `active`, `extensions` `[]`, `specRefs` n
 - Valid edges: `allowedCoverage` `[]` is valid (no nonempty rule; it only admits nothing); a repeated `reportResources` entry with the same id and digest is valid (2026-12-03).
 - Pointers: the member or value the case changed; none for a missing member, a duplicate, a relation between two values, or a defect the text does not locate (continues PROJ-8) (2026-12-03).
 - Codes by defect, as decided in off-specification#31, also for the decision rules: a decision with a code outside the closed list is invalid with INVALID_VALUE (2026-12-03).
+- Revision after the first run against off-core (2026-12-04): B21, F5 and H2 have no pointer. off-core reported `/coverage/kind`, `/scope/kind` and `/@context`, and the specification locates neither choice, so these defects fall under "a defect the text does not locate". G16 and G17 stay: [off-specification#33](https://github.com/open-fitness-framework/off-specification/issues/33) / [#34](https://github.com/open-fitness-framework/off-specification/pull/34) make the order of `startedAt`, `endedAt` and `issuedAt` a rule of the report body.
