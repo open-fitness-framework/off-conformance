@@ -1,0 +1,68 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/forged-same-id",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e47dd5a07d2ca4e04099454ddf33a00c696d0d415f19dd219b29b0ad45ea0010"
+      },
+      "path": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7e01f1cf64ec74e4f53fc06398dc213bd6e6982d89104a8cbe88c04466d0ae7f"
+      },
+      "path": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+      },
+      "path": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      },
+      "path": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      },
+      "path": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+      },
+      "path": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b868aa2c38278b6227a436e531095fb20e44c90f9f5bdb65e9e2ab407703538f"
+      },
+      "path": "reports/baseline.jwt"
+    },
+    {
+      "id": "https://issuer-a.example/reports/baseline-forged.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5785c58d8d781d0c2e2d55d4b70f12cb196875b336e6787e38c8fc78158f3be4"
+      },
+      "path": "reports/baseline-forged.jwt"
+    }
+  ]
+}

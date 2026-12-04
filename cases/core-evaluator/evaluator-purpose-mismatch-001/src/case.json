@@ -1,0 +1,63 @@
+{
+  "id": "evaluator-purpose-mismatch-001",
+  "title": "A request whose purpose differs from the profile's purpose.id fails the evaluation (code disputed).",
+  "description": "The request purpose must equal the profile's purpose.id (§5.1, §9); a different purpose is invalid input and fails the evaluation (§10.1), with the proposed INVALID_REQUEST. The specification does not state the code; the case is disputed until off-specification#35 decides.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "9"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "disputed",
+  "issue": "https://github.com/open-fitness-framework/off-specification/issues/35",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/purpose-mismatch",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_REQUEST"
+      ]
+    }
+  }
+}

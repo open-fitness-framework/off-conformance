@@ -1,0 +1,69 @@
+{
+  "id": "evaluator-unsupported-definition-invalid-parameters-001",
+  "title": "Requirement parameters that violate the parameterSchema of an unsupported definition give UNKNOWN with UNSUPPORTED_DEFINITION, not an evaluation error.",
+  "description": "A requirement whose parameters violate parameterSchema makes the profile invalid only when the evaluator supports the definition (§5.2, §7.1); here the definition is not supported, so the requirement is UNKNOWN with UNSUPPORTED_DEFINITION. The evaluation completes with NOT_ASSESSABLE (§10.5, §11).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/unsupported-definition-invalid-parameters",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "UNSUPPORTED_DEFINITION"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "evaluator-profile-unavailable-001",
+  "title": "A profile the request pins but the artifact index does not contain is an evaluation error with INVALID_PROFILE.",
+  "description": "An unresolved profile produces evaluationStatus error and result null (§10.1); the profile the request pins is not in the artifact index, and INVALID_PROFILE names the failing input (§4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/profile-unavailable",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

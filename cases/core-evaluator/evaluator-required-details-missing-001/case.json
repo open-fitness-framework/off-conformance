@@ -1,0 +1,90 @@
+{
+  "id": "evaluator-required-details-missing-001",
+  "title": "A record without the details its definition requires is excluded with INVALID_VALUE.",
+  "description": "Completed measurements must satisfy the metric's required details (§6.3), which the generic evaluator checks (§7.1); the record of completeness-detailed/1 has no details and is excluded with INVALID_VALUE. The requirement is UNKNOWN and the decision NOT_ASSESSABLE.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "10.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/required-details-missing",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "d070d4f00f185550b7687e0577e221ba188cec025d8c673c6f9f6a7925700384"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/completeness-detailed",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4878a4b1a80bc5875258ad86327fae62575e1b041998e8fc2cdc11893e1d6362"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      },
+      {
+        "id": "https://definitions.example/completeness-detailed/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3a34905d7462d7db8d14a2c1964b47fc34f84d3c6089719bf91302bcc4a7fcaf"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/required-details-missing",
+            "assertion": "height-completeness",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_VALUE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

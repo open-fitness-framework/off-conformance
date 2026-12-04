@@ -1,0 +1,62 @@
+{
+  "id": "evaluator-expected-unit-mismatch-001",
+  "title": "A condition whose expected unit differs from the supported definition's unit makes the profile invalid: INVALID_PROFILE.",
+  "description": "When a definition is supported, an expected value whose type or unit is incompatible with it makes the profile invalid and must produce an evaluation error (§5.2, §7.1); the definition's unit is UNITLESS and the expected value's PERCENT, so the evaluation fails with INVALID_PROFILE (§10.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/expected-unit-mismatch",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "50a71129a479bbaeebb4af14ea7da9c70017596b346ad32be87ed75358b114a8"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

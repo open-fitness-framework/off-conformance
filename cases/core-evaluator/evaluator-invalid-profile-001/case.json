@@ -1,0 +1,59 @@
+{
+  "id": "evaluator-invalid-profile-001",
+  "title": "A profile with two requirements of the same id is invalid: an evaluation error with INVALID_PROFILE.",
+  "description": "Requirements have unique id values (§5.1); a second requirement with the id completeness makes the profile invalid, and invalid required input is an evaluation error with INVALID_PROFILE (§10.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/invalid-profile",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5d90408b5ffd08b06159ab6aea722e8b6f7e4eaff64b26e1bb4ad899db2d2bd1"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

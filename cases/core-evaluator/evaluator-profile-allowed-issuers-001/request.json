@@ -1,0 +1,43 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "EvaluationRequest",
+  "id": "https://evaluator.example/requests/profile-allowed-issuers",
+  "subject": {
+    "assetId": "https://data.example/roads",
+    "representationId": "https://data.example/roads/geopackage",
+    "snapshotId": "https://data.example/roads/snapshots/2026-06-01",
+    "digestKind": "content",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "1ac17d79b91559dcde75730baf275cb3ac2a8f05ea28365d44c0846b79a5d437"
+    }
+  },
+  "scope": {
+    "kind": "whole"
+  },
+  "purpose": "https://purposes.example/road-height-model",
+  "profile": {
+    "id": "https://profiles.example/roads/height-completeness-issuer-b-only",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "3cec7584f8803f2b06c3244814fab713dae3126c84738b2fd34841c8bbc8cbd5"
+    }
+  },
+  "trustPolicy": {
+    "id": "https://policies.example/roads/baseline",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+    }
+  },
+  "evaluatedAt": "2026-06-15T12:00:00Z",
+  "reportResources": [
+    {
+      "id": "https://issuer-a.example/reports/baseline.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "b868aa2c38278b6227a436e531095fb20e44c90f9f5bdb65e9e2ab407703538f"
+      }
+    }
+  ]
+}

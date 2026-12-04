@@ -1,0 +1,36 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "AssertionDefinition",
+  "id": "https://definitions.example/completeness-nulls/1",
+  "version": "1",
+  "kind": "measurement",
+  "name": "Attribute completeness with optional null counting",
+  "assessedProperty": "Share of the records of the snapshot whose named attribute is present; null values count as present only when countNulls is true.",
+  "parameterSchema": {
+    "type": "object",
+    "required": [
+      "attribute"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "attribute": {
+        "type": "string",
+        "minLength": 1
+      },
+      "countNulls": {
+        "type": "boolean"
+      }
+    }
+  },
+  "interpretation": "The denominator is the number of records of the snapshot; the numerator is the number of those records whose attribute is present and, unless countNulls is true, non-null. The value is numerator divided by denominator. countNulls is optional; this definition specifies no default and no normalization, so a parameters object that omits countNulls and one that states it are different parameters. Synthetic definition of the conformance suite.",
+  "indeterminateCases": [
+    "The snapshot contains no record (zero denominator): inconclusive, no value.",
+    "The attribute cannot be read from the records: error, no value."
+  ],
+  "valueType": "decimal",
+  "unit": "http://qudt.org/vocab/unit/UNITLESS",
+  "range": {
+    "minimum": "0",
+    "maximum": "1"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "evaluator-parameters-member-order-001",
+  "title": "Requirement and record parameters with the same members in another order match: parameter equality is JCS equality.",
+  "description": "Parameter equality is equality of the JCS representations and object member order is insignificant (§4.1); the requirement states countNulls before attribute, the record after it. The record matches the statement exactly (§5.2, §10.3), is admitted and 0.987 passes: FIT.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "10.3"
+    },
+    {
+      "section": "10.4"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/parameters-member-order",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e863ef9e00ce981393438b6ad41dd65d85a470ff76464c72bc9ad20a8a834768"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/count-nulls",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "1587bb8cf2a288e88b4c38e7d4f25a687434f557a1b6e68a6c33ae8ffec78fe8"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      },
+      {
+        "id": "https://definitions.example/completeness-nulls/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "32454252441b0d3399db133953325fe75a404a50dbd141effdd250299c811395"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/parameters-member-order",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

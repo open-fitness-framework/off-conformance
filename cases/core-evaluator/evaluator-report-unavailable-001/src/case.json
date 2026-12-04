@@ -1,0 +1,79 @@
+{
+  "id": "evaluator-report-unavailable-001",
+  "title": "A report the request pins but the artifact index does not contain is excluded with REPORT_UNAVAILABLE.",
+  "description": "A pinned report that cannot be resolved is excluded with REPORT_UNAVAILABLE and does not make the evaluation fail (§10.2); the report is pinned by the request but absent from the artifact index. It is named by its reportResources id (§11), and the requirement is UNKNOWN.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/report-unavailable",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline.jwt",
+            "reasons": {
+              "mustInclude": [
+                "REPORT_UNAVAILABLE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

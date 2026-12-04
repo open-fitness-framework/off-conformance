@@ -1,0 +1,60 @@
+{
+  "id": "evaluator-policy-not-authorized-001",
+  "title": "A request that pins a trust policy the application has not authorized fails the evaluation (code disputed).",
+  "description": "The application must authorize the pinned policy independently of report content, and missing authorization does not mean universal trust (§8.2); the request pins a policy that is not among the authorized ones, so the evaluation fails (§10.1), with the proposed POLICY_UNAVAILABLE. The specification does not state the code; the case is disputed until off-specification#35 decides.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "disputed",
+  "issue": "https://github.com/open-fitness-framework/off-specification/issues/35",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/policy-not-authorized",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/full",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy-full.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "POLICY_UNAVAILABLE"
+      ]
+    }
+  }
+}

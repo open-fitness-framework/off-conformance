@@ -1,0 +1,88 @@
+{
+  "id": "evaluator-body-time-order-001",
+  "title": "A report body whose startedAt is after its endedAt is structurally invalid: the report is excluded with INVALID_TIME and named by its reportResources id.",
+  "description": "A body whose startedAt exceeds endedAt is invalid (§6.2, off-specification#33), and a structurally invalid payload fails authentication and is recorded with INVALID_TIME for a time defect (§6.3, §10.2). The report is not authenticated, so the trace names it by its reportResources id (§11), and the requirement is UNKNOWN.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.2"
+    },
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/body-time-order",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/body-time-order.jwt",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_TIME"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

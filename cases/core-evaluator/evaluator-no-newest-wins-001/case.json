@@ -1,0 +1,84 @@
+{
+  "id": "evaluator-no-newest-wins-001",
+  "title": "An older violating and a newer satisfying report of the same issuer give CONFLICT: the core has no newest-wins.",
+  "description": "Newer evidence does not automatically displace older contrary evidence and the core defines no newest-wins (§10.4), so the older 0.95 report, which no corrects link or revocation withdraws (§10.2), stays admitted next to the newer 0.987 one. One satisfying and one violating observation give CONFLICT and NOT_ASSESSABLE (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/no-newest-wins",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "38b85a881906ba10c2219c3d1210c4ceb0d0665f9f3b3215312e60abd39fbb63"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "CONFLICT",
+        "reasons": {
+          "mustInclude": [
+            "CONFLICTING_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          },
+          {
+            "report": "https://issuer-a.example/reports/older",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}
