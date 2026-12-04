@@ -17,10 +17,13 @@ _VERSION = re.compile(
     r"(?:\.(?P<kind>dev|post)(?P<number>[1-9][0-9]*))?"
 )
 _DRAFT_SPEC = re.compile(r"(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)-draft")
-_FINAL_SPEC = re.compile(r"(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\.(?P<micro>0|[1-9][0-9]*)")
+_FINAL_SPEC = re.compile(
+    r"(?P<major>0|[1-9][0-9]*)\.(?P<minor>0|[1-9][0-9]*)\.(?P<micro>0|[1-9][0-9]*)"
+)
 _PYPROJECT_VERSION = re.compile(r'^version = "(?P<version>[^"]*)"$', re.MULTILINE)
 _LOCK_ENTRY = re.compile(
-    r'(?P<head>^\[\[package\]\]\nname = "off-conformance"\nversion = ")(?P<version>[^"]*)(?P<tail>")',
+    r'(?P<head>^\[\[package\]\]\nname = "off-conformance"\nversion = ")'
+    r'(?P<version>[^"]*)(?P<tail>")',
     re.MULTILINE,
 )
 _CHANGELOG_HEADING = re.compile(r"^## \[(?P<name>[^\]]+)\](?: - \d{4}-\d{2}-\d{2})?[ \t]*$")

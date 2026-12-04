@@ -27,7 +27,7 @@
   - `off-conformance check` over all cases as a gate (from PROJ-3).
 - **Package manager / build:** uv (`uv.lock` committed, `uv sync --locked`), build backend `uv_build`. Nothing is published to a package index.
 - **Dependency updates:** Dependabot (uv and GitHub Actions).
-- **Hosting:** none. Released as Git tags `0.3-draft.N` with a GitHub Release (PROJ-13).
+- **Hosting:** none. Released as Git tags with a GitHub Release (PROJ-13). The version is one PEP 440 string for the tag, `version` in `pyproject.toml` (`off-conformance --version`, `runner.version`), the archive's `VERSION` file (`suite.version`) and the archive names: `0.3.0.devN` while the specification is `0.3-draft`, then `0.3.0` and `0.3.0.postN`; no `v` prefix. `scripts/release.py set-version` sets it; `CHANGELOG.md` (Keep a Changelog) has a section per version.
 - **License:** Apache-2.0 for code, schemas and tooling (`LICENSE`); CC-BY-SA-4.0 for `cases/`, `fixtures/` and everything generated from them (`LICENSE-DATA`).
 - **Stack packs:** none (the factory has packs only for `nextjs`, `postgres` and `supabase`). The key conventions are below.
 
@@ -41,7 +41,8 @@ tests/                      pytest tests of the tooling (including a fake adapte
 schema/                     JSON Schemas: case.json, artifacts.json, adapter result formats
 fixtures/                   shared sources: key names, definitions, profiles, policies, *.credential.json
 vendor/off-specification/  the specification's worked examples (PROJ-11, Apache-2.0) and text (PROJ-12), vendored unchanged
-scripts/                    sync_examples.py: the only command that downloads (the vendored examples and spec text)
+scripts/                    sync_examples.py: the only command that downloads (the vendored examples and spec text);
+                            release.py: set-version, guard, immutability, archive, notes (PROJ-13)
 inventory/                  statements.json: the normative statements of the spec text (PROJ-12)
 cases/<class>/<id>/         one directory per case: case.json and its inputs
 docs/                       briefing, PRD, stack, operations, design system, case format, adapter protocol
@@ -69,4 +70,4 @@ docs/                       briefing, PRD, stack, operations, design system, cas
 
 ## Commands
 
-They are in `.factory/setup.json` (install, checks). CI (`.github/workflows/ci.yml`, from PROJ-2) runs every check from `.factory/setup.json` on Python 3.12 and the newest stable release.
+They are in `.factory/setup.json` (install, checks). CI (`.github/workflows/ci.yml`, from PROJ-2) runs every check from `.factory/setup.json` on Python 3.12 and the newest stable release. The release workflow (`.github/workflows/release.yml`, PROJ-13) runs them again for a tag, plus the immutability check and the double build, before publishing (`docs/operations.md`, section 10).
