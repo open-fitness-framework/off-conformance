@@ -25,7 +25,7 @@ from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
 from helpers import copy_sources, is_e2e
 from off_conformance.generator import generate_suite
-from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
+from runner_support import E2E_PASSED, PROJ15_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-evaluator"
@@ -551,12 +551,13 @@ def test_signed_reports_are_what_the_cases_claim(generated: Path) -> None:
             jws = jwt.read_text(encoding="ascii")
             header = json.loads(_b64decode(jws.split(".")[0]))
             credential = json.loads(_b64decode(jws.split(".")[1]))
-            if credential["issuer"] == "https://issuer-x.example":
+            if credential.get("issuer") == "https://issuer-x.example":
                 assert header["kid"] not in keys
                 assert credential["issuer"] not in {issuer for issuer, _ in keys.values()}
                 continue
             issuer, jwk = keys[header["kid"]]
-            assert issuer == credential["issuer"]
+            if credential.get("type") != "FitnessDecision":  # PROJ-15 A5: no issuer member
+                assert issuer == credential["issuer"]
             output = jwt.relative_to(case_dir).as_posix()
             assert _verifies(jws, jwk) is (output not in forged), jwt
 
@@ -606,8 +607,10 @@ def test_all_cases_pass_with_the_fake_adapter(
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     totals = load_summary(report_dir)["classes"]["core-evaluator"]
-    # PROJ-6, the active PROJ-10 cases (D5 withdrawn) and the PROJ-11 end-to-end cases
-    assert totals["passed"] == 29 + 38 + E2E_PASSED["core-evaluator"]
+    # PROJ-6, the active PROJ-10 cases (D5 withdrawn), the PROJ-11 end-to-end cases and PROJ-15
+    assert totals["passed"] == (
+        29 + 38 + E2E_PASSED["core-evaluator"] + PROJ15_PASSED["core-evaluator"]
+    )
     assert totals["disputedPassed"] == 3  # PROJ-10 C6, E6, E8
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 

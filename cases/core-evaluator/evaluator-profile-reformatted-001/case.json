@@ -1,0 +1,68 @@
+{
+  "id": "evaluator-profile-reformatted-001",
+  "title": "A profile whose indexed bytes are only a reformatted, JCS-equal copy does not satisfy the pinned digest: INVALID_PROFILE.",
+  "description": "The digest of an ArtifactRef covers the complete content bytes before JSON reformatting, so a JCS-equal copy with other whitespace and member order has another digest and does not satisfy the pin (§4.3). The pinned profile is unresolved, so the evaluation fails with evaluationStatus error, result null and INVALID_PROFILE (§10.1, §4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "10.1"
+    },
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "statements": [
+    "4.3-1"
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/profile-reformatted",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3795bb01bc64e261506a14fc49633bc91745e1fd369830ec1ea6feff68d802ae"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

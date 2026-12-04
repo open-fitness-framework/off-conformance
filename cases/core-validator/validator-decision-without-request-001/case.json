@@ -1,0 +1,43 @@
+{
+  "id": "validator-decision-without-request-001",
+  "title": "Rejects a decision without request: a portable decision must retain its bindings.",
+  "description": "§3 requires a portable decision to retain its bindings, and §11 makes the pinned request a required decision member, so a decision without request is not a valid decision and is reported with INVALID_VALUE.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "3"
+    },
+    {
+      "section": "11"
+    },
+    {
+      "section": "4.1"
+    }
+  ],
+  "statements": [
+    "3-2"
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://evaluator.example/decisions/full",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "92d0cd2ce46c682f4284ba8120058ab4b5159987c700d905758f6c2b064d15ea"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": false,
+    "errors": {
+      "mustInclude": [
+        {
+          "code": "INVALID_VALUE"
+        }
+      ],
+      "mustNotInclude": []
+    }
+  }
+}

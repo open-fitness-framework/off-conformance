@@ -1,0 +1,58 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/decision-as-report",
+      "source": "request.json",
+      "output": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness",
+      "source": "fixtures:profiles/height-completeness.json",
+      "output": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/baseline",
+      "source": "fixtures:policies/baseline.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "source": "fixtures:definitions/schema-conformity-1.json",
+      "output": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "source": "fixtures:definitions/schema-conformity-2.json",
+      "output": "definitions/schema-conformity-2.json"
+    },
+    {
+      "source": "fixtures:requests/baseline.json",
+      "output": "baseline-request.json",
+      "index": false
+    },
+    {
+      "source": "fixtures:credentials/baseline.credential.json",
+      "output": "reports/baseline.jwt",
+      "index": false,
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://issuer-a.example#key-1"
+      }
+    },
+    {
+      "id": "https://issuer-a.example/reports/decision-as-report.jwt",
+      "source": "decision.json",
+      "output": "reports/decision-as-report.jwt",
+      "sign": {
+        "key": "issuer-a",
+        "kid": "https://issuer-a.example#key-1",
+        "credentialOutput": "reports/decision-as-report.credential.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"requirements": [{"condition": {"expected": {"unit": "http://qudt.org/vocab/unit/UNITLESS", "value": "0.98", "type": "decimal"}, "operator": "gte"},
+    "statement": {"parameters": {"attribute": "height"},
+        "definition": {"digest": {"value": "@digest:definitions/completeness-1.json", "algorithm": "sha-256"}, "id": "https://definitions.example/completeness/1"}},
+    "description": "At least 0.98 of the road records have a height.", "id": "completeness"}],
+  "purpose": {"description": "Build a height model of the road network.", "id": "https://purposes.example/road-height-model"},
+  "name": "Road heights", "version": "1",
+  "id": "https://profiles.example/roads/height-completeness", "type": "FitnessProfile", "specVersion": "0.3-draft"}

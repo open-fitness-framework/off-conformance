@@ -35,7 +35,7 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
 from helpers import assert_deciding_sections, copy_sources, is_e2e
 from off_conformance.generator import generate_suite
 from off_conformance.keys import CURVE_ORDER, derive_key
-from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
+from runner_support import E2E_PASSED, PROJ15_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-verifier"
@@ -645,8 +645,10 @@ def test_all_cases_pass_with_the_fake_adapter(
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
     assert classes["core-verifier"]["passed"] == 41 + E2E_PASSED["core-verifier"]
-    # 29 (PROJ-6) + 38 active (PROJ-10) + the PROJ-11 end-to-end cases
-    assert classes["core-evaluator"]["passed"] == 67 + E2E_PASSED["core-evaluator"]
+    # 29 (PROJ-6) + 38 active (PROJ-10) + the PROJ-11 end-to-end cases + PROJ-15
+    assert classes["core-evaluator"]["passed"] == (
+        67 + E2E_PASSED["core-evaluator"] + PROJ15_PASSED["core-evaluator"]
+    )
     assert classes["core-evaluator"]["disputedPassed"] == 3
     for totals in (classes["core-verifier"], classes["core-evaluator"]):
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0

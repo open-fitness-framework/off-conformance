@@ -24,6 +24,19 @@ APPENDIX_A_INDEX = (
 APPENDIX_A_COMPLETENESS = "https://defs.example.org/off/attribute-completeness/1.0"
 E2E_PASSED = {"core-evaluator": 8, "core-verifier": 7, "core-issuer": 7, "core-validator": 37}
 """The PROJ-11 end-to-end cases per class; all of them pass with ``full_support_adapter``."""
+PROJ15_IDS = {
+    "core-validator": (
+        "validator-decision-without-request-001",
+        "validator-profile-import-member-001",
+    ),
+    "core-evaluator": (
+        "evaluator-undeclared-extension-report-001",
+        "evaluator-profile-reformatted-001",
+        "evaluator-decision-as-report-001",
+    ),
+}
+"""The cases of PROJ-15 (core coverage gaps) per class; all of them are active."""
+PROJ15_PASSED = {cls: len(ids) for cls, ids in PROJ15_IDS.items()}
 
 Json = Any
 
