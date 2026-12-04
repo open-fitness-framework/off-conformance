@@ -1,0 +1,52 @@
+{
+  "id": "issuer-second-key-001",
+  "title": "Puts the input kid of a second key of the same issuer into the protected header.",
+  "description": "§8.1 puts the input kid into the protected header and §6.1 does not place the kid in the credential, so signing with issuer-a's second key changes only the header kid and the payload stays the baseline credential.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-2",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a-2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:keys/TEST-ONLY-issuer-a-2.private.jwk.json"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-2"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-credential.json"
+      }
+    }
+  }
+}

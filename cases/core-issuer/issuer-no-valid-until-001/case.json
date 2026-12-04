@@ -1,0 +1,51 @@
+{
+  "id": "issuer-no-valid-until-001",
+  "title": "Leaves validUntil out of the credential when no end of validity is given.",
+  "description": "§6.1 makes validUntil optional and copies it only from the input, so without a validUntil input the credential has no validUntil member at all, not one with the value null.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "af0914aab8bd01d08fd8b90db173c7bfbd8505335cb9283195ebf2bb6fdc39fb"
+      }
+    }
+  }
+}

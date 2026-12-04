@@ -1,6 +1,6 @@
 # Shared fixtures
 
-The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7) and the core validator cases (PROJ-8, PROJ-14). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
+The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7), the core validator cases (PROJ-8, PROJ-14) and the core issuer cases (PROJ-9). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
 
 ## Keys and issuers
 
@@ -12,11 +12,15 @@ Test keys are derived from their names (PROJ-4); no key file is committed. The t
 | `issuer-b` | `https://issuer-b.example` | `https://issuer-b.example#key-1` | Trusted; a second source |
 | `issuer-x` | `https://issuer-x.example` | `https://issuer-x.example#key-1` | Not in the trust policy |
 | `forger` | – | (uses `https://issuer-a.example#key-1`) | Signs the invalidly signed variant |
-| `issuer-a-2` | `https://issuer-a.example` | `https://issuer-a.example#key-2` | A second key of issuer-a; listed only in the policy of `verifier-second-policy-key-001` |
+| `issuer-a-2` | `https://issuer-a.example` | `https://issuer-a.example#key-2` | A second key of issuer-a; listed only in the policy of `verifier-second-policy-key-001`, signs `issuer-second-key-001` |
 
 ## Verifier cases
 
 Every `core-verifier` case signs `credentials/baseline.credential.json` (A1 is the valid baseline JWS) and pins `policies/baseline.json`; each other case changes exactly one thing with one operation of the generator ([`docs/generator.md`](../docs/generator.md) section 6). The definitions are copied only because the policy and the credential pin their digests; they are not inputs of `verify`.
+
+## Issuer cases
+
+Every `core-issuer` case gives `sign` a report body, the report id, issuer, validity times, a `kid` and the private key of the key name in the table above, written by `off-conformance generate` to the git-ignored `keys/TEST-ONLY-<name>.private.jwk.json` (artifact id `https://keys.example/test-only/<name>`). The baseline `issuer-baseline-001` signs `report-bodies/baseline.json` as `https://issuer-a.example/reports/baseline` with `issuer-a`; its expected payload is `credentials/baseline.credential.json`, so the issuer, verifier and validator cases share one reference credential. Every other case changes one place: the inputs (no `validUntil`, issuer-b, key-2, a report id with a query), or the body (`report-bodies/full.json` or a case-specific variant of the baseline body), and its expected credential, a case source, differs from the baseline credential only where §6.1 makes that change visible.
 
 ## Validator cases
 

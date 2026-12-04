@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://keys.example/test-only/issuer-a-2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3b7332cea293a67c13d2a64918f01eba27b15881237003ca2837d09bf67314e5"
+      },
+      "path": "keys/TEST-ONLY-issuer-a-2.private.jwk.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8d82bea014488e5860a4d655191cc6f5677fa171628c587d4cd8b771ef7fb9fc"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

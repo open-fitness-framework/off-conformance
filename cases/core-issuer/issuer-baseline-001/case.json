@@ -1,0 +1,52 @@
+{
+  "id": "issuer-baseline-001",
+  "title": "Signs the baseline report body as the baseline credential with ES256.",
+  "description": "§6.1 fixes the credential built from the body, report id, issuer and validity times, and §8.1 fixes the protected header and ES256, so the expected payload is exactly the baseline credential the verifier and validator cases share.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ca4da83674eaa9d97e9d5914f0e90aac40dacf08f3d11ce5557e921eb8ec60ad"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8d82bea014488e5860a4d655191cc6f5677fa171628c587d4cd8b771ef7fb9fc"
+      }
+    }
+  }
+}

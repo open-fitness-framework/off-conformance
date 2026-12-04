@@ -1,0 +1,55 @@
+{
+  "id": "issuer-snapshot-id-verbatim-001",
+  "title": "Copies the body's snapshot id into credentialSubject.id exactly.",
+  "description": "§6.1 sets credentialSubject.id to the body's subject.snapshotId and §4.1 compares identifiers as exact strings, so the query, the percent-encoding %7E and the trailing slash are kept, not normalised.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "75b70941d0ca29d85f6519516eaf3e5907478cd4c45353f55d4932b829d33d06"
+      }
+    },
+    "id": "https://issuer-a.example/reports/baseline",
+    "issuer": "https://issuer-a.example",
+    "validFrom": "2026-06-10T10:00:00Z",
+    "validUntil": "2027-06-10T10:00:00Z",
+    "kid": "https://issuer-a.example#key-1",
+    "privateKey": {
+      "id": "https://keys.example/test-only/issuer-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3f1927638ecd7fad7e9d7aeb7040b23c92bbfb36f09ee89d795d2297e33ca7fc"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://issuer-a.example#key-1"
+    },
+    "payload": {
+      "id": "https://issuer-a.example/reports/baseline",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "af7f7f434a2f620059450c99a644f5a65028323089cb00e1d8cc62aac6c854d8"
+      }
+    }
+  }
+}

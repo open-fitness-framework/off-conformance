@@ -1,0 +1,24 @@
+{
+  "artifacts": [
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "source": "fixtures:report-bodies/baseline.json",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://keys.example/test-only/issuer-a",
+      "key": "issuer-a",
+      "output": "keys/TEST-ONLY-issuer-a.private.jwk.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/baseline",
+      "source": "fixtures:credentials/baseline.credential.json",
+      "output": "expected-credential.json"
+    },
+    {
+      "source": "fixtures:definitions/completeness-1.json",
+      "output": "definitions/completeness-1.json",
+      "index": false
+    }
+  ]
+}
