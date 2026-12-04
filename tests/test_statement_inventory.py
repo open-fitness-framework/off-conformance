@@ -192,7 +192,7 @@ def test_every_row_case_names_its_row_statement() -> None:
         for ident in named:
             section = sections[ident]
             assert any(section == c or section.startswith(c + ".") for c in cited), case["id"]
-    assert linked == 265
+    assert linked == 270  # 265 of PROJ-12 and the 5 cases of PROJ-15
 
 
 def test_statements_follow_spec_refs_in_case_json() -> None:
