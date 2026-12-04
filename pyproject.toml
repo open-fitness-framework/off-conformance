@@ -1,7 +1,8 @@
 [project]
 name = "off-conformance"
-# Not published to a package index. The suite version is the Git tag (0.3-draft.N, PROJ-13).
-version = "0.0.0"
+# Not published to a package index. The suite version (PEP 440, PROJ-13): 0.3.0.devN while the
+# specification is 0.3-draft, then 0.3.0 and 0.3.0.postN. Set it with scripts/release.py set-version.
+version = "0.3.0.dev1"
 description = "Language-neutral conformance suite of the Open Fitness Framework (OFF)"
 readme = "README.md"
 license = "Apache-2.0"
