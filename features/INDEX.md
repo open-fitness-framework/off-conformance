@@ -11,15 +11,15 @@ Next free ID: PROJ-15
 | PROJ-3 | Case format: `case.json` schema, `artifacts.json`, layout, `off-conformance check` | Product | Deployed | [PROJ-3-case-format](PROJ-3-case-format/) |
 | PROJ-4 | Fixture generator: name-derived test keys, RFC 6979 signing, digests, case materialisation, adversarial variants | Product | Deployed | [PROJ-4-fixture-generator](PROJ-4-fixture-generator/) |
 | PROJ-5 | Adapter protocol (versioned document) and runner with JSON, JUnit and text reports | Product | Deployed | [PROJ-5-adapter-protocol-runner](PROJ-5-adapter-protocol-runner/) |
-| PROJ-6 | Core evaluator cases from Section 15.1 | Product | Approved | [PROJ-6-core-evaluator-cases](PROJ-6-core-evaluator-cases/) |
-| PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Approved | [PROJ-7-verifier-cases](PROJ-7-verifier-cases/) |
-| PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Approved | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
+| PROJ-6 | Core evaluator cases from Section 15.1 | Product | Deployed | [PROJ-6-core-evaluator-cases](PROJ-6-core-evaluator-cases/) |
+| PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Deployed | [PROJ-7-verifier-cases](PROJ-7-verifier-cases/) |
+| PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Deployed | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
 | PROJ-9 | Issuer cases and output validation | Product | Roadmap | |
 | PROJ-10 | Time, matching, admission and inventory cases | Product | Roadmap | |
 | PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Roadmap | |
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Roadmap | |
 | PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
-| PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Approved | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
+| PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Deployed | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
 
 **Build order:**
 ```
