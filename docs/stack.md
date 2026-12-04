@@ -40,8 +40,9 @@ src/off_conformance/        tooling: strict JSON, JCS, JWS, keys, generator, run
 tests/                      pytest tests of the tooling (including a fake adapter for the runner)
 schema/                     JSON Schemas: case.json, artifacts.json, adapter result formats
 fixtures/                   shared sources: key names, definitions, profiles, policies, *.credential.json
-vendor/off-specification/  the specification's worked examples, vendored unchanged (PROJ-11, Apache-2.0)
-scripts/                    sync_examples.py: the only command that downloads (the vendored examples)
+vendor/off-specification/  the specification's worked examples (PROJ-11, Apache-2.0) and text (PROJ-12), vendored unchanged
+scripts/                    sync_examples.py: the only command that downloads (the vendored examples and spec text)
+inventory/                  statements.json: the normative statements of the spec text (PROJ-12)
 cases/<class>/<id>/         one directory per case: case.json and its inputs
 docs/                       briefing, PRD, stack, operations, design system, case format, adapter protocol
 ```

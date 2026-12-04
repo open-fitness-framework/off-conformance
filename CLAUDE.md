@@ -15,7 +15,8 @@ This project runs through the **Software Factory**. off-conformance is the langu
 - `docs/design-system.md`: format and output guide (case ids, expectations, adapter protocol, runner CLI)
 - `docs/operations.md`: not deployed as a service; CI, release, deviations
 - `features/`: feature map and per feature `spec.md` (you), `design.md` + `qa-report.md` (factory)
-- `vendor/off-specification/`: the worked examples of the specification, vendored byte for byte at a pinned commit; updated only with `scripts/sync_examples.py` (PROJ-11)
+- `vendor/off-specification/`: the worked examples (PROJ-11) and the text (PROJ-12) of the specification, vendored byte for byte at one pinned commit; updated only with `scripts/sync_examples.py`
+- `inventory/statements.json`: the normative statements of the vendored spec text; cases name them in `statements`, `off-conformance coverage` reports coverage (PROJ-12, `docs/coverage.md`)
 - `.factory/setup.json`: how to install and check
 - Accepted proposals: issues #2 (artifact index, self-contained cases, reproducible signed fixtures) and #3 (adapter inputs and result formats)
 - Specification: https://github.com/open-fitness-framework/off-specification (tracks `0.3-draft`)

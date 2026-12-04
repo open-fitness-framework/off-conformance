@@ -1,7 +1,8 @@
-"""The vendored OFF worked examples (PROJ-11 AC-1 to AC-4, EC-2).
+"""The vendored OFF worked examples and spec text (PROJ-11 AC-1 to AC-4, EC-2; PROJ-12 AC-1, AC-2).
 
 ``vendor/off-specification/examples/`` is an unchanged copy of ``spec/0.3/examples/`` of the
-specification repository; these tests check the copy against its committed digest list and the
+specification repository and ``open-fitness-framework-spec.md`` one of its specification text, both
+at one pinned commit; these tests check the copy against its committed digest list and the
 examples' own artifact indexes, the sync script (on a local Git repository, no network), the
 rebuilding of the examples' signed reports with their published keys, the manifest rules of
 ``examples:`` sources and the ``check`` exception for the published TEST-ONLY keys.
@@ -45,7 +46,10 @@ from off_conformance.suite_check import check_suite
 REPO = Path(__file__).resolve().parents[1]
 VENDOR = REPO / "vendor" / "off-specification"
 EXAMPLES = VENDOR / "examples"
-COMMIT = "6caf96d88144d33ad4200ed0685f06462a8c3778"
+COMMIT = "8c3a7b8ca497ec5735e658ee5a4fca634bc27d3b"
+SPEC_TEXT = VENDOR / "open-fitness-framework-spec.md"
+SPEC_TEXT_SHA256 = "87f516a106caf1d056ce74fedf4360e336c66aa4cffa1ac7a378996fbd0d9b2f"
+"""SHA-256 of spec/0.3/open-fitness-framework-spec.md at 8c3a7b8 (PROJ-12 AC-1)."""
 EXAMPLE_DIRS = (
     "appendix-a",
     "clinical-trial-submission",
@@ -67,11 +71,13 @@ def _sha256(data: bytes) -> str:
 
 
 def _vendored_files() -> dict[str, bytes]:
-    return {
+    files = {
         path.relative_to(VENDOR).as_posix(): path.read_bytes()
         for path in sorted(EXAMPLES.rglob("*"))
         if path.is_file()
     }
+    files[SPEC_TEXT.name] = SPEC_TEXT.read_bytes()
+    return files
 
 
 def _digest_list() -> dict[str, str]:
@@ -102,10 +108,11 @@ def test_vendored_folder_holds_the_four_examples() -> None:
 
 
 def test_every_vendored_file_matches_the_committed_digest_list() -> None:
-    """AC-1: no file missing, no file extra, no byte changed against SHA256SUMS."""
+    """AC-1: no file missing, no file extra, no byte changed against SHA256SUMS (120 example
+    files and, since PROJ-12, the spec text)."""
     files = _vendored_files()
     listed = _digest_list()
-    assert len(files) == 120
+    assert len(files) == 121
     assert sorted(files) == sorted(listed)
     for path, data in files.items():
         assert _sha256(data) == listed[path], path
@@ -130,12 +137,20 @@ def test_every_indexed_file_has_the_digest_its_example_pins(example: str) -> Non
     assert missing == signed
 
 
+def test_vendored_spec_text_is_the_pinned_file() -> None:
+    """PROJ-12 AC-1: the spec text is byte-identical to spec/0.3/ at 8c3a7b8 and listed."""
+    assert _sha256(SPEC_TEXT.read_bytes()) == SPEC_TEXT_SHA256
+    assert _digest_list()["open-fitness-framework-spec.md"] == SPEC_TEXT_SHA256
+
+
 def test_source_note_and_license() -> None:
-    """AC-1: the source note names repository, commit, path and date; the Apache-2.0 notice."""
+    """AC-1: the source note names repository, commit, paths and date; the license notices."""
     note = (VENDOR / "SOURCE.md").read_text(encoding="utf-8")
     assert "https://github.com/open-fitness-framework/off-specification" in note
     assert f"`{COMMIT}`" in note
     assert "`spec/0.3/examples/`" in note
+    assert "`spec/0.3/open-fitness-framework-spec.md`" in note
+    assert "W3C" in note
     assert re.search(r"\| Commit date \| \d{4}-\d{2}-\d{2} \|", note)
     assert re.search(r"\| Synced \| \d{4}-\d{2}-\d{2} \|", note)
     assert "Apache License 2.0" in note
@@ -188,6 +203,7 @@ def upstream(tmp_path: Path) -> Path:
     (examples / "one" / "request.json").write_bytes(b'{\n  "a": 1\n}\n')
     (examples / "one" / "src" / "crlf.txt").write_bytes(b"kept\r\nas is\r\n")
     (repo / "other.md").write_bytes(b"not an example\n")
+    (repo / "spec" / "0.3" / "open-fitness-framework-spec.md").write_bytes(b"# Spec\r\nfirst\n")
     _git(repo.parent, "init", "--quiet", str(repo))
     _git(repo, "config", "user.email", "test@example.org")
     _git(repo, "config", "user.name", "Test")
@@ -197,14 +213,15 @@ def upstream(tmp_path: Path) -> Path:
     (examples / "one" / "request.json").unlink()
     (examples / "two").mkdir()
     (examples / "two" / "profile.json").write_bytes(b"{}\n")
+    (repo / "spec" / "0.3" / "open-fitness-framework-spec.md").write_bytes(b"# Spec\nsecond\n")
     _git(repo, "add", "-A")
     _git(repo, "commit", "--quiet", "-m", "second")
     return repo
 
 
 def test_sync_replaces_the_vendored_copy_with_a_commit(upstream: Path, tmp_path: Path) -> None:
-    """AC-2: the copy is replaced with the commit's examples, byte for byte, and the source
-    note and digest list are rewritten."""
+    """AC-2: the copy is replaced with the commit's examples and spec text, byte for byte, and
+    the source note and digest list are rewritten (PROJ-11 AC-2, PROJ-12 AC-2)."""
     sync = _sync_module()
     suite = tmp_path / "suite"
     stale = suite / "vendor" / "off-specification" / "examples" / "stale.json"
@@ -230,7 +247,10 @@ def test_sync_replaces_the_vendored_copy_with_a_commit(upstream: Path, tmp_path:
     assert "| Synced | 2026-12-04 |" in note
     sums = (vendor / "SHA256SUMS").read_text(encoding="utf-8")
     assert f"{_sha256(b'# Examples\n')}  examples/README.md\n" in sums
-    assert len(sums.splitlines()) == 3
+    spec_text = vendor / "open-fitness-framework-spec.md"
+    assert spec_text.read_bytes() == b"# Spec\r\nfirst\n"
+    assert sums.endswith(f"{_sha256(b'# Spec\r\nfirst\n')}  open-fitness-framework-spec.md\n")
+    assert len(sums.splitlines()) == 4
 
     second = _git(upstream, "rev-parse", "HEAD")
     assert sync.main([second, "--repository", str(upstream), "--suite", str(suite)]) == 0
@@ -241,6 +261,7 @@ def test_sync_replaces_the_vendored_copy_with_a_commit(upstream: Path, tmp_path:
     )
     assert names == ["README.md", "one/src/crlf.txt", "two/profile.json"]
     assert f"`{second}`" in (vendor / "SOURCE.md").read_text(encoding="utf-8")
+    assert spec_text.read_bytes() == b"# Spec\nsecond\n"
 
 
 def test_sync_fails_without_changing_anything(
@@ -260,6 +281,29 @@ def test_sync_fails_without_changing_anything(
     assert sync.main([head, "--repository", str(upstream), "--suite", str(suite)]) == 1
     assert "does not exist at commit" in capsys.readouterr().err
     assert kept.read_bytes() == b"{}\n"
+
+
+def test_sync_fails_without_the_spec_text(
+    upstream: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """PROJ-12 AC-2: a commit without the spec text, or with a folder in its place, changes
+    nothing."""
+    sync = _sync_module()
+    suite = tmp_path / "suite"
+    spec_text = upstream / "spec" / "0.3" / "open-fitness-framework-spec.md"
+    _git(upstream, "rm", "--quiet", str(spec_text))
+    _git(upstream, "commit", "--quiet", "-m", "no spec text")
+    head = _git(upstream, "rev-parse", "HEAD")
+    assert sync.main([head, "--repository", str(upstream), "--suite", str(suite)]) == 1
+    assert "open-fitness-framework-spec.md does not exist at commit" in capsys.readouterr().err
+    spec_text.mkdir()
+    (spec_text / "part.md").write_bytes(b"x\n")
+    _git(upstream, "add", "-A")
+    _git(upstream, "commit", "--quiet", "-m", "a folder")
+    head = _git(upstream, "rev-parse", "HEAD")
+    assert sync.main([head, "--repository", str(upstream), "--suite", str(suite)]) == 1
+    assert "is a tree, not a file" in capsys.readouterr().err
+    assert not (suite / "vendor").exists()
 
 
 def test_sync_reports_a_missing_git(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
