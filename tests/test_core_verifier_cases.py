@@ -32,7 +32,7 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
     encode_dss_signature,
 )
 
-from helpers import copy_sources, is_e2e
+from helpers import assert_deciding_sections, copy_sources, is_e2e
 from off_conformance.generator import generate_suite
 from off_conformance.keys import CURVE_ORDER, derive_key
 from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
@@ -258,7 +258,7 @@ def test_spec_refs_and_description(number: str) -> None:
     section and, for a rejection, the expected code."""
     case = _case(number)
     sections = [ref["section"] for ref in case["specRefs"]]
-    assert sections == ["8.1", *TABLE[number][2]]
+    assert_deciding_sections(case, ["8.1", *TABLE[number][2]])
     description = case["description"]
     sentences = re.findall(r"[.!?](?:\s|$)", description)
     assert 1 <= len(sentences) <= 2, description

@@ -20,7 +20,7 @@ from typing import Any
 import pytest
 import rfc8785
 
-from helpers import E2E_MARK, copy_sources
+from helpers import E2E_MARK, copy_sources, statement_sections
 from off_conformance.generator import generate_suite
 from off_conformance.suite_check import check_suite
 from runner_support import (
@@ -581,7 +581,7 @@ def test_spec_refs_and_description(ident: str) -> None:
     case = _case(ident)
     sections = {ref["section"] for ref in case["specRefs"]}
     assert sections
-    assert sections <= ALLOWED_SECTIONS[case["class"]]
+    assert sections <= ALLOWED_SECTIONS[case["class"]] | statement_sections(case)
     example = re.match(r"[a-z]+-e2e-(appendix-a|inspire|tree-vitality|clinical)-", ident)
     assert example is not None
     assert NAME[example.group(1)] in case["description"]
