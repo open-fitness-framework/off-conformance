@@ -1,0 +1,331 @@
+# Release of off-conformance (PROJ-13, docs/operations.md section 10).
+#
+# A pushed tag (the version, e.g. 0.3.0.dev1) runs the guards, every check of
+# .factory/setup.json, the immutability check against the previous release and the double
+# build of the archives (Linux twice, Windows once), then waits for approval in the
+# environment "release" and publishes a GitHub Release with both archives, SHA256SUMS, a
+# build provenance attestation and the release notes. It never moves, deletes or replaces a
+# tag or a release.
+#
+# Dry run: start the workflow manually (dry-run: true and a version), or open a pull request
+# that changes the release workflow or its scripts. Everything except publishing runs; the
+# archives, SHA256SUMS and the release notes are kept as the workflow artifact release-<version>.
+name: Release
+
+on:
+  push:
+    tags:
+      - "**"
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Dry run: check and build only, publish nothing (a release is published only from a tag push)"
+        type: boolean
+        default: true
+      version:
+        description: "Version to build, e.g. 0.3.0.dev2 (must equal the version in pyproject.toml)"
+        type: string
+        required: true
+  pull_request:
+    paths:
+      - .github/workflows/release.yml
+      - .github/scripts/verify-archive
+      - scripts/release.py
+      - src/off_conformance/release/**
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # One pinned Python for every build: the deflate output of the archives belongs to its zlib.
+  UV_PYTHON: "3.12"
+  UV_PYTHON_PREFERENCE: only-managed
+
+jobs:
+  guard:
+    name: Guard (tag, version, CHANGELOG.md)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.mode.outputs.version }}
+      dry-run: ${{ steps.mode.outputs.dry-run }}
+    steps:
+      - name: Check out (with tags and main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Determine version and mode
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry-run }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          case "$EVENT" in
+            push)
+              version=$REF_NAME
+              dry=false
+              ;;
+            workflow_dispatch)
+              if [ "$INPUT_DRY_RUN" != true ]; then
+                echo "::error::A release is published only from a pushed tag; start the workflow manually only with dry-run: true"
+                exit 1
+              fi
+              version=$INPUT_VERSION
+              dry=true
+              ;;
+            *)
+              version=$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -n 1)
+              dry=true
+              ;;
+          esac
+          if [ -z "$version" ]; then
+            echo "::error::No version to release"
+            exit 1
+          fi
+          echo "version=$version" >>"$GITHUB_OUTPUT"
+          echo "dry-run=$dry" >>"$GITHUB_OUTPUT"
+          echo "Version $version, dry run: $dry"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.11"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install (uv sync --locked)
+        run: uv sync --locked
+
+      - name: Tag format, tag on main, version and CHANGELOG.md section
+        env:
+          VERSION: ${{ steps.mode.outputs.version }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            uv run --locked python scripts/release.py guard --version "$VERSION" --tag "$VERSION" --main-ref origin/main
+          else
+            uv run --locked python scripts/release.py guard --version "$VERSION"
+          fi
+
+      - name: No release for this version yet
+        env:
+          VERSION: ${{ steps.mode.outputs.version }}
+          EVENT: ${{ github.event_name }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            echo "Pull request dry run: the check for an existing release is skipped"
+            exit 0
+          fi
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::A release $VERSION already exists; it is never replaced. Release a new version instead."
+            exit 1
+          fi
+          echo "No release $VERSION yet"
+
+  checks:
+    name: Checks and immutability
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Check out (with tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.11"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install (uv sync --locked)
+        run: uv sync --locked
+
+      - name: Run all checks from .factory/setup.json
+        run: .github/scripts/run-checks
+
+      - name: Immutability check against the previous release
+        env:
+          VERSION: ${{ needs.guard.outputs.version }}
+        run: uv run --locked python scripts/release.py immutability --version "$VERSION"
+
+  build:
+    name: Build archives (${{ matrix.os }})
+    needs: guard
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+    steps:
+      - name: Check out (with tags)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+        with:
+          version: "0.13.11"
+          python-version: "3.12"
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install (uv sync --locked)
+        run: uv sync --locked
+
+      - name: Build both archives twice and compare the bytes
+        if: runner.os == 'Linux'
+        run: uv run --locked python scripts/release.py archive --version "$VERSION" --out dist --twice
+
+      - name: Build both archives
+        if: runner.os != 'Linux'
+        run: uv run --locked python scripts/release.py archive --version "$VERSION" --out dist
+
+      - name: Run the suite from the unpacked archive
+        if: runner.os == 'Linux'
+        run: .github/scripts/verify-archive "dist/off-conformance-$VERSION.tar.gz" "$VERSION"
+
+      - name: Release notes
+        if: runner.os == 'Linux'
+        run: |
+          uv run --locked python scripts/release.py notes --version "$VERSION" --out dist/release-notes.md
+          {
+            echo "## Release notes of $VERSION"
+            echo
+            cat dist/release-notes.md
+            echo
+            echo '### SHA256SUMS'
+            echo
+            echo '```text'
+            cat dist/SHA256SUMS
+            echo '```'
+          } >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Keep archives, SHA256SUMS and release notes
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ env.VERSION }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Keep SHA256SUMS of the Windows build
+        if: runner.os != 'Linux'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sha256sums-windows
+          path: dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+
+  reproducible:
+    name: Same bytes on Linux and Windows
+    needs: [guard, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Download the Linux build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ needs.guard.outputs.version }}
+          path: linux
+
+      - name: Download the Windows checksums
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sha256sums-windows
+          path: windows
+
+      - name: Compare SHA256SUMS
+        run: |
+          (cd linux && sha256sum --check --strict SHA256SUMS)
+          if ! diff linux/SHA256SUMS windows/SHA256SUMS; then
+            echo "::error::The archives built on Linux and Windows differ"
+            exit 1
+          fi
+          echo "Linux and Windows built byte-identical archives:"
+          cat linux/SHA256SUMS
+
+  publish:
+    name: Publish the GitHub Release
+    needs: [guard, checks, reproducible]
+    if: needs.guard.outputs.dry-run == 'false' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Waits for the required reviewer of the environment; without approval nothing is published.
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    env:
+      VERSION: ${{ needs.guard.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Download archives, SHA256SUMS and release notes
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ env.VERSION }}
+          path: dist
+
+      - name: Verify SHA256SUMS
+        working-directory: dist
+        run: sha256sum --check --strict SHA256SUMS
+
+      - name: No release for this version yet
+        run: |
+          if gh release view "$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::A release $VERSION already exists; it is never replaced"
+            exit 1
+          fi
+
+      - name: Build provenance attestation for both archives
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/off-conformance-${{ env.VERSION }}.tar.gz
+            dist/off-conformance-${{ env.VERSION }}.zip
+
+      - name: Create the GitHub Release
+        run: |
+          prerelease=()
+          case "$VERSION" in *.dev*) prerelease=(--prerelease) ;; esac
+          gh release create "$VERSION" \
+            "dist/off-conformance-$VERSION.tar.gz" \
+            "dist/off-conformance-$VERSION.zip" \
+            dist/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "off-conformance $VERSION" \
+            --notes-file dist/release-notes.md \
+            "${prerelease[@]}"

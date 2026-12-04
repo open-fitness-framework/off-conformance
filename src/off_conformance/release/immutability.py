@@ -106,7 +106,6 @@ def compare_case_json(old: bytes, new: bytes) -> tuple[list[str], tuple[str, str
     return problems, transition
 
 
-
 def compare(previous: Mapping[str, CaseFiles], current: Mapping[str, CaseFiles]) -> Comparison:
     """Compare the cases of the previous release with the current ones (AC-13, AC-14)."""
     findings: list[str] = []

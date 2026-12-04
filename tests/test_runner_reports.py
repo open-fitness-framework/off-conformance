@@ -9,6 +9,7 @@ import pytest
 import xmlschema
 
 from helpers import CASES
+from off_conformance._version import TOOL_VERSION
 from off_conformance.cli import main
 from off_conformance.protocol import SUMMARY_SCHEMA
 from off_conformance.reports import clean
@@ -159,7 +160,7 @@ def test_text_report(mixed: tuple[Path, str]) -> None:
     assert lines[:5] == [
         "off-conformance run: core-verifier",
         "Suite: dev (OFF 0.3-draft)",
-        "Runner: off-conformance 0.0.0, protocol version 1",
+        f"Runner: off-conformance {TOOL_VERSION}, protocol version 1",
         "Adapter: fake-adapter 1.0.0, protocol version 1",
         "Result: 1 passed, 1 failed, 1 harness failures, 0 skipped, 1 withdrawn, "
         "0 disputed passed, 1 disputed failed",

@@ -23,7 +23,9 @@ class TreeEntry:
         return self.mode == "100755"
 
 
-def _run(repo: Path, args: tuple[str, ...], stdin: bytes | None) -> "subprocess.CompletedProcess[bytes]":
+def _run(
+    repo: Path, args: tuple[str, ...], stdin: bytes | None
+) -> "subprocess.CompletedProcess[bytes]":
     try:
         return subprocess.run(  # noqa: S603 - fixed program, arguments are not a shell
             ["git", "-C", str(repo), *args],  # noqa: S607 - git from PATH, like every developer

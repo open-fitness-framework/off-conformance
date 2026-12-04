@@ -102,9 +102,7 @@ def release_notes(
     suite: Path, version: str, comparison: Comparison | None, previous: str | None
 ) -> str:
     """The ``CHANGELOG.md`` section of ``version`` followed by the generated summary."""
-    section = changelog_section(
-        (suite / "CHANGELOG.md").read_text(encoding="utf-8"), version
-    )
+    section = changelog_section((suite / "CHANGELOG.md").read_text(encoding="utf-8"), version)
     if section is None:
         raise VersionError(f"CHANGELOG.md has no section for {version}")
     return f"{section.rstrip()}\n\n{summary(suite, comparison, previous)}"

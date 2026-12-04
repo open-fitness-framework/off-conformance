@@ -190,7 +190,7 @@ def _zip_members(data: bytes) -> Iterator[tuple[str, str]]:
         for info in archive.infolist():
             digest = hashlib.sha256(archive.read(info)).hexdigest()
             meta = f"{info.date_time} {info.external_attr:x} {info.create_system} {info.extra!r}"
-            yield info.filename, f"{meta} {info.compress_type} {digest}"
+            yield info.filename.rstrip("/"), f"{meta} {info.compress_type} {digest}"
 
 
 def first_difference(first: Path, second: Path) -> str | None:

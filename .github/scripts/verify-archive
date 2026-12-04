@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Unpacks a release archive and runs the suite from it (PROJ-13 AC-6): `off-conformance check`
+# must exit 0, and a run with the fake adapter of the tests (declaring the domain support the
+# suite needs) must pass every case and report suite.version equal to the version.
+#
+#   .github/scripts/verify-archive <off-conformance-<version>.tar.gz> <version>
+set -euo pipefail
+
+ARCHIVE=$(realpath "$1")
+VERSION=$2
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+tar -xzf "$ARCHIVE" -C "$WORK"
+ROOT="$WORK/off-conformance-$VERSION"
+[ -d "$ROOT" ] || { echo "verify-archive: no top-level folder off-conformance-$VERSION" >&2; exit 1; }
+[ "$(cat "$ROOT/VERSION")" = "$VERSION" ] || { echo "verify-archive: VERSION is not $VERSION" >&2; exit 1; }
+cd "$ROOT"
+
+uv run --locked off-conformance check
+
+uv run --locked python - "$WORK/adapter.json" <<'PY'
+import json
+import sys
+
+sys.path.insert(0, "tests")
+from runner_support import domain_support_info
+
+with open(sys.argv[1], "w", encoding="utf-8") as config:
+    json.dump({"info": domain_support_info()}, config)
+PY
+
+uv run --locked off-conformance run \
+  --adapter "python $ROOT/tests/fake_adapter.py --config $WORK/adapter.json" \
+  --report-dir "$WORK/reports"
+
+uv run --locked python - "$WORK/reports/summary.json" "$VERSION" <<'PY'
+import json
+import sys
+
+summary = json.load(open(sys.argv[1], encoding="utf-8"))
+version = summary["suite"]["version"]
+totals = summary["totals"]
+problems = []
+if version != sys.argv[2]:
+    problems.append(f"suite.version is {version}, not {sys.argv[2]}")
+for name in ("failed", "harnessFailures", "skipped", "disputedFailed"):
+    if totals[name] != 0:
+        problems.append(f"{totals[name]} case(s) {name}")
+if problems:
+    sys.exit("verify-archive: " + "; ".join(problems))
+print(f"verify-archive: suite.version {version}, every case passed: {totals}")
+PY

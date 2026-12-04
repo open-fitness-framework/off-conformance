@@ -45,7 +45,7 @@ The feature list is in [`features/INDEX.md`](../features/INDEX.md).
 - **Test keys:** derived from their names, labelled test-only, never committed as key material. No real key ever enters the repository.
 - **Cases are self-contained:** an adapter reads only the case directory and resolves artifacts through its `artifacts.json`, without network access.
 - **Expectations:** codes listed under `mustInclude` must appear, codes under `mustNotInclude` must not; other codes reported by an implementation are allowed and shown for information (#3).
-- **Versioning:** the suite tracks `0.3-draft` and is tagged per release (`0.3-draft.1`, …). Released cases are immutable; corrections get new case ids, and the old case is marked `withdrawn`.
+- **Versioning:** the suite tracks `0.3-draft`. One PEP 440 version string is the release tag, the tooling version and the archive's `VERSION` file: `0.3.0.dev1`, `0.3.0.dev2`, … while the specification is `0.3-draft`, then `0.3.0` and `0.3.0.post1`, `0.3.0.post2`, … for corrections (PROJ-13). Reports keep showing the exact `specVersion`. Released cases are immutable; corrections get new case ids, and the old case is marked `withdrawn`; the release workflow checks this against the previous release.
 - **Licenses:** Apache-2.0 for code, schemas and tooling; CC-BY-SA-4.0 for cases and fixtures (`cases/`, `fixtures/` and everything generated from them).
 - **Distribution:** Git tags and GitHub Releases only, no PyPI package.
 - **Data protection:** no personal data. All fixtures are synthetic.
