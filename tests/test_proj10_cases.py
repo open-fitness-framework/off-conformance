@@ -98,6 +98,8 @@ CASES = {
 
 DISPUTED = {"C6", "E6", "E8"}
 """The rows whose codes off-specification#35 has to decide."""
+WITHDRAWN = {"D5"}
+"""Withdrawn in the PROJ-10 revision of 2026-12-04: unreachable under the id + digest lookup."""
 
 PASS = ("PASS", "PREDICATE_SATISFIED")
 FAIL = ("FAIL", "PREDICATE_VIOLATED")
@@ -340,7 +342,7 @@ def test_class_directory_holds_the_proj6_and_proj10_cases() -> None:
 
 @pytest.mark.parametrize("row", list(CASES))
 def test_id_class_and_status(row: str) -> None:
-    """AC-1: C6, E6 and E8 are disputed with off-specification#35, the others active."""
+    """AC-1: C6, E6, E8 disputed with off-specification#35, D5 withdrawn, the others active."""
     case = _case(row)
     assert case["id"] == CASES[row]
     assert case["class"] == "core-evaluator"
@@ -349,6 +351,9 @@ def test_id_class_and_status(row: str) -> None:
     if row in DISPUTED:
         assert case["status"] == "disputed"
         assert case["issue"] == ISSUE35
+    elif row in WITHDRAWN:
+        assert case["status"] == "withdrawn"
+        assert "id and digest" in case["withdrawnReason"]
     else:
         assert case["status"] == "active"
         assert "issue" not in case
@@ -407,8 +412,9 @@ def test_spec_refs_and_description(row: str) -> None:
     sections = [ref["section"] for ref in case["specRefs"]]
     assert all(set(ref) == {"section"} for ref in case["specRefs"])
     assert len(sections) == len(set(sections))
-    (rule,) = [rule for rule in _rules() if rule["row"] == row]
-    assert rule["section"] in sections
+    if row not in WITHDRAWN:  # a withdrawn case keeps its references but claims no rule
+        (rule,) = [rule for rule in _rules() if rule["row"] == row]
+        assert rule["section"] in sections
     description = case["description"]
     sentences = re.findall(r"[.!?](?:\s|$)", description)
     assert 1 <= len(sentences) <= 2, description
@@ -780,7 +786,7 @@ def _all_cases() -> dict[str, Json]:
 def test_rule_list_has_one_entry_per_row() -> None:
     """AC-9: the committed list names every table row, its section and its case."""
     rules = _rules()
-    assert [rule["row"] for rule in rules] == list(CASES)
+    assert [rule["row"] for rule in rules] == [row for row in CASES if row not in WITHDRAWN]
     for rule in rules:
         assert rule["case"] == CASES[rule["row"]]
         assert re.fullmatch(r"\d+(\.\d+)*", rule["section"])
@@ -810,7 +816,7 @@ def test_rule_coverage_names_an_uncovered_rule() -> None:
 def test_fake_adapter_passes_all_evaluator_cases(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    """AC-11: 68 active evaluator cases pass, the three disputed ones are reported as disputed."""
+    """AC-11: 67 active evaluator cases pass, three are reported disputed, D5 withdrawn."""
     adapter = Adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(
@@ -826,8 +832,9 @@ def test_fake_adapter_passes_all_evaluator_cases(
     assert outcome.code == 0, outcome.out + outcome.err
     summary = load_summary(report_dir)
     totals = summary["classes"]["core-evaluator"]
-    assert totals["passed"] == 68
+    assert totals["passed"] == 67
     assert totals["disputedPassed"] == 3
+    assert totals["withdrawn"] == 1
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
     disputed = {case["id"]: case for case in summary["cases"] if case["id"] in _disputed_ids()}
     assert {case["issue"] for case in disputed.values()} == {ISSUE35}

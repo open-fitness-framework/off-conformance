@@ -15,7 +15,8 @@
     }
   ],
   "extensions": [],
-  "status": "active",
+  "status": "withdrawn",
+  "withdrawnReason": "The adapter protocol resolves a pin by id and digest (adapter-protocol.md section 3), and check rejects an index entry whose bytes differ from its digest (PROJ-3 AC-28), so a pin with another digest is simply not found: REPORT_UNAVAILABLE, not DIGEST_MISMATCH. A resolver that fetches by URI and finds other bytes would report DIGEST_MISMATCH, which is also correct under 4.3, so the suite does not require either code here.",
   "inputs": {
     "request": {
       "id": "https://evaluator.example/requests/report-digest-mismatch",

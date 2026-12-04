@@ -78,7 +78,7 @@ All cases are `core-evaluator`, `extensions` `[]`, status `active` unless marked
 | D2 | `evaluator-forged-same-id-001` | The baseline report, plus a 0.95 variant with the **same** credential `id` signed by `forger` | FIT; PASS; acc. the baseline record; excl. the forged report by its `reportResources` id, INVALID_SIGNATURE |
 | D3 | `evaluator-same-payload-two-jws-001` | The baseline payload as two JWS that differ only in the protected header's member order | FIT; PASS; acc. exactly one entry (the baseline record) |
 | D4 | `evaluator-report-unavailable-001` | The only report pinned by the request is not in the index | NOT_ASSESSABLE; UNKNOWN; excl. the report by its `reportResources` id, REPORT_UNAVAILABLE |
-| D5 | `evaluator-report-digest-mismatch-001` | The request pins the report with a digest other than its bytes' | NOT_ASSESSABLE; UNKNOWN; excl. the report by its `reportResources` id, DIGEST_MISMATCH |
+| D5 | `evaluator-report-digest-mismatch-001` (**withdrawn**) | The request pins the report with a digest other than its bytes' | NOT_ASSESSABLE; UNKNOWN; excl. the report by its `reportResources` id, DIGEST_MISMATCH |
 | D6 | `evaluator-no-reports-001` | `reportResources` `[]` | NOT_ASSESSABLE; UNKNOWN, NO_ADMISSIBLE_EVIDENCE; acc. empty |
 
 ### E. Evaluation errors (§10.1)
@@ -101,7 +101,7 @@ All expect `error`, `result` null and the listed code in `errors`.
 ## Acceptance Criteria
 
 **Cases**
-- [ ] AC-1: Given `cases/core-evaluator/`, then it contains the 42 cases of the tables in addition to the 29 PROJ-6 cases, each with the listed id, status (`disputed` for C6, E6 and E8, otherwise `active`) and expected result.
+- [ ] AC-1: Given `cases/core-evaluator/`, then it contains the 42 cases of the tables in addition to the 29 PROJ-6 cases, each with the listed id, status (`disputed` for C6, E6 and E8, `withdrawn` for D5, otherwise `active`) and expected result.
 - [ ] AC-2: Given any case, then `specRefs` names the deciding sections, and `description` states the rule and why the result follows in one or two sentences; the disputed cases name off-specification#35.
 - [ ] AC-3: Given every case, then its inputs differ from the PROJ-6 baseline case in exactly the described place (checked by a test on the parsed values; reports and credentials compared before signing).
 - [ ] AC-4: Given every case, then `requirementResults` covers every requirement of its profile with outcome and reasons following the outcome, and `excludedTrace` entries name reports as described (credential `id` when authenticated, `reportResources` id otherwise).
@@ -117,7 +117,7 @@ All expect `error`, `result` null and the listed code in `errors`.
 
 **Suite**
 - [ ] AC-10: Given the repository, when `off-conformance generate` and then `off-conformance check` run, then both exit `0`.
-- [ ] AC-11: Given the fake adapter of PROJ-5 configured to return exactly the expected results, when `off-conformance run` runs on the suite, then all 71 evaluator cases (the disputed ones reported as disputed) and every other case pass.
+- [ ] AC-11: Given the fake adapter of PROJ-5 configured to return exactly the expected results, when `off-conformance run` runs on the suite, then every evaluator case passes (67 active, the 3 disputed reported as disputed, D5 reported as withdrawn) and every other case passes.
 - [ ] AC-12: Given the factory's pull request, then its body contains a table of all 42 cases with id, change, expected result, status and deciding section, and every check in `.factory/setup.json` is green.
 
 ## Edge Cases
@@ -138,5 +138,6 @@ All expect `error`, `result` null and the listed code in `errors`.
 - Scope: boundaries and variants beyond the §15.1 rows in five groups (time, matching and record checks, admission, inventory, evaluation errors); report accounting (#25), the PARAMETERS_MISMATCH exception and extensions are out of scope (2026-12-04).
 - The three situations whose codes the text does not state are raised as off-specification#35, and their cases are `disputed` with the codes proposed there (INVALID_REQUEST, POLICY_UNAVAILABLE, UNTRUSTED_ISSUER) until the specification decides (2026-12-04).
 - A report whose payload is structurally invalid fails authentication (§10.2) and is named by its `reportResources` id (A6) (2026-12-04).
-- A request pin whose index entry has other bytes is a DIGEST_MISMATCH (reports) or INVALID_PROFILE (profile), not a harness failure: pins inside the request are part of the evaluation (adapter protocol) (2026-12-04).
+- A request pin whose index entry has other bytes is a DIGEST_MISMATCH (reports) or INVALID_PROFILE (profile), not a harness failure: pins inside the request are part of the evaluation (adapter protocol) (2026-12-04). Superseded for reports, see the revision below.
 - New fixture: one definition with an optional parameter, so omitted vs explicit parameters and member order can be tested; everything else is a case-specific change of the baseline (2026-12-04).
+- Revision after the first run against off-core (2026-12-04): D5 is withdrawn. The adapter protocol resolves a pin by `id` and digest (`docs/adapter-protocol.md` section 3), and `check` rejects an index entry whose bytes differ from its digest (PROJ-3 AC-28), so a pin with another digest is not found: REPORT_UNAVAILABLE. A resolver that fetches by URI and finds other bytes reports DIGEST_MISMATCH, which is also correct under §4.3, so the suite requires neither code for this situation. E2 stays: both readings give INVALID_PROFILE for the profile.

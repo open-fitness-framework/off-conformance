@@ -641,7 +641,7 @@ def test_all_cases_pass_with_the_fake_adapter(
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
     assert classes["core-verifier"]["passed"] == 41
-    assert classes["core-evaluator"]["passed"] == 68  # 29 (PROJ-6) + 39 active (PROJ-10)
+    assert classes["core-evaluator"]["passed"] == 67  # 29 (PROJ-6) + 38 active (PROJ-10)
     assert classes["core-evaluator"]["disputedPassed"] == 3
     for totals in (classes["core-verifier"], classes["core-evaluator"]):
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
