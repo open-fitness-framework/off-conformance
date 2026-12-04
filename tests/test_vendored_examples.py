@@ -361,9 +361,11 @@ def test_every_signed_report_is_rebuilt_with_its_pinned_digest() -> None:
 
 
 def _suite_with(tmp_path: Path, *case_ids: str) -> Path:
-    """A suite with the vendored examples and the sources of the named repository cases."""
+    """A suite with the vendored examples, the inventory and the sources of the named repository
+    cases."""
     root = tmp_path / "suite"
     shutil.copytree(REPO / "vendor", root / "vendor")
+    shutil.copytree(REPO / "inventory", root / "inventory")
     for ident in case_ids:
         source = next((REPO / "cases").glob(f"*/{ident}"))
         shutil.copytree(source / "src", root / source.relative_to(REPO) / "src")

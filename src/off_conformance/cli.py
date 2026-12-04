@@ -4,17 +4,26 @@ Subcommands are added by the features that implement them (docs/stack.md, featur
 ``check`` validates the suite itself (PROJ-3, docs/case-format.md, extended by PROJ-4);
 ``generate`` builds every derived file of the cases from their sources (PROJ-4,
 docs/generator.md); ``run`` runs the suite against an adapter (PROJ-5,
-docs/adapter-protocol.md).
+docs/adapter-protocol.md); ``coverage`` reports the normative-statement coverage (PROJ-12,
+docs/coverage.md).
 """
 
 import argparse
+import re
 import sys
 from collections.abc import Callable, Sequence
+from decimal import Decimal
 from pathlib import Path
 from typing import NoReturn
 
 from off_conformance._version import SPEC_VERSION, TOOL_VERSION
 from off_conformance.adapter import InterruptedRunError, split_command
+from off_conformance.coverage import (
+    CoverageError,
+    coverage_report,
+    text_report,
+    write_report_dir,
+)
 from off_conformance.findings import printable
 from off_conformance.generator import GenerateResult, OutDirError, generate_suite
 from off_conformance.reports import stdout_lines, write_reports
@@ -101,7 +110,41 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.set_defaults(usage=generate.format_usage(), handler=_generate)
     _add_run(commands)
+    _add_coverage(commands)
     return parser
+
+
+def _add_coverage(commands: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
+    coverage = commands.add_parser(
+        "coverage",
+        help="report which normative statements the cases cover",
+        description=(
+            "Read inventory/statements.json and the case.json of every case under <suite "
+            "dir>/cases and report for every statement whether it is covered, covered-disputed, "
+            "justified or a gap, the counts per class, level and status, and the gate value: "
+            "the share of core MUST statements that are not a gap (docs/coverage.md). Exit 0: "
+            "the report was written; 1: the gate value is below --fail-under; 2: usage error or "
+            "invalid inventory; 3: internal error."
+        ),
+    )
+    coverage.add_argument(
+        "suite",
+        nargs="?",
+        default=".",
+        metavar="<suite dir>",
+        help="directory that contains cases/ and inventory/ (default: the current directory)",
+    )
+    coverage.add_argument(
+        "--report-dir",
+        metavar="<dir>",
+        help="also write coverage.json and coverage.txt here",
+    )
+    coverage.add_argument(
+        "--fail-under",
+        metavar="<p>",
+        help="exit 1 when the gate value is below p (a percentage from 0 to 100)",
+    )
+    coverage.set_defaults(usage=coverage.format_usage(), handler=_coverage)
 
 
 def _add_run(commands: "argparse._SubParsersAction[argparse.ArgumentParser]") -> None:
@@ -336,6 +379,55 @@ def _run(args: argparse.Namespace) -> int:
     for line in stdout_lines(result):
         print(line)
     return result.exit_code
+
+
+_PERCENT = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+
+
+def _threshold(text: str | None) -> Decimal | str | None:
+    """The --fail-under value, or an error message."""
+    if text is None:
+        return None
+    if _PERCENT.fullmatch(text) is None or Decimal(text) > 100:
+        return f"--fail-under must be a number from 0 to 100, not {text!r}"
+    return Decimal(text)
+
+
+def _coverage(args: argparse.Namespace) -> int:
+    suite = Path(args.suite)
+    if not suite.is_dir():
+        return _usage_error(args, f"suite directory {args.suite!r} does not exist")
+    threshold = _threshold(args.fail_under)
+    if isinstance(threshold, str):
+        return _usage_error(args, threshold)
+    if args.report_dir is not None:
+        problem = _report_dir_problem(suite, Path(args.report_dir))
+        if problem is not None:
+            return _usage_error(args, problem)
+    try:
+        report = coverage_report(suite)
+        if args.report_dir is not None:
+            write_report_dir(Path(args.report_dir), report)
+    except CoverageError as error:
+        print(f"off-conformance coverage: error: {error}", file=sys.stderr)
+        return EXIT_USAGE
+    except Exception as error:
+        print(
+            f"off-conformance coverage: internal error: {type(error).__name__}: {error}",
+            file=sys.stderr,
+        )
+        return EXIT_INTERNAL
+    sys.stdout.flush()
+    sys.stdout.buffer.write(text_report(report).encode("utf-8"))
+    sys.stdout.buffer.flush()
+    if threshold is not None and report.gate.below(threshold):
+        print(
+            f"off-conformance coverage: gate value {report.gate.text} is below "
+            f"--fail-under {args.fail_under}",
+            file=sys.stderr,
+        )
+        return EXIT_FINDINGS
+    return EXIT_OK
 
 
 def main(argv: Sequence[str] | None = None) -> int:

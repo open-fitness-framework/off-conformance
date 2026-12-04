@@ -7,9 +7,9 @@ Usage::
 The script clones the specification repository into a temporary directory, takes every file of
 ``spec/0.3/examples/`` and the specification text ``spec/0.3/open-fitness-framework-spec.md`` at
 ``<commit>`` exactly as Git stores them (no checkout, so no line-ending conversion), replaces
-``vendor/off-specification/examples/`` and ``vendor/off-specification/open-fitness-framework-spec.md``
-with them (PROJ-11, PROJ-12), and rewrites
-``vendor/off-specification/SOURCE.md`` (repository, commit, path, dates, license) and
+``vendor/off-specification/examples/`` and
+``vendor/off-specification/open-fitness-framework-spec.md`` with them (PROJ-11, PROJ-12), and
+rewrites ``vendor/off-specification/SOURCE.md`` (repository, commit, paths, dates, license) and
 ``vendor/off-specification/SHA256SUMS``. It is run by a person; it is the only command of the
 repository that downloads anything (``generate``, ``check`` and ``run`` never do).
 

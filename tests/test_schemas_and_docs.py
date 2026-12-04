@@ -29,7 +29,9 @@ def _refs(value: object) -> Iterator[str]:
             yield from _refs(item)
 
 
-@pytest.mark.parametrize("name", [CASE_SCHEMA, ARTIFACTS_SCHEMA])
+@pytest.mark.parametrize(
+    "name", [CASE_SCHEMA, ARTIFACTS_SCHEMA, "statements.schema.json", "coverage.schema.json"]
+)
 def test_schema_is_valid_2020_12_without_remote_refs(name: str) -> None:
     """AC-1."""
     schema = json.loads((REPO / "schema" / name).read_text(encoding="utf-8"))
@@ -178,7 +180,7 @@ def _annotations(value: object) -> Iterator[str]:
             yield from _annotations(item)
 
 
-@pytest.mark.parametrize("name", [CASE_SCHEMA, ARTIFACTS_SCHEMA])
+@pytest.mark.parametrize("name", [CASE_SCHEMA, ARTIFACTS_SCHEMA, "statements.schema.json"])
 def test_schema_rules_are_known(name: str) -> None:
     schema = json.loads((REPO / "schema" / name).read_text(encoding="utf-8"))
     assert set(_annotations(schema)) <= set(RULES)

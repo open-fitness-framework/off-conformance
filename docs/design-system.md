@@ -55,6 +55,7 @@
 
 ## Other commands
 
+- `off-conformance coverage [<suite dir>] [--report-dir <dir>] [--fail-under <p>]`: the normative-statement coverage report (PROJ-12, [`docs/coverage.md`](coverage.md)); text report to stdout, with `--report-dir` also `coverage.json` (schema in `schema/`) and `coverage.txt`.
 - `generate`, `check` and `coverage` follow the same rules: results to files or stdout as documented per command, diagnostics to stderr, exit `0` success, `1` the suite has findings (`check`, `coverage` with `--fail-under`), `2` usage error, `3` internal error.
 
 ## Python code

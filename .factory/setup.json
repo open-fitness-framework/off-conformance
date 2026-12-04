@@ -9,6 +9,7 @@
     "typecheck": "uv run --locked mypy",
     "test": "uv run --locked pytest",
     "workflows": ".github/scripts/actionlint",
-    "cases": "uv run --locked off-conformance check"
+    "cases": "uv run --locked off-conformance check",
+    "coverage": "uv run --locked off-conformance coverage --fail-under 91.4"
   }
 }

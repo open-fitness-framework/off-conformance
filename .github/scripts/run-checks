@@ -28,6 +28,7 @@ gates() {
     typecheck) found+=("Type check (mypy strict)") ;;
     workflows) found+=("Workflow lint (actionlint, shellcheck)") ;;
     cases) found+=("Suite check (off-conformance check)") ;;
+    coverage) found+=("Statement coverage gate (off-conformance coverage --fail-under)") ;;
     test)
       # pytest's final line names failed tests or collection errors.
       if grep -Eq '^=+ .*[0-9]+ (failed|errors?)\b' "$log" || grep -Eq '^(FAILED|ERROR) ' "$log"; then

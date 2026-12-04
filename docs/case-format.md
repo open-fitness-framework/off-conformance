@@ -73,6 +73,7 @@ Unknown members are not allowed anywhere in `case.json`, with one exception: the
 | `description` | Optional | Longer explanation, e.g. why the expected result follows from the specification. |
 | `class` | Required | `core-evaluator`, `core-verifier`, `core-validator` or `core-issuer`. Equal to the name of the parent directory. |
 | `specRefs` | Required | Nonempty array of `{"section": "<n>[.<n>…]"}` (digits separated by dots, no leading zeros, e.g. `"8.1"`). For Section 15.1 optionally `{"section": "15.1", "row": "<'Case and scope' text exactly as in the spec table>"}`; `row` is only allowed with section `15.1`. No other members. |
+| `statements` | Optional | Nonempty array of ids of the normative statements in `inventory/statements.json` (e.g. `"8.1-6"`, `"15.1-14"`) whose rule the expected result follows from, without duplicates. The section of every named statement, or a parent section of it, is in `specRefs`. A case that tests only descriptive text (no sentence with an uppercase BCP 14 keyword, no §15.1 row) has none. See [`coverage.md`](coverage.md) (PROJ-12). |
 | `extensions` | Required | Array of extension URIs. `[]` in every core class (all four classes are core classes). |
 | `status` | Required | `active`, `disputed` or `withdrawn` (section 4.1). |
 | `issue` | With `disputed` only, then required | URL `https://github.com/open-fitness-framework/off-specification/issues/<n>`. |
@@ -421,7 +422,7 @@ One complete `case.json` per class. They are the example cases of the tooling's 
 
 1. Pick the class and a new id; create `cases/<class>/<id>/src/`.
 2. Put the sources of the inputs into `src/` (or use shared ones from `fixtures/`) and list every artifact in `src/manifest.json` ([`generator.md`](generator.md)).
-3. Write `src/case.json`: title, `specRefs` to the sections the expected result follows from, `inputs` as ArtifactRefs whose digests are `@digest:<output>` placeholders, `expected` per section 7.
+3. Write `src/case.json`: title, `specRefs` to the sections the expected result follows from, `statements` naming the inventory statements it tests ([`coverage.md`](coverage.md)), `inputs` as ArtifactRefs whose digests are `@digest:<output>` placeholders, `expected` per section 7.
 4. Run `off-conformance generate --case <id>`, then `off-conformance check --case <id>` until it reports no findings. Commit `src/` and the generated files that are not git-ignored.
 5. If the specification is ambiguous for the case, open an issue on the specification repository, set `status` to `disputed` and link the issue.
 
@@ -434,6 +435,7 @@ off-conformance check [<suite dir>] [--case <id>]...
 - `<suite dir>` is the directory that contains `cases/`; default: the current directory. A missing or empty `cases/` directory means `0 cases`.
 - `check` first regenerates every case from its sources in a temporary directory and applies the rules of this document to the regenerated cases; it also compares the working tree with them, reports stale files and committed JWS or private keys ([`generator.md`](generator.md), "check"). It writes nothing, so it works on a fresh checkout without generated files.
 - `--case <id>` (repeatable) checks only the named case directories. The suite-wide rules that involve them (duplicate ids, the `replacedBy` target) still consider every case.
+- When the suite has `inventory/statements.json`, the vendored spec text or a case with `statements`, `check` also checks the inventory against the vendored spec text and the `statements` of every case (PROJ-12, [`coverage.md`](coverage.md)). Findings about the inventory use `inventory` as case id; they are reported only when the whole suite is checked.
 - **No findings:** stdout lists the number of checked cases per class and the total, e.g. `core-verifier: 12 cases` and `40 cases checked, no findings`; exit `0`.
 - **Findings:** stdout has every finding, one per line, and nothing else; a count goes to stderr; exit `1`. Every finding is reported, not only the first, and a broken case never stops the check of the others.
 
@@ -523,6 +525,19 @@ The rules from `manifest-missing` on come from the generator (PROJ-4, [`generato
 | `code-unspecified` | UNSPECIFIED is listed under mustInclude. |
 | `issuer-protected-header` | protectedHeader is missing or not an object. |
 | `issuer-payload` | payload is missing. |
+| `statements` | statements is not a nonempty array of statement ids without duplicates. |
+| `statement-unknown` | A case names a statement id that is not in the inventory. |
+| `statement-spec-ref` | A named statement's section (or a parent section) is not in specRefs. |
+| `inventory-missing` | The inventory or the vendored spec text is missing. |
+| `inventory-commit` | specCommit differs from the commit of the vendored spec text. |
+| `statement-id` | A statement id is not <section>-<n> of its own section, or is used twice. |
+| `statement-section` | A statement's section is not a section 1 to 15 of the spec text. |
+| `statement-text` | A statement's text is not found verbatim in its section of the spec text. |
+| `statement-keyword` | A BCP 14 keyword of sections 1 to 15 lies in no statement or in several. |
+| `statement-level` | A statement's level is not the strongest keyword of its text. |
+| `statement-class` | An extension-section statement or a 15.1 row has the wrong class. |
+| `statement-row` | A row of the section 15.1 table has no statement or more than one. |
+| `statement-justification` | A justification has an unknown category, is not one sentence, or belongs to a statement that a case names. |
 | `manifest-missing` | A case directory has no src/manifest.json. |
 | `manifest-invalid` | src/manifest.json is not a valid manifest. |
 | `source-missing` | A source file under src/ does not exist. |
