@@ -159,7 +159,14 @@ A **requirement result** has:
 | `acceptedTrace` | Required | Array of `{"report": "<report id, absolute URI>", "assertion": "<assertion id>", "predicate": "PASS" \| "FAIL"}`. Compared as an **exact set**: no missing and no extra entry. `[]` states that no evidence is accepted. |
 | `excludedTrace` | Optional | Array of `{"report", optional "assertion", optional "reasons" (code set)}`: exclusions that **must** appear in the actual result, with their codes. Further exclusions are allowed and shown for information (§11 lets an implementation record a report rejected before matching against the requirements it chooses). |
 
-Never compared: the decision `id`, `decidedAt`, `evaluator`, `limitations` and error `message`s.
+Never compared: the decision `id`, `evaluator`, `limitations` and error `message`s.
+
+**Checks on every evaluator case.** Besides `expected`, the runner applies two rules of OFF §11 to the result of every evaluator case, whatever the case expects. The request is the file the case's index lists for `inputs.request`; it counts only if it is a strict JSON object. A failed check fails the case (never a harness failure) with a message naming the statement:
+
+- **11-1:** `decidedAt` is a valid §4.2 timestamp and does not precede the request's `evaluatedAt` (equal is allowed). Applied whenever the request has an `evaluatedAt` that is a valid §4.2 timestamp, also for error decisions and for requests that are invalid for another reason; otherwise skipped.
+- **11-6:** the decision contains no code of the E2 rows (MISSING_EVIDENCE, EVIDENCE_UNAVAILABLE) or E4 rows (REVOKED, SUSPENDED, STATUS_UNAVAILABLE, STALE_STATUS, STATUS_REQUIRED) of §11, in `errors`, requirement `reasons` or `excludedTrace` `reasons`, unless the request's `requiredExtensions` declares that extension (`https://www.open-fitness-framework.org/spec/0.3/extensions/E2` or `…/E4`). `X_` codes are no extension codes.
+
+The cases `evaluator-threshold-pass-001` and `evaluator-e2e-appendix-a-request-001` name 11-1 and 11-6 in `statements` as representatives; the checks run on all of them.
 
 ### 7.3 `core-verifier`
 
