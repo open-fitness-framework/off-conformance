@@ -12,7 +12,32 @@
     },
     {
       "section": "10.5"
+    },
+    {
+      "section": "2"
+    },
+    {
+      "section": "5.3"
+    },
+    {
+      "section": "10.3"
+    },
+    {
+      "section": "11"
+    },
+    {
+      "section": "15.1",
+      "row": "Core: Valid trusted pass and valid trusted fail"
     }
+  ],
+  "statements": [
+    "2-4",
+    "5.3-1",
+    "5.3-2",
+    "10.3-2",
+    "11-3",
+    "11-4",
+    "15.1-9"
   ],
   "extensions": [],
   "status": "active",

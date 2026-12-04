@@ -15,10 +15,17 @@
     },
     {
       "section": "11"
+    },
+    {
+      "section": "15.1",
+      "row": "Core: Unsupported assertion definition"
     }
   ],
   "statements": [
-    "11-3"
+    "7.1-5",
+    "11-3",
+    "11-4",
+    "15.1-19"
   ],
   "extensions": [],
   "status": "active",

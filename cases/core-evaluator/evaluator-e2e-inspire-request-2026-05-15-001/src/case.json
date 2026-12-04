@@ -18,10 +18,20 @@
     },
     {
       "section": "11"
+    },
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "15.1",
+      "row": "Core: Old snapshot or different representation"
     }
   ],
   "statements": [
-    "11-3"
+    "5.2-1",
+    "11-3",
+    "11-4",
+    "15.1-6"
   ],
   "extensions": [],
   "status": "active",
