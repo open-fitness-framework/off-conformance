@@ -1,0 +1,62 @@
+{
+  "id": "evaluator-requirement-parameters-schema-001",
+  "title": "Requirement parameters that violate the parameterSchema of a supported definition make the profile invalid: INVALID_PROFILE.",
+  "description": "When the definition is supported, requirement parameters that violate its parameterSchema make the profile invalid (§5.2, §7.1); the attribute 5 is not a string, so the evaluation fails with INVALID_PROFILE (§10.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "5.2"
+    },
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/requirement-parameters-schema",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "id": "evaluator-invalid-request-001",
+  "title": "A request whose evaluatedAt is not a timestamp of the form YYYY-MM-DDTHH:MM:SSZ is an evaluation error with INVALID_REQUEST.",
+  "description": "All timestamps use the form YYYY-MM-DDTHH:MM:SSZ (§4.2), so an evaluatedAt of 2026-06-15 12:00 makes the request invalid, an evaluation error with INVALID_REQUEST (§10.1, §4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "9"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/invalid-request",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "aa4acb3216125e8ee53374c00fe509df375dd94d1600cc69ae5a940d616d9aa4"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_REQUEST"
+      ]
+    }
+  }
+}

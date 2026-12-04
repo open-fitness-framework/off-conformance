@@ -1,0 +1,83 @@
+{
+  "id": "evaluator-record-out-of-range-001",
+  "title": "A record with the value 1.5 outside the definition's range 0 to 1 is excluded with INVALID_VALUE.",
+  "description": "Completed measurements must satisfy the metric's range (§6.3); 1.5 lies outside the definition's inclusive range from 0 to 1, so the record is excluded with INVALID_VALUE (§7.1). The requirement is UNKNOWN and the decision NOT_ASSESSABLE.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "6.3"
+    },
+    {
+      "section": "7.1"
+    },
+    {
+      "section": "10.3"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/record-out-of-range",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0dac744fc264ac196d19f9146f1cd9bbc36fba41005b3d14ee78a95d7fbbd222"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/record-out-of-range",
+            "assertion": "height-completeness",
+            "reasons": {
+              "mustInclude": [
+                "INVALID_VALUE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

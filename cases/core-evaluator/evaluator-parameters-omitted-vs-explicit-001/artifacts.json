@@ -1,0 +1,68 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/parameters-omitted-vs-explicit",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1f51f2bdade03af83d350435353102e915dafe827a237c8863700890ca329da7"
+      },
+      "path": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness-count-nulls-omitted",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4ec307884bfcaa0129d34aaa18024e2c769c64b05a1e1c309d6a116e7ab929f3"
+      },
+      "path": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/count-nulls",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1587bb8cf2a288e88b4c38e7d4f25a687434f557a1b6e68a6c33ae8ffec78fe8"
+      },
+      "path": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      },
+      "path": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      },
+      "path": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+      },
+      "path": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://definitions.example/completeness-nulls/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "32454252441b0d3399db133953325fe75a404a50dbd141effdd250299c811395"
+      },
+      "path": "definitions/completeness-nulls-1.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/parameters-omitted-vs-explicit.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "977ee70dbca73be8b745de6977345c2adc4b274678e34cfdb5b6ae746e3af5db"
+      },
+      "path": "reports/parameters-omitted-vs-explicit.jwt"
+    }
+  ]
+}

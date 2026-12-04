@@ -1,0 +1,68 @@
+{
+  "artifacts": [
+    {
+      "id": "https://evaluator.example/requests/parameters-member-order",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "e863ef9e00ce981393438b6ad41dd65d85a470ff76464c72bc9ad20a8a834768"
+      },
+      "path": "request.json"
+    },
+    {
+      "id": "https://profiles.example/roads/height-completeness-count-nulls",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a16ff73095dd030fe45ed026d4c65dcb07207931f893b8a818440df9e2f64876"
+      },
+      "path": "profile.json"
+    },
+    {
+      "id": "https://policies.example/roads/count-nulls",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "1587bb8cf2a288e88b4c38e7d4f25a687434f557a1b6e68a6c33ae8ffec78fe8"
+      },
+      "path": "trust-policy.json"
+    },
+    {
+      "id": "https://definitions.example/completeness/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+      },
+      "path": "definitions/completeness-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+      },
+      "path": "definitions/schema-conformity-1.json"
+    },
+    {
+      "id": "https://definitions.example/schema-conformity/2",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "154b092d1af00fcca46b359bc9ac6d754ccc54c224862f19b6a6a104db805b8c"
+      },
+      "path": "definitions/schema-conformity-2.json"
+    },
+    {
+      "id": "https://definitions.example/completeness-nulls/1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "32454252441b0d3399db133953325fe75a404a50dbd141effdd250299c811395"
+      },
+      "path": "definitions/completeness-nulls-1.json"
+    },
+    {
+      "id": "https://issuer-a.example/reports/parameters-member-order.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a46bc90625f59bae7b34fe7519b917bfeaab57a5b63ccb57a82654f3f101af4e"
+      },
+      "path": "reports/parameters-member-order.jwt"
+    }
+  ]
+}

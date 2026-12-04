@@ -1,0 +1,38 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessProfile",
+  "id": "https://profiles.example/roads/height-completeness-count-nulls",
+  "version": "1",
+  "name": "Road heights",
+  "purpose": {
+    "id": "https://purposes.example/road-height-model",
+    "description": "Build a height model of the road network."
+  },
+  "requirements": [
+    {
+      "id": "completeness",
+      "description": "At least 0.98 of the road records have a height.",
+      "statement": {
+        "definition": {
+          "id": "https://definitions.example/completeness-nulls/1",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "32454252441b0d3399db133953325fe75a404a50dbd141effdd250299c811395"
+          }
+        },
+        "parameters": {
+          "countNulls": false,
+          "attribute": "height"
+        }
+      },
+      "condition": {
+        "operator": "gte",
+        "expected": {
+          "type": "decimal",
+          "value": "0.98",
+          "unit": "http://qudt.org/vocab/unit/UNITLESS"
+        }
+      }
+    }
+  ]
+}

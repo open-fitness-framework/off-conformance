@@ -1,0 +1,86 @@
+{
+  "id": "evaluator-no-majority-vote-001",
+  "title": "Two satisfying and one violating admitted observation give CONFLICT: the core has no majority vote.",
+  "description": "The core defines no majority vote (§10.4): two admitted observations satisfy gte 0.98 and one violates it, so the requirement is CONFLICT with CONFLICTING_EVIDENCE. All three records are in the accepted trace and the decision is NOT_ASSESSABLE (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/no-majority-vote",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "CONFLICT",
+        "reasons": {
+          "mustInclude": [
+            "CONFLICTING_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          },
+          {
+            "report": "https://issuer-b.example/reports/high",
+            "assertion": "height-completeness",
+            "predicate": "PASS"
+          },
+          {
+            "report": "https://issuer-a.example/reports/low",
+            "assertion": "height-completeness",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

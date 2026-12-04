@@ -1,6 +1,6 @@
 # Shared fixtures
 
-The synthetic fixture world of the core evaluator cases (PROJ-6), the core verifier cases (PROJ-7), the core validator cases (PROJ-8, PROJ-14) and the core issuer cases (PROJ-9). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
+The synthetic fixture world of the core evaluator cases (PROJ-6, PROJ-10), the core verifier cases (PROJ-7), the core validator cases (PROJ-8, PROJ-14) and the core issuer cases (PROJ-9). Every name is under a reserved `.example` domain and every value is made up. A case copies the fixtures it uses into its own directory with `off-conformance generate` (git-ignored copies); `@digest:` and `@key:` placeholders in a fixture are resolved in the context of that case ([`docs/generator.md`](../docs/generator.md)).
 
 ## Keys and issuers
 
@@ -34,6 +34,14 @@ The decisions are written by hand from §11, not produced by an implementation. 
 
 The policy key of `validator-policy-key-private-001` carries a private member `d`. The fixture `policies/private-key-member.json` writes it as the placeholder `@key:issuer-a.d`, which the generator allows only in shared fixtures ([`docs/generator.md`](../docs/generator.md) section 3); the case's copy is git-ignored, so the private scalar of the test key is never committed.
 
+## Time, matching, admission and inventory cases (PROJ-10)
+
+Each of the 42 `core-evaluator` cases of PROJ-10 changes the PROJ-6 baseline case `evaluator-threshold-pass-001` in one described place (the table in [`features/PROJ-10-time-matching-admission-inventory/design.md`](../features/PROJ-10-time-matching-admission-inventory/design.md)). Like PROJ-6, every case has its own request, and a changed profile, policy or report gets its own id named after the case; the changes are case sources, not shared fixtures. The only new fixture is `definitions/completeness-nulls-1.json`, the definition with an optional parameter of the cases `evaluator-parameters-member-order-001` and `evaluator-parameters-omitted-vs-explicit-001`. Further conventions of these cases:
+
+- A pin that the index cannot satisfy is built, not invented: a report, profile or policy that is "not in the index" is generated with `index: false`, so the request pins its real digest; a pin "with a digest other than its bytes'" uses the illustrative digest of `report digest mismatch` or `profile digest mismatch`.
+- The forged variant with the baseline report's own id (`evaluator-forged-same-id-001`) is the baseline credential with the value `0.95`, signed by `forger` and pinned as `https://issuer-a.example/reports/baseline-forged.jwt`.
+- Another assessment method is `https://methods.example/roads-quality/2` with the illustrative digest of `roads quality method 2`.
+
 ## Subject
 
 Every request and every report binds this snapshot, unless a case changes it (§4.4):
@@ -66,6 +74,7 @@ Every request and every report binds this snapshot, unless a case changes it (§
 | `report-bodies/baseline.json` | The report body (`offReport`) of `credentials/baseline.credential.json` as its own file, the `FitnessReport` carrier of the validator cases; a test keeps both identical. |
 | `credentials/forged-fail.credential.json` | Report `https://issuer-a.example/reports/forged-fail`: `0.95`, signed by `forger` under issuer-a's `kid`. |
 | `requests/baseline.json` | Baseline request: the subject, `evaluatedAt`, the baseline profile, policy and report. |
+| `definitions/completeness-nulls-1.json` | `https://definitions.example/completeness-nulls/1`: the measurement of `completeness-1` whose `parameterSchema` adds an optional boolean `countNulls`. It specifies no default and no normalization, so omitting `countNulls` and stating it are different parameters (§4.1). Used only by PROJ-10. |
 | `definitions/completeness-full-1.json` | Full variant of a definition: `https://definitions.example/completeness-detailed/1`, the measurement of `completeness-1` with `requiredDetails`, `dependencies` (an illustrative schema reference) and `dimension`. |
 | `profiles/height-completeness-full.json` | Full variant of a profile: `https://profiles.example/roads/height-completeness-full`, the baseline profile with `classification` and a requirement `evidence` object (`allowedIssuers` issuer-a, `allowedMethods` the baseline method, `maxAssessmentAgeSeconds` one year, `allowedCoverage` `["complete"]`, `evidenceAccess` `summary`). |
 | `policies/full.json` | Full variant of a trust policy: `https://policies.example/roads/full`, the baseline policy with `allowedMethods` (the baseline method) and `allowedCoverage` `["complete"]`. |

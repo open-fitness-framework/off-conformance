@@ -1,0 +1,60 @@
+{
+  "id": "evaluator-policy-not-authorized-001",
+  "title": "A request that pins a trust policy the application has not authorized fails the evaluation (code disputed).",
+  "description": "The application must authorize the pinned policy independently of report content, and missing authorization does not mean universal trust (§8.2); the request pins a policy that is not among the authorized ones, so the evaluation fails (§10.1), with the proposed POLICY_UNAVAILABLE. The specification does not state the code; the case is disputed until off-specification#35 decides.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "disputed",
+  "issue": "https://github.com/open-fitness-framework/off-specification/issues/35",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/policy-not-authorized",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a54a79e1a46f09ffe764a3d3dccb4755fef9cb90e1b6cfd1f031eb5c70cc022c"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/full",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "3dcc827601683edb226913011cf7d6799ac8d606d0296fc9ca39ef27943c3e5d"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "POLICY_UNAVAILABLE"
+      ]
+    }
+  }
+}

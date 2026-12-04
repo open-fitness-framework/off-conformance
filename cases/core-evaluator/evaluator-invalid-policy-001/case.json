@@ -1,0 +1,62 @@
+{
+  "id": "evaluator-invalid-policy-001",
+  "title": "A trust policy with an empty trustedIssuers is invalid: an evaluation error with POLICY_UNAVAILABLE.",
+  "description": "trustedIssuers is a nonempty array (§8.2); a policy without trusted issuers is invalid, and an invalid authorized policy fails the evaluation with POLICY_UNAVAILABLE (§10.1, §4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/invalid-policy",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "fb88195f43bbac8d1205460f0a2734d4e3532a6de6014dce879bf57acfad0f78"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/no-trusted-issuers",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "58aae03da9c365cad386ceb4291b30a77008413da656c6eb54da4ab68a923414"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "POLICY_UNAVAILABLE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "evaluator-profile-digest-mismatch-001",
+  "title": "A profile pinned with a digest other than its bytes' is an evaluation error with INVALID_PROFILE.",
+  "description": "A reference whose bytes do not match its digest is not satisfied (§4.3); the request pins the profile with another digest, so the profile is unresolved and the evaluation fails with INVALID_PROFILE (§10.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.3"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/profile-digest-mismatch",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "9dcf2be6bdd05d917504378ac907729c978884744511a08b82bd949e3884bcde"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "INVALID_PROFILE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "id": "evaluator-parameters-mismatch-two-requirements-001",
+  "title": "A record whose parameters match neither of two requirements of the same definition is listed with PARAMETERS_MISMATCH under each.",
+  "description": "A record whose definition equals a requirement's but whose parameters differ is listed in that requirement's excludedTrace with PARAMETERS_MISMATCH unless it exactly matches another requirement (§10.3); the depth record matches neither the height nor the width requirement, so both list it. Both requirements are UNKNOWN and the decision NOT_ASSESSABLE (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.3"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/parameters-mismatch-two-requirements",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/depth-completeness",
+            "assertion": "depth-completeness",
+            "reasons": {
+              "mustInclude": [
+                "PARAMETERS_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "width-completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/depth-completeness",
+            "assertion": "depth-completeness",
+            "reasons": {
+              "mustInclude": [
+                "PARAMETERS_MISMATCH"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "evaluator-report-unavailable-001",
+  "title": "A report the request pins but the artifact index does not contain is excluded with REPORT_UNAVAILABLE.",
+  "description": "A pinned report that cannot be resolved is excluded with REPORT_UNAVAILABLE and does not make the evaluation fail (§10.2); the report is pinned by the request but absent from the artifact index. It is named by its reportResources id (§11), and the requirement is UNKNOWN.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/report-unavailable",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0260be6d6d0723a66b3a09ccc9cac29d584284ab1f6338302268d94e536d8703"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://policies.example/roads/baseline",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "f141ddbf45df4b02618106704800229a756e6a918a77df86e1c502f2141081f9"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "805edc654633a7a1ed1f5a368f675acfb2e84d26034e64a31509bf8f53b71232"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "ae209e464dff631f559ac5d06ccf2eb0e0a6d4e53b9a7d92761b79a49f2eaeef"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_ASSESSABLE",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "completeness",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": [
+          {
+            "report": "https://issuer-a.example/reports/baseline.jwt",
+            "reasons": {
+              "mustInclude": [
+                "REPORT_UNAVAILABLE"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

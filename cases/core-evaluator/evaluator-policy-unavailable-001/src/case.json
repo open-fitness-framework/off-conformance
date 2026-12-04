@@ -1,0 +1,53 @@
+{
+  "id": "evaluator-policy-unavailable-001",
+  "title": "A pinned and authorized trust policy that the artifact index does not contain is an evaluation error with POLICY_UNAVAILABLE.",
+  "description": "An unresolved policy produces an evaluation error with result null (§10.1); the request's policy, authorized by default because the case lists no authorizedTrustPolicies, is not in the artifact index, and POLICY_UNAVAILABLE names the failing input (§4.1).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "8.2"
+    },
+    {
+      "section": "10.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://evaluator.example/requests/policy-unavailable",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "supportedDefinitions": [
+      {
+        "id": "https://definitions.example/completeness/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/completeness-1.json"
+        }
+      },
+      {
+        "id": "https://definitions.example/schema-conformity/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "error",
+    "result": null,
+    "errors": {
+      "mustInclude": [
+        "POLICY_UNAVAILABLE"
+      ]
+    }
+  }
+}
