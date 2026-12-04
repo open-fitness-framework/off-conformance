@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-coordination.example/decisions/2026-03-23-geobasis-tn-ro",
+      "source": "examples:inspire-road-network/expected-decisions/2026-03-23-geobasis-tn-ro.json",
+      "output": "expected-decisions/2026-03-23-geobasis-tn-ro.json"
+    }
+  ]
+}

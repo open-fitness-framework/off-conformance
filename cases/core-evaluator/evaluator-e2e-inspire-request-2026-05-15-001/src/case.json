@@ -1,0 +1,228 @@
+{
+  "id": "evaluator-e2e-inspire-request-2026-05-15-001",
+  "title": "Evaluates the INSPIRE road network request of 2026-05-15 to its documented FIT decision.",
+  "description": "Guide \"Checking INSPIRE conformity of a road network\", request of 2026-05-15 for the new snapshot: the report of 2026-05-14 passes every requirement and the two reports about the March snapshot are excluded with SUBJECT_MISMATCH (§4.4, §10.2), so the documented decision is FIT.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "4.4"
+    },
+    {
+      "section": "10.2"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://inspire-coordination.example/evaluations/2026-05-15-geobasis-tn-ro.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:requests/2026-05-15-geobasis-tn-ro.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.inspire-community.example/xsd-validity/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/xsd-validity-1.0.json"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/link-node-connectivity-errors/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/link-node-connectivity-errors-1.0.json"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/link-sequence-continuity-errors/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/link-sequence-continuity-errors-1.0.json"
+        }
+      },
+      {
+        "id": "https://defs.inspire-community.example/network-property-population/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/network-property-population-1.0.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "schema",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0514",
+            "assertion": "schema",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "link-node",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0514",
+            "assertion": "linkNode",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          },
+          {
+            "report": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "sequences",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0514",
+            "assertion": "sequences",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          },
+          {
+            "report": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "road-class",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0514",
+            "assertion": "roadClass",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "form-of-way",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0514",
+            "assertion": "formOfWay",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": [
+          {
+            "report": "https://geoqa.example/reports/2026-0311",
+            "reasons": {
+              "mustInclude": [
+                "SUBJECT_MISMATCH"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "verifier-e2e-appendix-a-report-001",
+  "title": "Accepts the Appendix A report with the example's trust policy.",
+  "description": "The worked example of Appendix A (building heights for 3D city modelling): the report report.jwt is the ES256 JWS of report.credential.json signed with the example's published key https://validator.example/issuer#key-1, which the example's trust policy lists for https://validator.example/issuer, so it is accepted (§8.1, §8.2).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://validator.example/reports/2026-0042.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "10dd40e06dfc207989a7ecb16e681f2ddd0b90576793fe47c860ecbf29690f11"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://city.example/policies/off/3.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "645d25f48e242cf99079ed1481e33e9c0d2ba07910145d375e9ec62f0944cf4a"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

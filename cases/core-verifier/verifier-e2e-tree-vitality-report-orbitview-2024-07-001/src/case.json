@@ -1,0 +1,35 @@
+{
+  "id": "verifier-e2e-tree-vitality-report-orbitview-2024-07-001",
+  "title": "Accepts the tree vitality report harz-mosaic-2024-07-v1 with the example's trust policy.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\": the report reports/orbitview-harz-mosaic-2024-07-v1.jwt is the ES256 JWS of reports/orbitview-harz-mosaic-2024-07-v1.credential.json signed with the example's published key https://orbitview.example/issuer#k1, which the example's trust policy lists for https://orbitview.example/issuer, so it is accepted (§8.1, §8.2).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/orbitview-harz-mosaic-2024-07-v1.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://canopy.example/policies/imagery/4.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

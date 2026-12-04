@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cdb81ec026c32581eaa7d564e3c2eda6942b40c4fa55bb56a024040b24be73c5"
+      },
+      "path": "report.credential.json"
+    }
+  ]
+}

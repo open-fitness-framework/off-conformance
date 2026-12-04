@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-tree-vitality-definition-vitality-class-representation-001",
+  "title": "Accepts the assertion definition definitions/vitality-class-representation-1.0.json of the tree vitality guide as a valid AssertionDefinition.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\" publishes definitions/vitality-class-representation-1.0.json as an exact-byte AssertionDefinition; it follows §4.1 and the rules of its type (§7.1), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "7.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://defs.eo-fitness.example/vitality-class-representation/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8923a8a069626f117c635e9f674406af30e9fe6493ee0e14cfe0b95db52023b6"
+      }
+    },
+    "type": "AssertionDefinition"
+  },
+  "expected": {
+    "valid": true
+  }
+}

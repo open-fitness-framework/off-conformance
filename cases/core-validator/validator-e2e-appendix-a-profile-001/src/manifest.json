@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://profiles.example.org/building-heights/1.0.0.json",
+      "source": "examples:appendix-a/profile.json",
+      "output": "profile.json"
+    }
+  ]
+}

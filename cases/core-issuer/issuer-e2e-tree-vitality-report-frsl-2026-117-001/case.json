@@ -1,0 +1,52 @@
+{
+  "id": "issuer-e2e-tree-vitality-report-frsl-2026-117-001",
+  "title": "Signs the report body of the tree vitality report 2026-117 as the example's credential.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\": §6.1 assembles the credential reports/frsl-2026-117.credential.json from its report body, id, issuer and validity times, and §8.1 fixes the ES256 header with the kid https://frsl.example/issuer#2026-a of the example's published key.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://frsl.example/reports/2026-117",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8f243adfa7c7e4ee5916c6b7496562267b7efacfac8eab4deaf8d977633b117b"
+      }
+    },
+    "id": "https://frsl.example/reports/2026-117",
+    "issuer": "https://frsl.example/issuer",
+    "validFrom": "2026-11-25T09:00:00Z",
+    "validUntil": "2028-11-25T09:00:00Z",
+    "kid": "https://frsl.example/issuer#2026-a",
+    "privateKey": {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-frsl.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "98a5c9d8d7fca2d1050ac1486d0eb541cbf21e3acaf759b4e7530dd6f3a73403"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://frsl.example/issuer#2026-a"
+    },
+    "payload": {
+      "id": "https://frsl.example/reports/2026-117",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "629fad075795b1fe7039e654c340c9b6bc55cce2625fa22b232495cae6180a47"
+      }
+    }
+  }
+}

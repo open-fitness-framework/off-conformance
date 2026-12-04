@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "5bbd8adaf169266a1f8b0fa31abc0bebd5465f6edc17c0cda6bed239aaa6322a"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/appendix-a/src/keys/TEST-ONLY-issuer.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "3774b2f17fc424e307f1f2893de89bb3b9958968f10ac4bdab06be24a16d8331"
+      },
+      "path": "keys/TEST-ONLY-issuer.private.jwk.json"
+    },
+    {
+      "id": "https://validator.example/reports/2026-0042",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "cdb81ec026c32581eaa7d564e3c2eda6942b40c4fa55bb56a024040b24be73c5"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

@@ -32,10 +32,10 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
     encode_dss_signature,
 )
 
-from helpers import copy_sources
+from helpers import copy_sources, is_e2e
 from off_conformance.generator import generate_suite
 from off_conformance.keys import CURVE_ORDER, derive_key
-from runner_support import Adapter, load_summary, run
+from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-verifier"
@@ -227,7 +227,11 @@ def _baseline() -> tuple[str, str, str]:
 
 def test_core_verifier_has_exactly_the_41_cases() -> None:
     """AC-1: the 41 ids of the tables, nothing else in the class directory."""
-    names = sorted(path.name for path in CLASS_DIR.iterdir() if not path.name.startswith("."))
+    names = sorted(
+        path.name
+        for path in CLASS_DIR.iterdir()
+        if not path.name.startswith(".") and not is_e2e(path)
+    )
     assert len(TABLE) == 41
     assert names == sorted(ID.values())
 
@@ -635,13 +639,14 @@ def test_all_cases_pass_with_the_fake_adapter(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """AC-11: the fake adapter answering exactly the expected results passes every case."""
-    adapter = Adapter(tmp_path / "adapter")
+    adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
-    assert classes["core-verifier"]["passed"] == 41
-    assert classes["core-evaluator"]["passed"] == 67  # 29 (PROJ-6) + 38 active (PROJ-10)
+    assert classes["core-verifier"]["passed"] == 41 + E2E_PASSED["core-verifier"]
+    # 29 (PROJ-6) + 38 active (PROJ-10) + the PROJ-11 end-to-end cases
+    assert classes["core-evaluator"]["passed"] == 67 + E2E_PASSED["core-evaluator"]
     assert classes["core-evaluator"]["disputedPassed"] == 3
     for totals in (classes["core-verifier"], classes["core-evaluator"]):
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
@@ -664,7 +669,7 @@ def _strings(value: Json) -> Iterator[str]:
 
 def test_sources_use_example_names_only() -> None:
     """Every URI host in the verifier sources is a reserved .example name."""
-    for path in sorted(CLASS_DIR.glob("*/src/*.json")):
+    for path in sorted(path for path in CLASS_DIR.glob("*/src/*.json") if not is_e2e(path)):
         for text in _strings(_load(path)):
             for host in re.findall(r"https?://([^/#?\s\"]+)", text):
                 assert host.endswith(".example") or host in ALLOWED_HOSTS, (path, text)
@@ -676,7 +681,7 @@ def _committed_outputs(case_dir: Path) -> Iterator[Path]:
         sign = entry.get("sign") or {}
         if "credentialOutput" in sign:
             yield case_dir / sign["credentialOutput"]
-        if sign or entry.get("source", "").startswith("fixtures:"):
+        if sign or entry.get("source", "").startswith(("fixtures:", "examples:")):
             continue
         yield case_dir / entry["output"]
 

@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://canopy.example/policies/imagery/4.json",
+      "source": "examples:tree-vitality-orthoimagery/trust-policy.json",
+      "output": "trust-policy.json"
+    }
+  ]
+}

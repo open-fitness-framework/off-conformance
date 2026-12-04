@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/band-composition/1.0",
+      "source": "examples:tree-vitality-orthoimagery/definitions/band-composition-1.0.json",
+      "output": "definitions/band-composition-1.0.json"
+    }
+  ]
+}

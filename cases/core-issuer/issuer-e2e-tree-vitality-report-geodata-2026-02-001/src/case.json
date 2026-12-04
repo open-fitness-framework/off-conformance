@@ -1,0 +1,52 @@
+{
+  "id": "issuer-e2e-tree-vitality-report-geodata-2026-02-001",
+  "title": "Signs the report body of the tree vitality report dop20-harz-2026-02-qa as the example's credential.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\": §6.1 assembles the credential reports/geodata-dop20-harz-2026-02-qa.credential.json from its report body, id, issuer and validity times, and §8.1 fixes the ES256 header with the kid https://geodata.example/off/issuer#key-2026 of the example's published key.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+    "issuer": "https://geodata.example/off/issuer",
+    "validFrom": "2026-02-23T08:00:00Z",
+    "validUntil": "2028-02-23T08:00:00Z",
+    "kid": "https://geodata.example/off/issuer#key-2026",
+    "privateKey": {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-geodata.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:keys/TEST-ONLY-geodata.private.jwk.json"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://geodata.example/off/issuer#key-2026"
+    },
+    "payload": {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-credential.json"
+      }
+    }
+  }
+}

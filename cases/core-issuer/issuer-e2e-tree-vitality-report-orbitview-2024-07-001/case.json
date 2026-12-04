@@ -1,0 +1,52 @@
+{
+  "id": "issuer-e2e-tree-vitality-report-orbitview-2024-07-001",
+  "title": "Signs the report body of the tree vitality report harz-mosaic-2024-07-v1 as the example's credential.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\": §6.1 assembles the credential reports/orbitview-harz-mosaic-2024-07-v1.credential.json from its report body, id, issuer and validity times, and §8.1 fixes the ES256 header with the kid https://orbitview.example/issuer#k1 of the example's published key.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "32c2a36609782b7464196bc35229ee732d7a9c98fec0dfc2dfb8cf6c94b82b8c"
+      }
+    },
+    "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+    "issuer": "https://orbitview.example/issuer",
+    "validFrom": "2026-09-01T09:00:00Z",
+    "validUntil": "2028-09-01T09:00:00Z",
+    "kid": "https://orbitview.example/issuer#k1",
+    "privateKey": {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-orbitview.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "7e253c8ef5c27c41371de8304e25b1fb43cad2efd2c7ab10abe1c66eea76cbdd"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://orbitview.example/issuer#k1"
+    },
+    "payload": {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ccdc4b4ad96930442fb5579fa9888b38f6c33774a7f0e704fa1010da412b8ca9"
+      }
+    }
+  }
+}

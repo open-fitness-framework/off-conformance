@@ -1,0 +1,168 @@
+{
+  "id": "evaluator-e2e-tree-vitality-request-2026-11-16-b-001",
+  "title": "Evaluates the tree vitality request 2026-11-16-b to its documented NOT_FIT decision.",
+  "description": "Guide \"Selecting orthoimagery for tree-vitality training data\", request 2026-11-16-b: the orbitview mosaic report fails gsd and bands, which decides NOT_FIT although four requirements stay UNKNOWN (§10.5).",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "request": {
+      "id": "https://canopy.example/evaluations/2026-11-16-b.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "c86817e5fa1c8204f032d866db77105fd9659516b99739bb79d1b26b960e3215"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://canopy.example/policies/imagery/4.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "a363160cc05287b8f257d8969580a526a545d487e818e62b0208285b706aee68"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.eo-fitness.example/aoi-valid-coverage/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "dff8df45c56a23283fbe12f21c4f769a97b17011416bb185a6a037bdbe8d528f"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/ground-sample-distance/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "dea697abbda09c6bdc8108cb63f7f992b901d61177f634fa486c3fc374a74d69"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/band-composition/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "83523dab4dbe397171b6ed7c603d72cadc3a9cb7d3bbbc72cf6e3e22aee09d4e"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/qualifying-campaign-span/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4b954a07b3d1618d03788b52e71d81103c03fa16ae2059eb009e52693a58722a"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/qualifying-campaign-max-gap/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "848e374af2c14382765cbbace6477d807d00336ed728e30e44915bdbb6219e15"
+        }
+      },
+      {
+        "id": "https://defs.eo-fitness.example/vitality-class-representation/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "8923a8a069626f117c635e9f674406af30e9fe6493ee0e14cfe0b95db52023b6"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "NOT_FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "coverage",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      },
+      {
+        "id": "gsd",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+            "assertion": "gsd",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "bands",
+        "outcome": "FAIL",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_VIOLATED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+            "assertion": "bands",
+            "predicate": "FAIL"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "span",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      },
+      {
+        "id": "max-gap",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      },
+      {
+        "id": "representation",
+        "outcome": "UNKNOWN",
+        "reasons": {
+          "mustInclude": [
+            "NO_ADMISSIBLE_EVIDENCE"
+          ]
+        },
+        "acceptedTrace": [],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

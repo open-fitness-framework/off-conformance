@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "source": "examples:inspire-road-network/reports/netqa-geobasis-tn-ro-2026-03.credential.json",
+      "output": "reports/netqa-geobasis-tn-ro-2026-03.credential.json"
+    }
+  ]
+}

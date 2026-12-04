@@ -17,6 +17,13 @@ from off_conformance.generator import generate_suite
 
 FAKE = Path(__file__).resolve().parent / "fake_adapter.py"
 """The configurable fake adapter."""
+APPENDIX_A_INDEX = (
+    Path(__file__).resolve().parents[1]
+    / "vendor/off-specification/examples/appendix-a/artifacts.json"
+)
+APPENDIX_A_COMPLETENESS = "https://defs.example.org/off/attribute-completeness/1.0"
+E2E_PASSED = {"core-evaluator": 8, "core-verifier": 7, "core-issuer": 7, "core-validator": 37}
+"""The PROJ-11 end-to-end cases per class; all of them pass with ``full_support_adapter``."""
 
 Json = Any
 
@@ -52,6 +59,23 @@ class Adapter:
         if not self.log_path.exists():
             return []
         return self.log_path.read_text(encoding="utf-8").splitlines()
+
+
+def domain_support_info() -> dict[str, Json]:
+    """``info`` members of an adapter with the plug-in for the Appendix A completeness definition,
+    the only definition of the suite that needs domain support (PROJ-11 AC-7)."""
+    index = json.loads(APPENDIX_A_INDEX.read_bytes())["artifacts"]
+    refs = [
+        {"id": entry["id"], "digest": entry["digest"]}
+        for entry in index
+        if entry["id"] == APPENDIX_A_COMPLETENESS
+    ]
+    return {"supportedDefinitions": refs}
+
+
+def full_support_adapter(directory: Path, **config: Json) -> "Adapter":
+    """The fake adapter, declaring the domain support every case of the suite needs."""
+    return Adapter(directory, info=domain_support_info(), **config)
 
 
 @dataclass(frozen=True)

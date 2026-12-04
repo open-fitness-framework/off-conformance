@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://fhai.example/profiles/tree-vitality-training-harz-west/1.0.0.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bcdb35637e8a93e52b2966cfce17afe6732f8abe4ef12206a390b69134e15858"
+      },
+      "path": "profile.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.inspire-community.example/xsd-validity/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "414c0daf6fad95a49ad5dafe5d401274dba7a5ae2d2a2f03a0af318f10a7b563"
+      },
+      "path": "definitions/xsd-validity-1.0.json"
+    }
+  ]
+}

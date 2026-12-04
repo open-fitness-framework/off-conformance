@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "source": "examples:tree-vitality-orthoimagery/reports/orbitview-harz-mosaic-2024-07-v1.credential.json",
+      "select": "/credentialSubject/offReport",
+      "output": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-orbitview.private.jwk.json",
+      "source": "examples:tree-vitality-orthoimagery/src/keys/TEST-ONLY-orbitview.private.jwk.json",
+      "output": "keys/TEST-ONLY-orbitview.private.jwk.json"
+    },
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "source": "examples:tree-vitality-orthoimagery/reports/orbitview-harz-mosaic-2024-07-v1.credential.json",
+      "output": "expected-credential.json"
+    }
+  ]
+}

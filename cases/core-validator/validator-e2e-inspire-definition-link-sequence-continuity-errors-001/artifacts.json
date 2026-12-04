@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.inspire-community.example/link-sequence-continuity-errors/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "ea7bad45275f39979ed6a23cb5d1c2581da839a15f0e0683f1708b24b6b1b4f7"
+      },
+      "path": "definitions/link-sequence-continuity-errors-1.0.json"
+    }
+  ]
+}

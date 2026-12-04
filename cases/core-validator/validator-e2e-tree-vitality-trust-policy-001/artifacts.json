@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://canopy.example/policies/imagery/4.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "a363160cc05287b8f257d8969580a526a545d487e818e62b0208285b706aee68"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}

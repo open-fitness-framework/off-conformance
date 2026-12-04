@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "id": "https://frsl.example/reports/2026-117",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "8f243adfa7c7e4ee5916c6b7496562267b7efacfac8eab4deaf8d977633b117b"
+      },
+      "path": "report-body.json"
+    },
+    {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/tree-vitality-orthoimagery/src/keys/TEST-ONLY-frsl.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "98a5c9d8d7fca2d1050ac1486d0eb541cbf21e3acaf759b4e7530dd6f3a73403"
+      },
+      "path": "keys/TEST-ONLY-frsl.private.jwk.json"
+    },
+    {
+      "id": "https://frsl.example/reports/2026-117",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "629fad075795b1fe7039e654c340c9b6bc55cce2625fa22b232495cae6180a47"
+      },
+      "path": "expected-credential.json"
+    }
+  ]
+}

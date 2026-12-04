@@ -1,0 +1,29 @@
+{
+  "id": "validator-e2e-tree-vitality-decision-2026-11-16-a-001",
+  "title": "Accepts the documented decision expected-decisions/2026-11-16-a.json of the tree vitality guide as a valid FitnessDecision.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\" publishes expected-decisions/2026-11-16-a.json as an exact-byte FitnessDecision; it follows §4.1 and the rules of its type (§11), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "11"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://canopy.example/decisions/2026-11-16-a",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-decisions/2026-11-16-a.json"
+      }
+    },
+    "type": "FitnessDecision"
+  },
+  "expected": {
+    "valid": true
+  }
+}

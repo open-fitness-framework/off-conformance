@@ -665,7 +665,7 @@ def test_generator_error(example: Example, tmp_path: Path) -> None:
 
 def test_every_generator_rule_has_an_invalid_example() -> None:
     """AC-7; the check-only rules are in test_check_regeneration.py, signature-invalid in
-    test_generator.py."""
+    test_generator.py, the rules of the vendored examples in test_vendored_examples.py."""
     covered = {example.rule for example in EXAMPLES_LIST}
     covered |= {
         "signature-invalid",
@@ -674,6 +674,8 @@ def test_every_generator_rule_has_an_invalid_example() -> None:
         "stale-file",
         "committed-jws",
         "committed-private-jwk",
+        "example-unknown",
+        "example-report",
     }
     assert sorted(GENERATOR_RULES - covered) == []
 

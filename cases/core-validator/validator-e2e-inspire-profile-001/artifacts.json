@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-community.example/profiles/tn-ro-technical-conformity/1.0.0.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "fc32a6bbb178df8edf915c45fcfd55fdf0435f50acfe2acf5701b05a5da2cf32"
+      },
+      "path": "profile.json"
+    }
+  ]
+}

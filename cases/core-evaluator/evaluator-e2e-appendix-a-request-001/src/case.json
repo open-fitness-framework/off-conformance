@@ -1,0 +1,111 @@
+{
+  "id": "evaluator-e2e-appendix-a-request-001",
+  "title": "Evaluates the Appendix A request to its documented FIT decision.",
+  "description": "Appendix A (§15.2): the one report's schema test passed and its height completeness 0.987 meets gte 0.98, so both requirements PASS and the documented decision (expected-decision.json, A.5) is FIT. The completeness definition's consistency rule (§7.3) needs a domain check, so the case requires domain support for it.",
+  "class": "core-evaluator",
+  "specRefs": [
+    {
+      "section": "7.3"
+    },
+    {
+      "section": "10.4"
+    },
+    {
+      "section": "10.5"
+    },
+    {
+      "section": "11"
+    },
+    {
+      "section": "15.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "requiresDomainSupport": [
+    {
+      "id": "https://defs.example.org/off/attribute-completeness/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:definitions/attribute-completeness-1.0.json"
+      }
+    }
+  ],
+  "inputs": {
+    "request": {
+      "id": "https://city.example/evaluations/2026-11-28-1.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:request.json"
+      }
+    },
+    "authorizedTrustPolicies": [
+      {
+        "id": "https://city.example/policies/off/3.json",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:trust-policy.json"
+        }
+      }
+    ],
+    "supportedDefinitions": [
+      {
+        "id": "https://defs.example.org/off/schema-conformity/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/schema-conformity-1.0.json"
+        }
+      },
+      {
+        "id": "https://defs.example.org/off/attribute-completeness/1.0",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "@digest:definitions/attribute-completeness-1.0.json"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "evaluationStatus": "completed",
+    "result": "FIT",
+    "errors": {
+      "mustInclude": []
+    },
+    "requirementResults": [
+      {
+        "id": "schema",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://validator.example/reports/2026-0042",
+            "assertion": "conformity",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      },
+      {
+        "id": "height-completeness",
+        "outcome": "PASS",
+        "reasons": {
+          "mustInclude": [
+            "PREDICATE_SATISFIED"
+          ]
+        },
+        "acceptedTrace": [
+          {
+            "report": "https://validator.example/reports/2026-0042",
+            "assertion": "heightCompleteness",
+            "predicate": "PASS"
+          }
+        ],
+        "excludedTrace": []
+      }
+    ]
+  }
+}

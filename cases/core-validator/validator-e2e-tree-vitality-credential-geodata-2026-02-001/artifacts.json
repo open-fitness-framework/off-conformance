@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://geodata.example/off/reports/dop20-harz-2026-02-qa",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "4dd63b35d95e4dc19a77950e9393171fd9f43b977e9da16fd23944f3d1aa09c7"
+      },
+      "path": "reports/geodata-dop20-harz-2026-02-qa.credential.json"
+    }
+  ]
+}

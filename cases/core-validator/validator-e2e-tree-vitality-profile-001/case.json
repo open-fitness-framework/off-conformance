@@ -1,0 +1,32 @@
+{
+  "id": "validator-e2e-tree-vitality-profile-001",
+  "title": "Accepts the fitness profile profile.json of the tree vitality guide as a valid FitnessProfile.",
+  "description": "The guide \"Selecting orthoimagery for tree-vitality training data\" publishes profile.json as an exact-byte FitnessProfile; it follows §4.1 and the rules of its type (§5.1, §5.2), so it is valid.",
+  "class": "core-validator",
+  "specRefs": [
+    {
+      "section": "4.1"
+    },
+    {
+      "section": "5.1"
+    },
+    {
+      "section": "5.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "object": {
+      "id": "https://fhai.example/profiles/tree-vitality-training-harz-west/1.0.0.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bcdb35637e8a93e52b2966cfce17afe6732f8abe4ef12206a390b69134e15858"
+      }
+    },
+    "type": "FitnessProfile"
+  },
+  "expected": {
+    "valid": true
+  }
+}

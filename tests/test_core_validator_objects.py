@@ -18,6 +18,7 @@ from typing import Any
 
 import pytest
 
+from helpers import E2E_MARK
 from off_conformance.jsonio import JsonNumber, parse_json
 from off_conformance.keys import b64url, derive_key
 from off_conformance.strict_json import parse_strict
@@ -1369,7 +1370,11 @@ def test_table_has_121_cases_in_the_groups_of_the_spec() -> None:
 
 def test_core_validator_has_the_164_cases() -> None:
     """AC-1: the 121 ids of this feature and the 43 of PROJ-8, nothing else."""
-    names = sorted(path.name for path in CLASS_DIR.iterdir() if not path.name.startswith("."))
+    names = sorted(
+        path.name
+        for path in CLASS_DIR.iterdir()
+        if not path.name.startswith(".") and E2E_MARK not in path.name
+    )
     expected = sorted([row.ident for row in TABLE.values()] + list(PROJ8_ID.values()))
     assert len(expected) == 164
     assert names == expected

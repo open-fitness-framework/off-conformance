@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/aoi-valid-coverage/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "dff8df45c56a23283fbe12f21c4f769a97b17011416bb185a6a037bdbe8d528f"
+      },
+      "path": "definitions/aoi-valid-coverage-1.0.json"
+    }
+  ]
+}

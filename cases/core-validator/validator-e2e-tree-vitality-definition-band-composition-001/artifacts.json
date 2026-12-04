@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.eo-fitness.example/band-composition/1.0",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "83523dab4dbe397171b6ed7c603d72cadc3a9cb7d3bbbc72cf6e3e22aee09d4e"
+      },
+      "path": "definitions/band-composition-1.0.json"
+    }
+  ]
+}

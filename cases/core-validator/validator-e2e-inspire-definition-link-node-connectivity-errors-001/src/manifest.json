@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.inspire-community.example/link-node-connectivity-errors/1.0",
+      "source": "examples:inspire-road-network/definitions/link-node-connectivity-errors-1.0.json",
+      "output": "definitions/link-node-connectivity-errors-1.0.json"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "48d759b8042727f01c8b1d0b7e96d9ce6e2f67f0726accf7a9426ce4cec32d7a"
+      },
+      "path": "trust-policy.json"
+    }
+  ]
+}

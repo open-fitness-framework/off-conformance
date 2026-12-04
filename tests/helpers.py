@@ -113,11 +113,23 @@ class Suite:
         return self.check(*cases).findings
 
 
+E2E_MARK = "-e2e-"
+"""Part of every id of the PROJ-11 end-to-end cases, which use the vendored specification examples
+(and therefore the specification's own example names, not only ``.example`` hosts)."""
+
+
+def is_e2e(path: Path) -> bool:
+    """Whether ``path`` is (or lies in) a PROJ-11 end-to-end case directory."""
+    return any(E2E_MARK in part for part in path.parts)
+
+
 def copy_sources(source: Path, target: Path) -> None:
-    """Copy ``fixtures/`` and the ``src/`` directory of every case from ``source`` to ``target``."""
+    """Copy ``fixtures/``, the vendored examples (``vendor/``) and the ``src/`` directory of every
+    case from ``source`` to ``target``."""
     target.mkdir(parents=True, exist_ok=True)
-    if (source / "fixtures").is_dir():
-        shutil.copytree(source / "fixtures", target / "fixtures")
+    for name in ("fixtures", "vendor"):
+        if (source / name).is_dir():
+            shutil.copytree(source / name, target / name)
     for src in sorted((source / "cases").glob("*/*/src")):
         shutil.copytree(src, target / src.relative_to(source))
 

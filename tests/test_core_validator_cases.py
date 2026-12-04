@@ -22,11 +22,11 @@ from typing import Any
 
 import pytest
 
-from helpers import copy_sources
+from helpers import copy_sources, is_e2e
 from off_conformance.generator import generate_suite
 from off_conformance.jsonio import JsonNumber, parse_json
 from off_conformance.strict_json import parse_strict
-from runner_support import Adapter, load_summary, run
+from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
 
 REPO = Path(__file__).resolve().parents[1]
 CLASS_DIR = REPO / "cases" / "core-validator"
@@ -514,12 +514,12 @@ def test_all_cases_pass_with_the_fake_adapter(
 ) -> None:
     """AC-8 (and PROJ-14 AC-10): the fake adapter answering exactly the expected results passes
     all 164 validator cases (43 of PROJ-8, 121 of PROJ-14) and every other case."""
-    adapter = Adapter(tmp_path / "adapter")
+    adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
-    assert classes["core-validator"]["passed"] == 164
+    assert classes["core-validator"]["passed"] == 164 + E2E_PASSED["core-validator"]
     for totals in classes.values():
         assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 
@@ -542,7 +542,7 @@ def _strings(value: Json) -> Iterator[str]:
 def test_sources_use_example_names_only() -> None:
     """Every URI host in the validator sources is a reserved .example name (the raw sources are
     read leniently, since they are not valid JSON on purpose)."""
-    for path in sorted(CLASS_DIR.glob("*/src/*.json")):
+    for path in sorted(path for path in CLASS_DIR.glob("*/src/*.json") if not is_e2e(path)):
         text = path.read_bytes().decode("utf-8", errors="replace")
         for host in re.findall(r"https?://([^/#?\s\")]+)", text):
             assert host.endswith(".example") or host in ALLOWED_HOSTS, (path, host)

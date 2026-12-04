@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://defs.example.org/off/schema-conformity/1.0",
+      "source": "examples:appendix-a/definitions/schema-conformity-1.0.json",
+      "output": "definitions/schema-conformity-1.0.json"
+    }
+  ]
+}

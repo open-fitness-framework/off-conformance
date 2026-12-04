@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://fhai.example/profiles/tree-vitality-training-harz-west/1.0.0.json",
+      "source": "examples:tree-vitality-orthoimagery/profile.json",
+      "output": "profile.json"
+    }
+  ]
+}

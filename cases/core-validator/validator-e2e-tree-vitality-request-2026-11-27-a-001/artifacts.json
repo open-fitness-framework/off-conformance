@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://canopy.example/evaluations/2026-11-27-a.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "0d773c6ccc6bbc886f96d0253ea8561d7d26d4f13a634a6d0659bb23a32d96e0"
+      },
+      "path": "requests/2026-11-27-a.json"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "artifacts": [
+    {
+      "id": "https://orbitview.example/off/reports/harz-mosaic-2024-07-v1",
+      "source": "examples:tree-vitality-orthoimagery/reports/orbitview-harz-mosaic-2024-07-v1.credential.json",
+      "output": "reports/orbitview-harz-mosaic-2024-07-v1.credential.json"
+    }
+  ]
+}

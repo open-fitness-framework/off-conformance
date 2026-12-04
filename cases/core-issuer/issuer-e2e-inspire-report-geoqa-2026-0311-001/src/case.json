@@ -1,0 +1,52 @@
+{
+  "id": "issuer-e2e-inspire-report-geoqa-2026-0311-001",
+  "title": "Signs the report body of the INSPIRE road network report 2026-0311 as the example's credential.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\": §6.1 assembles the credential reports/geoqa-2026-0311.credential.json from its report body, id, issuer and validity times, and §8.1 fixes the ES256 header with the kid https://geoqa.example/issuer#2026 of the example's published key.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://geoqa.example/reports/2026-0311",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:report-body.json"
+      }
+    },
+    "id": "https://geoqa.example/reports/2026-0311",
+    "issuer": "https://geoqa.example/issuer",
+    "validFrom": "2026-03-21T09:00:00Z",
+    "validUntil": "2027-03-21T09:00:00Z",
+    "kid": "https://geoqa.example/issuer#2026",
+    "privateKey": {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/inspire-road-network/src/keys/TEST-ONLY-geoqa.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:keys/TEST-ONLY-geoqa.private.jwk.json"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://geoqa.example/issuer#2026"
+    },
+    "payload": {
+      "id": "https://geoqa.example/reports/2026-0311",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:expected-credential.json"
+      }
+    }
+  }
+}

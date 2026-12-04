@@ -27,11 +27,11 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
 from fake_adapter import evaluate
-from helpers import copy_sources
+from helpers import copy_sources, is_e2e
 from off_conformance.compare import compare_evaluator
 from off_conformance.generator import generate_suite
 from off_conformance.selection import Case
-from runner_support import Adapter, load_summary, run
+from runner_support import E2E_PASSED, full_support_adapter, load_summary, run
 from test_core_evaluator_cases import ID as PROJ6_IDS
 
 REPO = Path(__file__).resolve().parents[1]
@@ -335,7 +335,11 @@ def _jws(row: str, name: str) -> list[str]:
 def test_class_directory_holds_the_proj6_and_proj10_cases() -> None:
     """AC-1: the 42 ids in addition to the 29 PROJ-6 cases, nothing else."""
     assert len(CASES) == len(set(CASES.values())) == 42
-    names = {path.name for path in CLASS_DIR.iterdir() if not path.name.startswith(".")}
+    names = {
+        path.name
+        for path in CLASS_DIR.iterdir()
+        if not path.name.startswith(".") and not is_e2e(path)
+    }
     assert names == set(CASES.values()) | set(PROJ6_IDS.values())
     assert len(names) == 71
 
@@ -817,7 +821,7 @@ def test_fake_adapter_passes_all_evaluator_cases(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """AC-11: 67 active evaluator cases pass, three are reported disputed, D5 withdrawn."""
-    adapter = Adapter(tmp_path / "adapter")
+    adapter = full_support_adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
     outcome = run(
         capsys,
@@ -832,7 +836,7 @@ def test_fake_adapter_passes_all_evaluator_cases(
     assert outcome.code == 0, outcome.out + outcome.err
     summary = load_summary(report_dir)
     totals = summary["classes"]["core-evaluator"]
-    assert totals["passed"] == 67
+    assert totals["passed"] == 67 + E2E_PASSED["core-evaluator"]  # with PROJ-11
     assert totals["disputedPassed"] == 3
     assert totals["withdrawn"] == 1
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0

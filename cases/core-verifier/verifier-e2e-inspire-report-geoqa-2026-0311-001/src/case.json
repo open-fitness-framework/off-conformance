@@ -1,0 +1,35 @@
+{
+  "id": "verifier-e2e-inspire-report-geoqa-2026-0311-001",
+  "title": "Accepts the INSPIRE road network report 2026-0311 with the example's trust policy.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\": the report reports/geoqa-2026-0311.jwt is the ES256 JWS of reports/geoqa-2026-0311.credential.json signed with the example's published key https://geoqa.example/issuer#2026, which the example's trust policy lists for https://geoqa.example/issuer, so it is accepted (§8.1, §8.2).",
+  "class": "core-verifier",
+  "specRefs": [
+    {
+      "section": "8.1"
+    },
+    {
+      "section": "8.2"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "report": {
+      "id": "https://geoqa.example/reports/2026-0311.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/geoqa-2026-0311.jwt"
+      }
+    },
+    "trustPolicy": {
+      "id": "https://inspire-coordination.example/policies/geoportal-listing/2.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:trust-policy.json"
+      }
+    }
+  },
+  "expected": {
+    "accepted": true
+  }
+}

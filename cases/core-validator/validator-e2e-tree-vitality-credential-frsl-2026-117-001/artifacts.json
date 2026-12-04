@@ -1,0 +1,12 @@
+{
+  "artifacts": [
+    {
+      "id": "https://frsl.example/reports/2026-117",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "629fad075795b1fe7039e654c340c9b6bc55cce2625fa22b232495cae6180a47"
+      },
+      "path": "reports/frsl-2026-117.credential.json"
+    }
+  ]
+}

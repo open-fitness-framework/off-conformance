@@ -1,0 +1,52 @@
+{
+  "id": "issuer-e2e-inspire-report-netqa-2026-03-001",
+  "title": "Signs the report body of the INSPIRE road network report geobasis-tn-ro-2026-03 as the example's credential.",
+  "description": "The guide \"Checking INSPIRE conformity of a road network\": §6.1 assembles the credential reports/netqa-geobasis-tn-ro-2026-03.credential.json from its report body, id, issuer and validity times, and §8.1 fixes the ES256 header with the kid https://netqa.example/issuer#bot-1 of the example's published key.",
+  "class": "core-issuer",
+  "specRefs": [
+    {
+      "section": "6.1"
+    },
+    {
+      "section": "8.1"
+    }
+  ],
+  "extensions": [],
+  "status": "active",
+  "inputs": {
+    "reportBody": {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "24d725bafe12cbc117aca6c48cab7195bce129a5f98481465d071ff40db9045c"
+      }
+    },
+    "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+    "issuer": "https://netqa.example/issuer",
+    "validFrom": "2026-03-18T02:12:00Z",
+    "validUntil": "2027-03-18T02:12:00Z",
+    "kid": "https://netqa.example/issuer#bot-1",
+    "privateKey": {
+      "id": "https://github.com/open-fitness-framework/off-specification/blob/6caf96d/spec/0.3/examples/inspire-road-network/src/keys/TEST-ONLY-netqa.private.jwk.json",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "eba2237497027cba00a6f4375b372303dd467c840216508c2ea7fa13085d6ddf"
+      }
+    }
+  },
+  "expected": {
+    "protectedHeader": {
+      "alg": "ES256",
+      "typ": "vc+jwt",
+      "cty": "vc",
+      "kid": "https://netqa.example/issuer#bot-1"
+    },
+    "payload": {
+      "id": "https://netqa.example/reports/geobasis-tn-ro-2026-03",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "bb85e3ea40b0c7ec6bc8bf7200c665adbfa2fa9ccfe82ffcb356dbd7975a396f"
+      }
+    }
+  }
+}

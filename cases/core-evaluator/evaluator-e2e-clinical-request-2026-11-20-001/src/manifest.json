@@ -1,0 +1,54 @@
+{
+  "artifacts": [
+    {
+      "id": "https://aurelia-pharma.example/data-management/reports/aur-301-lock.jwt",
+      "source": "examples:clinical-trial-submission/reports/data-management-aur-301-lock.jwt",
+      "output": "reports/data-management-aur-301-lock.jwt"
+    },
+    {
+      "id": "https://aurelia-pharma.example/policies/regulatory-submission/4.json",
+      "source": "examples:clinical-trial-submission/trust-policy.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/profiles/fda-sdtm-submission-readiness/1.0.0.json",
+      "source": "examples:clinical-trial-submission/profile.json",
+      "output": "profile.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-13.json",
+      "source": "examples:clinical-trial-submission/requests/aur-301-2026-11-13.json",
+      "output": "requests/aur-301-2026-11-13.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-20.json",
+      "source": "examples:clinical-trial-submission/requests/aur-301-2026-11-20.json",
+      "output": "requests/aur-301-2026-11-20.json"
+    },
+    {
+      "id": "https://clinaudit.example/reports/aur-301-2026-11.jwt",
+      "source": "examples:clinical-trial-submission/reports/clinaudit-aur-301-2026-11.jwt",
+      "output": "reports/clinaudit-aur-301-2026-11.jwt"
+    },
+    {
+      "id": "https://conformiq.example/reports/2026-11-0917.jwt",
+      "source": "examples:clinical-trial-submission/reports/conformiq-2026-11-0917.jwt",
+      "output": "reports/conformiq-2026-11-0917.jwt"
+    },
+    {
+      "id": "https://conformiq.example/reports/2026-11-1288.jwt",
+      "source": "examples:clinical-trial-submission/reports/conformiq-2026-11-1288.jwt",
+      "output": "reports/conformiq-2026-11-1288.jwt"
+    },
+    {
+      "id": "https://corecheck.example/reports/aur-301-2026-11-10.jwt",
+      "source": "examples:clinical-trial-submission/reports/corecheck-aur-301-2026-11-10.jwt",
+      "output": "reports/corecheck-aur-301-2026-11-10.jwt"
+    },
+    {
+      "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+      "source": "examples:clinical-trial-submission/definitions/source-data-error-rate-1.0.json",
+      "output": "definitions/source-data-error-rate-1.0.json"
+    }
+  ]
+}
