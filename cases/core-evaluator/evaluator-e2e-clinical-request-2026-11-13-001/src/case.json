@@ -18,6 +18,10 @@
       "row": "Core: unsupported extension in profile or policy"
     }
   ],
+  "statements": [
+    "11-3",
+    "15.1-23"
+  ],
   "extensions": [],
   "status": "active",
   "inputs": {

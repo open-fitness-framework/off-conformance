@@ -20,9 +20,16 @@ from off_conformance.case_rules import CASE_FILE, CaseDir, LoadedCase, check_cas
 from off_conformance.examples import EXAMPLES_DIR, VENDOR_DIR, is_published_key
 from off_conformance.findings import Finding, pointer, quote, sorted_findings
 from off_conformance.generator import CaseBuild, Kind, build_case, stale_files
+from off_conformance.inventory import (
+    INVENTORY,
+    case_statement_findings,
+    inventory_findings,
+    named_statements,
+)
 from off_conformance.layout import CLASSES, UnknownCaseError, find_cases, select_cases
 from off_conformance.manifest import is_key_path, is_signed_path
 from off_conformance.placeholders import is_private_key_placeholder
+from off_conformance.spec_text import SPEC_TEXT
 
 __all__ = ["CLASSES", "CheckResult", "UnknownCaseError", "check_format", "check_suite"]
 
@@ -95,6 +102,36 @@ def _suite_findings(loaded: LoadedCase, every: Sequence[LoadedCase]) -> Iterator
             )
 
 
+def _statement_findings(
+    suite: Path, every: Sequence[LoadedCase], chosen: set[str], selected: bool
+) -> list[Finding]:
+    """The inventory rules and the ``statements`` rules of the chosen cases (PROJ-12 AC-3 to
+    AC-7). They apply when the suite has an inventory, a vendored spec text or a case with
+    ``statements``; findings about the inventory itself are reported only for the whole suite."""
+    applies = (
+        suite.joinpath(*INVENTORY).exists()
+        or suite.joinpath(*SPEC_TEXT).exists()
+        or any(item.member("statements") is not None for item in every)
+    )
+    if not applies:
+        return []
+    named = named_statements([item.document for item in every])
+    inventory, findings = inventory_findings(suite, named)
+    reported = [] if selected else findings
+    if inventory is None:
+        return reported
+    for item in every:
+        if item.case.name not in chosen or item.document is None:
+            continue
+        case = item.case
+
+        def finding(at: str, rule: str, message: str, case: CaseDir = case) -> Finding:
+            return case.finding(CASE_FILE, at, rule, message)
+
+        reported.extend(case_statement_findings(item.document, inventory, finding))
+    return reported
+
+
 def check_format(suite: Path, selected: Sequence[str] = ()) -> CheckResult:
     """Apply the PROJ-3 rules to the case directories of ``suite`` as they are on disk.
 
@@ -109,6 +146,7 @@ def check_format(suite: Path, selected: Sequence[str] = ()) -> CheckResult:
     for item in checked:
         findings.extend(check_case(item))
         findings.extend(_suite_findings(item, loaded))
+    findings.extend(_statement_findings(suite, loaded, chosen, bool(selected)))
     counts = dict.fromkeys(CLASSES, 0)
     for item in checked:
         counts[item.case.class_dir] += 1
@@ -298,6 +336,7 @@ def check_suite(suite: Path, selected: Sequence[str] = ()) -> CheckResult:
             findings.extend(_compare(build))
             findings.extend(check_case(item))
             findings.extend(_suite_findings(item, every))
+        findings.extend(_statement_findings(suite, every, chosen, bool(selected)))
     findings.extend(_guard(suite, reported, fixtures=not selected))
     counts = dict.fromkeys(CLASSES, 0)
     for build in reported:

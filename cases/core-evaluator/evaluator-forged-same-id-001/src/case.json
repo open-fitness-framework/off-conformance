@@ -17,6 +17,11 @@
       "section": "11"
     }
   ],
+  "statements": [
+    "8.2-2",
+    "10.2-3",
+    "11-3"
+  ],
   "extensions": [],
   "status": "active",
   "inputs": {

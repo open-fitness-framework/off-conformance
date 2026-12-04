@@ -1,0 +1,1284 @@
+{
+  "specCommit": "8c3a7b8ca497ec5735e658ee5a4fca634bc27d3b",
+  "statements": [
+    {
+      "id": "2-1",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The uppercase terms **MUST**, **MUST NOT**, **REQUIRED**, **SHOULD**, **SHOULD NOT**, and **MAY** have the meanings defined by IETF BCP 14 \\[[1](#ref-1)\\] when used as normative requirements.",
+      "justification": {
+        "category": "editorial",
+        "reason": "The sentence defines the keywords of the document itself and states no behaviour of an implementation."
+      }
+    },
+    {
+      "id": "2-2",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "An Optional extension is not required for core conformance; its MUST and SHOULD statements apply only when that extension is declared and supported.",
+      "justification": {
+        "category": "editorial",
+        "reason": "The sentence scopes the statements of the optional extensions within the document and states no behaviour of its own."
+      }
+    },
+    {
+      "id": "2-3",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "An implementation MUST state its roles and supported extensions.",
+      "justification": {
+        "category": "editorial",
+        "reason": "Stating roles and supported extensions is part of a conformance claim, which the suite does not certify."
+      }
+    },
+    {
+      "id": "2-4",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "A core evaluator MUST implement both test and measurement record forms, all core comparisons and the conservative conflict rule."
+    },
+    {
+      "id": "2-5",
+      "section": "2",
+      "level": "MAY",
+      "class": "core",
+      "text": "An agent MAY discover assets, choose a profile, request additional assessments, and act on a decision.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "What an agent outside the evaluator role discovers, requests or does with a decision is not visible through the adapter protocol."
+      }
+    },
+    {
+      "id": "2-6",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "If it claims to implement the evaluator role, its decision MUST follow the deterministic rules here.",
+      "justification": {
+        "category": "editorial",
+        "reason": "The sentence ties a conformance claim of the evaluator role to the deterministic rules, which are inventoried and tested one by one."
+      }
+    },
+    {
+      "id": "2-7",
+      "section": "2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Natural-language inference MUST NOT substitute for a missing assertion, alter a threshold, or make an unsupported semantic equivalence appear established.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "Whether natural-language inference runs inside an implementation is not visible; its effects are tested through the matching and threshold rules."
+      }
+    },
+    {
+      "id": "2.1-1",
+      "section": "2.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "An extension MUST NOT be enabled implicitly."
+    },
+    {
+      "id": "2.2-1",
+      "section": "2.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "A profile, report body or trust policy using extension-dependent semantics MUST list the applicable URI in a `requiredExtensions` array."
+    },
+    {
+      "id": "2.2-2",
+      "section": "2.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The evaluation request MUST declare the union of the extensions needed by its profile and trust policy."
+    },
+    {
+      "id": "3-1",
+      "section": "3",
+      "level": "MUST",
+      "class": "core",
+      "text": "The evaluator MUST separately determine whether the responsible issuer and method are acceptable."
+    },
+    {
+      "id": "3-2",
+      "section": "3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A portable OFF decision MUST retain these bindings and MUST NOT consist only of a FIT label."
+    },
+    {
+      "id": "4.1-1",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Duplicate member names, non-finite numbers, invalid Unicode and malformed values MUST be rejected."
+    },
+    {
+      "id": "4.1-2",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "`requiredExtensions` is optional; it is omitted when no extensions are needed and, when present, MUST be a nonempty array without duplicate entries."
+    },
+    {
+      "id": "4.1-3",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Undeclared semantics MUST NOT affect evaluation."
+    },
+    {
+      "id": "4.1-4",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Objects defined by this specification MUST NOT contain members other than those specified for them."
+    },
+    {
+      "id": "4.1-5",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "The report credential payload MUST NOT contain members other than those listed in [Section 6.1](#61-credential-structure)."
+    },
+    {
+      "id": "4.1-6",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "All identifier fields described as URIs MUST contain absolute URIs."
+    },
+    {
+      "id": "4.1-7",
+      "section": "4.1",
+      "level": "MAY",
+      "class": "core",
+      "text": "In this document, an absolute URI is an RFC 3986 `URI`, that is, a reference with a scheme; it MAY contain a fragment, and relative references are not allowed."
+    },
+    {
+      "id": "4.1-8",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "HTTPS is REQUIRED for report identifiers, issuer identifiers, key identifiers, evidence retrieval links, and status-list credential links in the baseline binding."
+    },
+    {
+      "id": "4.1-9",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core processing MUST NOT apply case folding, percent-decoding equivalence, trailing-slash normalization, or inferred URL redirects to establish identity."
+    },
+    {
+      "id": "4.1-10",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Parameter and assertion-details objects MUST contain only JSON values; any JSON numbers within them MUST be integers in the inclusive range from -9007199254740991 to 9007199254740991, written in integer notation: they MUST match `-?(0|[1-9][0-9]*)` and MUST NOT be `-0`."
+    },
+    {
+      "id": "4.1-11",
+      "section": "4.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Fractional or larger quantities MUST use definition-specified string representations."
+    },
+    {
+      "id": "4.2-1",
+      "section": "4.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Despite its name, an `iri` value is an absolute URI as defined in [Section 4.1](#41-json-representation), not an RFC 3987 IRI: it contains only ASCII characters, and non-ASCII characters MUST be percent-encoded (or, in host names, IDNA-encoded) before publication."
+    },
+    {
+      "id": "4.2-2",
+      "section": "4.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Comparisons MUST use exact decimal or integer arithmetic, with no binary floating-point tolerance and no display rounding."
+    },
+    {
+      "id": "4.2-3",
+      "section": "4.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Types and units MUST match; the core does not perform unit conversion or integer-to-decimal coercion."
+    },
+    {
+      "id": "4.2-4",
+      "section": "4.2",
+      "level": "SHOULD",
+      "class": "core",
+      "text": "Unit URIs SHOULD be taken from the QUDT unit vocabulary \\[[18](#ref-18)\\], for example `http://qudt.org/vocab/unit/M` for metres, `http://qudt.org/vocab/unit/YR` for years, `http://qudt.org/vocab/unit/NUM` for counts and `http://qudt.org/vocab/unit/UNITLESS` for ratios.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Which unit vocabulary a definition or profile uses is the publisher's choice, and any absolute unit URI stays valid."
+      }
+    },
+    {
+      "id": "4.2-5",
+      "section": "4.2",
+      "level": "MAY",
+      "class": "core",
+      "text": "Other absolute unit URIs MAY be used when QUDT has no suitable unit.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Which unit URI a definition uses when QUDT has no suitable unit is the publisher's choice and gives a validator nothing to check."
+      }
+    },
+    {
+      "id": "4.2-6",
+      "section": "4.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "All timestamps MUST use valid UTC calendar timestamps in the form `YYYY-MM-DDTHH:MM:SSZ`, with seconds 00 through 59 and no fractional seconds."
+    },
+    {
+      "id": "4.2-7",
+      "section": "4.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Missing, invalid, future, or inconsistent required times MUST be handled as specified in [Section 10](#10-deterministic-evaluation-procedure)."
+    },
+    {
+      "id": "4.3-1",
+      "section": "4.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "The digest MUST cover the complete referenced content bytes after transport content decoding and before text decoding, newline changes, or JSON reformatting."
+    },
+    {
+      "id": "4.3-2",
+      "section": "4.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A consumer MUST verify the digest before relying on retrieved artifact content."
+    },
+    {
+      "id": "4.3-3",
+      "section": "4.3",
+      "level": "MAY",
+      "class": "core",
+      "text": "A resolver MAY retrieve matching content from a local cache or authenticated package registry instead of the public URI.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "Where a resolver obtains matching bytes is not visible to the adapter protocol, which supplies every artifact in the case."
+      }
+    },
+    {
+      "id": "4.4-1",
+      "section": "4.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "Conformity of one distribution MUST NOT be generalized to another representation solely because both share an `assetId`."
+    },
+    {
+      "id": "4.4-2",
+      "section": "4.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "The manifest MUST unambiguously enumerate or otherwise bind the constituent content and state, using immutable references and integrity information.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "How a manifest binds its content is defined by the assessment method and is not visible in the signed report."
+      }
+    },
+    {
+      "id": "4.4-3",
+      "section": "4.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "Database extracts, large raster collections, tiled datasets, and streaming windows can use this mechanism; a continuously changing service MUST identify a fixed assessed snapshot or interval.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Fixing an assessed snapshot of a changing service happens in the assessment, before the report is signed."
+      }
+    },
+    {
+      "id": "4.4-4",
+      "section": "4.4",
+      "level": "MAY",
+      "class": "core",
+      "text": "An evaluator MAY operate without downloading the underlying data when the trust policy permits reliance on reports.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "Whether an evaluator downloads the underlying data is not visible through the adapter protocol."
+      }
+    },
+    {
+      "id": "4.4-5",
+      "section": "4.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "The consuming application MUST ensure that the data it subsequently uses match the evaluated binding, either by checking content or manifest integrity or through an accepted immutable delivery mechanism.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "What a consuming application does with data after the decision is outside every adapter command."
+      }
+    },
+    {
+      "id": "4.5-1",
+      "section": "4.5",
+      "level": "MUST",
+      "class": "core",
+      "text": "Report bodies and evaluation requests MUST state `scope`; report bodies MUST also state `coverage`."
+    },
+    {
+      "id": "4.5.1-1",
+      "section": "4.5.1",
+      "level": "MUST",
+      "class": "E1",
+      "text": "The evaluator MUST support the selector format; a record whose selector format it does not support is excluded with SCOPE_MISMATCH."
+    },
+    {
+      "id": "5.1-1",
+      "section": "5.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "The profile MUST identify its purpose explicitly."
+    },
+    {
+      "id": "5.1-2",
+      "section": "5.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "The request `purpose` MUST equal the profile's `purpose.id`."
+    },
+    {
+      "id": "5.1-3",
+      "section": "5.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Profile versions MUST be immutable once published.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Immutability of a published profile version is a publication lifecycle rule that one evaluation cannot observe."
+      }
+    },
+    {
+      "id": "5.1-4",
+      "section": "5.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Authors MAY compose profiles with external authoring tools, but the evaluated profile MUST be a self-contained, flattened object with explicit requirements."
+    },
+    {
+      "id": "5.2-1",
+      "section": "5.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The generic evaluator MUST support `eq`, `ne`, `lt`, `lte`, `gt`, and `gte` with the type restrictions in [Section 4.2](#42-values-and-timestamps)."
+    },
+    {
+      "id": "5.2-2",
+      "section": "5.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "When a definition is supported, an expected value whose type or unit is incompatible with that definition also makes the profile invalid and MUST produce an evaluation error."
+    },
+    {
+      "id": "5.3-1",
+      "section": "5.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "The same admission criteria MUST apply to favorable and unfavorable values."
+    },
+    {
+      "id": "5.3-2",
+      "section": "5.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A profile or implementation MUST NOT discard a negative report simply because a positive report has already been found."
+    },
+    {
+      "id": "5.3.1-1",
+      "section": "5.3.1",
+      "level": "MUST",
+      "class": "E2",
+      "text": "If either the profile or the trust policy requires `evidenceAccess` `retrievable`, each candidate record MUST reference at least one evidence item, and every referenced item MUST be retrieved and digest-verified."
+    },
+    {
+      "id": "5.4.1-1",
+      "section": "5.4.1",
+      "level": "MUST",
+      "class": "E3",
+      "text": "Every requirement MUST be referenced exactly once, either in `acceptance` or in `advisory`."
+    },
+    {
+      "id": "5.4.1-2",
+      "section": "5.4.1",
+      "level": "MUST",
+      "class": "E3",
+      "text": "If `acceptance` is omitted, it is the `allOf` of all requirements not listed in `advisory`, and at least one such requirement MUST exist."
+    },
+    {
+      "id": "6.1-1",
+      "section": "6.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Unique HTTPS report identifier; MUST NOT contain a fragment."
+    },
+    {
+      "id": "6.1-2",
+      "section": "6.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Optional exclusive end of validity; when present, MUST be later than `validFrom`."
+    },
+    {
+      "id": "6.2-1",
+      "section": "6.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Automatic and semi-automatic assessments MUST name at least one tool and version."
+    },
+    {
+      "id": "6.2-2",
+      "section": "6.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The method and definition parameters MUST capture settings essential to interpretation; `configuration` records the concrete settings for provenance but does not replace them.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Whether a method and its parameters capture every essential setting is a property of the assessment, not of the signed output."
+      }
+    },
+    {
+      "id": "6.2-3",
+      "section": "6.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "In a report body, `startedAt` (when present) MUST NOT exceed `endedAt`, and `endedAt` MUST NOT exceed `issuedAt`; a body that violates this order is invalid ([Section 4.1](#41-json-representation))."
+    },
+    {
+      "id": "6.2-4",
+      "section": "6.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "For admission, `issuedAt` MUST NOT exceed `evaluatedAt`."
+    },
+    {
+      "id": "6.3-1",
+      "section": "6.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "Every evidence reference MUST resolve within its report."
+    },
+    {
+      "id": "6.3-2",
+      "section": "6.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "Completed measurements MUST satisfy the metric’s type, unit, range, parameters and required details."
+    },
+    {
+      "id": "6.3-3",
+      "section": "6.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "Test outcomes MUST satisfy their criterion’s semantics."
+    },
+    {
+      "id": "6.3-4",
+      "section": "6.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "Any limitation that changes whether the assertion applies MUST also be represented by the binding, scope, coverage, parameters, status, or a defined machine-readable field.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Whether a free-text limitation also has a machine-readable form depends on how the issuer assessed the asset."
+      }
+    },
+    {
+      "id": "6.3-5",
+      "section": "6.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A producer MUST NOT hide a material qualification only in prose while presenting a stronger machine assertion.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Whether prose hides a material qualification can only be judged with knowledge of the issuer's assessment."
+      }
+    },
+    {
+      "id": "6.3.1-1",
+      "section": "6.3.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Distinct parameterizations MUST NOT be collapsed into one unqualified criterion or metric.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "The semantic export of records is not part of the adapter protocol, so its criteria and metrics cannot be observed."
+      }
+    },
+    {
+      "id": "6.3.1-2",
+      "section": "6.3.1",
+      "level": "MUST",
+      "class": "E1",
+      "text": "Extension [E1](#451-extension-e1-selection-scopes-and-sampled-coverage) selections require a distinct scoped-subject URI bound to snapshot and selector digest; subset results MUST NOT be attributed to the whole snapshot.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "The semantic export of selection scopes is not part of the adapter protocol, so its subjects cannot be observed."
+      }
+    },
+    {
+      "id": "6.3.1-3",
+      "section": "6.3.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Failed attempts MUST NOT become zero-valued or failed DQV measurements."
+    },
+    {
+      "id": "6.4-1",
+      "section": "6.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "The `resource` digest MUST identify the intended artifact bytes.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Whether a digest identifies the intended artifact bytes is known only to the issuer who chose the artifact."
+      }
+    },
+    {
+      "id": "6.4-2",
+      "section": "6.4",
+      "level": "SHOULD",
+      "class": "core",
+      "text": "URL credentials and expiring bearer tokens SHOULD NOT be embedded in reports; an authorized retrieval layer can provide access separately.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Embedding credentials or tokens in an href is the issuer's publication choice, and a SHOULD NOT gives a validator nothing to reject."
+      }
+    },
+    {
+      "id": "7.1-1",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Semantically relevant dependencies MUST be immutable.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Whether the dependencies of a definition are immutable is a property of their publication that the definition document cannot show."
+      }
+    },
+    {
+      "id": "7.1-2",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "JSON Schema (draft 2020-12) object that `parameters` MUST satisfy."
+    },
+    {
+      "id": "7.1-3",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Unit URI that every value MUST carry."
+    },
+    {
+      "id": "7.1-4",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "It MUST NOT infer that two definitions, schemas, purposes, methods, or units are equivalent from similar names."
+    },
+    {
+      "id": "7.1-5",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Implementations MUST declare which definitions they understand."
+    },
+    {
+      "id": "7.1-6",
+      "section": "7.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Domain plug-ins can implement further definitions, but downloading a definition MUST NOT execute code supplied by that resource.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "Whether downloading a definition executes code is not visible, because the adapter protocol supplies every definition as a file."
+      }
+    },
+    {
+      "id": "7.2-1",
+      "section": "7.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The procedure MUST define how warnings, unsupported features, references, and validator failures affect the assertion.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "How warnings and validator failures affect a schema-conformity assertion is defined by each domain procedure."
+      }
+    },
+    {
+      "id": "7.2-2",
+      "section": "7.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "An adapter for SHACL, JSON Schema, or another validation system MUST preserve that system's declared result semantics.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Preserving the result semantics of a validation system is a property of a particular domain adapter, beyond the generic checks."
+      }
+    },
+    {
+      "id": "7.2-3",
+      "section": "7.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "For example, the SHACL specification distinguishes validation failure from ordinary validation results; an execution failure MUST NOT be rewritten as demonstrated data nonconformity.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "How an execution failure of a validation system is recorded is decided by the domain adapter that produces the record."
+      }
+    },
+    {
+      "id": "7.3-1",
+      "section": "7.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A definition MUST identify the denominator, numerator, duplicate handling, excluded records, and behavior when the denominator is zero.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "What a completeness definition identifies is the content of that definition, which the generic checks do not interpret."
+      }
+    },
+    {
+      "id": "7.3-2",
+      "section": "7.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "An implementation declaring support for this definition MUST check consistency of value and counts."
+    },
+    {
+      "id": "7.3-3",
+      "section": "7.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A profile MUST NOT silently substitute one of these definitions for another.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Which completeness definition a profile author picks is a domain decision that the generic exact matching cannot judge."
+      }
+    },
+    {
+      "id": "7.4-1",
+      "section": "7.4",
+      "level": "MUST",
+      "class": "core",
+      "text": "Accuracy, precision, resolution, and uncertainty MUST be distinguished by their definitions.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "How accuracy, precision, resolution and uncertainty are distinguished is the content of domain definitions."
+      }
+    },
+    {
+      "id": "7.5-1",
+      "section": "7.5",
+      "level": "MUST",
+      "class": "core",
+      "text": "It MUST NOT automatically satisfy a schema, completeness, or accuracy requirement.",
+      "justification": {
+        "category": "definition-semantics",
+        "reason": "Which requirements a successful-use record may satisfy follows from the domain definitions, which the generic matching keeps apart anyway."
+      }
+    },
+    {
+      "id": "8.1-1",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Report issuers and evaluators MUST support VC Data Model 2.0 with direct JWS Compact Serialization under Securing Verifiable Credentials using JOSE and COSE."
+    },
+    {
+      "id": "8.1-2",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "It MUST NOT be placed inside a legacy `vc` wrapper claim."
+    },
+    {
+      "id": "8.1-3",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Issuers and verifiers MUST use the JOSE encoding, not an ASN.1 DER signature."
+    },
+    {
+      "id": "8.1-4",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "The verifier MUST verify the original protected-header and payload bytes."
+    },
+    {
+      "id": "8.1-5",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "It MUST NOT reformat or canonicalize the JSON before signature verification."
+    },
+    {
+      "id": "8.1-6",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "It MUST reject `alg` `none`, HMAC algorithms, other unnegotiated algorithms, unknown header members, malformed encodings, invalid key types, duplicate JSON members, and payloads outside the fixed OFF credential shape."
+    },
+    {
+      "id": "8.1-7",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "An implementation MUST use an application-selected algorithm allowlist and a key authenticated for the issuer."
+    },
+    {
+      "id": "8.1-8",
+      "section": "8.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "A key delivered by the report or an arbitrary token URL MUST NOT become trusted merely because it verifies the signature."
+    },
+    {
+      "id": "8.2-1",
+      "section": "8.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The application MUST authorize the pinned policy independently of report content."
+    },
+    {
+      "id": "8.2-2",
+      "section": "8.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "To authenticate a report, the evaluator MUST match the credential `issuer` to an entry's `issuer`, the JWS `kid` and `alg` to one of its keys' `id` and `algorithm`, and verify the signature with that key."
+    },
+    {
+      "id": "8.2-3",
+      "section": "8.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "Identifiers representing organizations under common control MUST NOT be described as independent merely because their strings differ; independence assessment is outside the baseline's one-observation admission model.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "How identifiers are described as independent is explanatory text that no adapter result carries."
+      }
+    },
+    {
+      "id": "8.2-4",
+      "section": "8.2",
+      "level": "SHOULD",
+      "class": "core",
+      "text": "Profiles and policies SHOULD be distributed through authenticated channels or signed publication mechanisms.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "The channel through which profiles and policies are distributed is outside the evaluation and the adapter protocol."
+      }
+    },
+    {
+      "id": "8.3-1",
+      "section": "8.3",
+      "level": "MUST",
+      "class": "E4",
+      "text": "Under E4 the status-list issuer MUST be the report issuer."
+    },
+    {
+      "id": "8.3-2",
+      "section": "8.3",
+      "level": "MUST",
+      "class": "E4",
+      "text": "The status list contains `validFrom` as its publication time and a later `validUntil`, and MUST be valid at `evaluatedAt`."
+    },
+    {
+      "id": "8.3-3",
+      "section": "8.3",
+      "level": "MUST",
+      "class": "E4",
+      "text": "The observation time is when the evaluator retrieved the list; it MUST NOT be later than `evaluatedAt`."
+    },
+    {
+      "id": "8.3-4",
+      "section": "8.3",
+      "level": "MUST",
+      "class": "E4",
+      "text": "Both `evaluatedAt` minus `validFrom` and `evaluatedAt` minus the observation time MUST NOT exceed `maxStatusAgeSeconds`."
+    },
+    {
+      "id": "9-1",
+      "section": "9",
+      "level": "MUST",
+      "class": "core",
+      "text": "Purpose URI; MUST equal the profile's `purpose.id`."
+    },
+    {
+      "id": "9-2",
+      "section": "9",
+      "level": "MUST",
+      "class": "core",
+      "text": "Entries with the same `id` MUST have the same digest."
+    },
+    {
+      "id": "9.1-1",
+      "section": "9.1",
+      "level": "MUST",
+      "class": "E5",
+      "text": "Time of retrieval; MUST NOT be later than `evaluatedAt`."
+    },
+    {
+      "id": "9.1-2",
+      "section": "9.1",
+      "level": "MUST",
+      "class": "E5",
+      "text": "A replaying evaluator MUST use only the pinned request inputs and `verificationResources`, MUST NOT perform network retrieval, and MUST treat each `observedAt` as the observation time."
+    },
+    {
+      "id": "10.1-1",
+      "section": "10.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Report order MUST NOT affect the result; identical reports do not count as additional evidence."
+    },
+    {
+      "id": "10.2-1",
+      "section": "10.2",
+      "level": "MAY",
+      "class": "core",
+      "text": "After successful authentication, equivalent payloads with the same issuer and report `id` MAY be deduplicated using JCS equality."
+    },
+    {
+      "id": "10.2-2",
+      "section": "10.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "If the same issuer and report `id` identify different authenticated payloads, the evaluator MUST quarantine both variants with REPORT_ID_EQUIVOCATION."
+    },
+    {
+      "id": "10.2-3",
+      "section": "10.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "A forged or invalidly signed variant MUST NOT poison an otherwise valid report."
+    },
+    {
+      "id": "10.2-4",
+      "section": "10.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "A new correction MUST use a new report `id`.",
+      "justification": {
+        "category": "issuer-process",
+        "reason": "Choosing a new report id for a correction is the issuer's step when it publishes the correction."
+      }
+    },
+    {
+      "id": "10.2-5",
+      "section": "10.2",
+      "level": "MAY",
+      "class": "core",
+      "text": "It MAY name the earlier report in `corrects`, which helps people connect the two."
+    },
+    {
+      "id": "10.2-6",
+      "section": "10.2",
+      "level": "MUST",
+      "class": "core",
+      "text": "The link is informative: an evaluator MUST NOT exclude, rank or otherwise treat either report differently because of it."
+    },
+    {
+      "id": "10.3-1",
+      "section": "10.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "A record whose `definition` equals the requirement's but whose `parameters` differ MUST be listed in that requirement's `excludedTrace` with reason PARAMETERS_MISMATCH, unless the record exactly matches another requirement of the same profile."
+    },
+    {
+      "id": "10.3-2",
+      "section": "10.3",
+      "level": "MUST",
+      "class": "core",
+      "text": "Admission MUST consider all relevant reports, including negative ones."
+    },
+    {
+      "id": "10.5-1",
+      "section": "10.5",
+      "level": "MUST",
+      "class": "E3",
+      "text": "All evaluated requirement outcomes, including conflicts, remain visible; an extension MUST NOT hide evidence that did not determine the result."
+    },
+    {
+      "id": "11-1",
+      "section": "11",
+      "level": "MUST",
+      "class": "core",
+      "text": "Time of the decision; MUST NOT precede `evaluatedAt`."
+    },
+    {
+      "id": "11-2",
+      "section": "11",
+      "level": "MUST",
+      "class": "core",
+      "text": "Every input report MUST be accounted for as accepted, excluded, duplicate, or irrelevant in the retained evaluation record.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "The retained evaluation record has no place in the FitnessDecision, so the adapter protocol cannot observe the accounting of input reports."
+      }
+    },
+    {
+      "id": "11-3",
+      "section": "11",
+      "level": "MUST",
+      "class": "core",
+      "text": "The core codes in the table below are a closed list: a core implementation MUST use the listed code for the situation it describes, in the `reasons` of requirement results and trace entries and in the `code` of `errors`."
+    },
+    {
+      "id": "11-4",
+      "section": "11",
+      "level": "MUST",
+      "class": "core",
+      "text": "UNSPECIFIED MAY be used only when no listed code describes the situation; it MUST NOT replace a listed code."
+    },
+    {
+      "id": "11-5",
+      "section": "11",
+      "level": "MAY",
+      "class": "core",
+      "text": "An implementation MAY report implementation-specific codes, prefixed `X_`, in addition to a listed code but never instead of it."
+    },
+    {
+      "id": "11-6",
+      "section": "11",
+      "level": "MAY",
+      "class": "core",
+      "text": "E-prefixed rows apply only to the named extensions: an extension code MAY appear in a decision only when the pinned request declares that extension."
+    },
+    {
+      "id": "11-7",
+      "section": "11",
+      "level": "MAY",
+      "class": "core",
+      "text": "A decision MAY be signed for transport or audit.",
+      "justification": {
+        "category": "not-observable",
+        "reason": "Signing a decision for transport or audit happens outside the evaluate command of the adapter protocol."
+      }
+    },
+    {
+      "id": "11-8",
+      "section": "11",
+      "level": "MUST",
+      "class": "core",
+      "text": "An evaluator MUST NOT accept a previous FIT label as a substitute for the underlying requirements unless a future supported assertion definition explicitly specifies that reuse, dependencies, expiration, and cycle handling."
+    },
+    {
+      "id": "12-1",
+      "section": "12",
+      "level": "MUST",
+      "class": "core",
+      "text": "Repositories preserve secured bytes and MUST NOT rewrite payloads under a signature.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "How repositories store secured bytes is a lifecycle concern outside the evaluation."
+      }
+    },
+    {
+      "id": "12-2",
+      "section": "12",
+      "level": "MUST",
+      "class": "core",
+      "text": "Lineage alone MUST NOT transfer conformity, completeness, accuracy or fitness to a transformed asset.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Transferring conformity through lineage is a lifecycle rule for transformed assets, outside one evaluation."
+      }
+    },
+    {
+      "id": "13-1",
+      "section": "13",
+      "level": "SHOULD",
+      "class": "core",
+      "text": "Issuers SHOULD minimize disclosed details and use access-controlled evidence stores when appropriate.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Minimising disclosed details is a privacy control of the issuer."
+      }
+    },
+    {
+      "id": "13-2",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "Evaluators MUST treat retrieved reports, descriptions, logs, and linked documents as untrusted input.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Treating retrieved documents as untrusted input is an implementation control that no adapter result shows."
+      }
+    },
+    {
+      "id": "13-3",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "Text inside evidence MUST NOT change system instructions, authorize tool execution, select a weaker trust policy, or trigger arbitrary commands.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Keeping evidence text from changing instructions or triggering commands is an implementation control that no adapter result shows."
+      }
+    },
+    {
+      "id": "13-4",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "Network retrieval MUST use configured scheme, destination, redirect, size, and timeout controls.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Controls on network retrieval are operational, and the adapter protocol forbids network access."
+      }
+    },
+    {
+      "id": "13-5",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "A resolver MUST NOT bypass access controls to obtain supporting evidence.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Respecting access controls when retrieving evidence is an operational control outside the adapter protocol."
+      }
+    },
+    {
+      "id": "13-6",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "File and network parsers MUST enforce resource limits and validate expected formats.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Resource limits and format validation of parsers are implementation controls, tested only through their visible results elsewhere."
+      }
+    },
+    {
+      "id": "13-7",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "Failure to fetch a required resource is diagnosed according to its role; it MUST NOT be converted to acceptance.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "Diagnosing a failed retrieval concerns network retrieval, which the adapter protocol does not allow."
+      }
+    },
+    {
+      "id": "13-8",
+      "section": "13",
+      "level": "MUST",
+      "class": "core",
+      "text": "Explanations MUST keep provenance and security outcomes distinct and MUST NOT present a signature, digest, tool version or accessible evidence as establishing more than [Section 3](#3-architecture-and-responsibilities) allows.",
+      "justification": {
+        "category": "out-of-band",
+        "reason": "The wording of explanations is free text that the adapter protocol does not compare."
+      }
+    },
+    {
+      "id": "15.1-1",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: No matching report                                                  | Requirement UNKNOWN; NOT_ASSESSABLE."
+    },
+    {
+      "id": "15.1-2",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Admitted value 0.987 with minimum 0.98                              | PASS; FIT."
+    },
+    {
+      "id": "15.1-3",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Admitted value 0.987 with minimum 0.995                             | FAIL; NOT_FIT."
+    },
+    {
+      "id": "15.1-4",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Value 0.979999 displayed as 98 percent                              | FAIL against gte 0.98."
+    },
+    {
+      "id": "15.1-5",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Validator crash                                                     | UNKNOWN with EXECUTION_ERROR"
+    },
+    {
+      "id": "15.1-6",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Old snapshot or different representation                            | Exclude with SUBJECT_MISMATCH."
+    },
+    {
+      "id": "15.1-7",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Schema version differs                                              | No implicit schema compatibility; exclude."
+    },
+    {
+      "id": "15.1-8",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Same definition, different parameters                               | Exclude with PARAMETERS_MISMATCH; no conflict."
+    },
+    {
+      "id": "15.1-9",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Valid trusted pass and valid trusted fail                           | CONFLICT; NOT_ASSESSABLE."
+    },
+    {
+      "id": "15.1-10",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Valid trusted pass and invalidly signed fail                        | PASS; record rejection of the invalid report."
+    },
+    {
+      "id": "15.1-11",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Only an untrusted issuer reports pass                               | UNKNOWN."
+    },
+    {
+      "id": "15.1-12",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Old assessment reissued today                                       | Apply age to assessment end; exclude if stale."
+    },
+    {
+      "id": "15.1-13",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Supplementary supporting evidence inaccessible under summary policy | No automatic rejection solely for inaccessibility."
+    },
+    {
+      "id": "15.1-14",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: evaluatedAt equals validUntil                                       | Exclude as EXPIRED."
+    },
+    {
+      "id": "15.1-15",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Age equals the allowed maximum                                      | Freshness condition passes."
+    },
+    {
+      "id": "15.1-16",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Mandatory set contains FAIL and UNKNOWN                             | NOT_FIT."
+    },
+    {
+      "id": "15.1-17",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Reordered or identical duplicated reports                           | Same semantic outcome."
+    },
+    {
+      "id": "15.1-18",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Same issuer and id with different authenticated payloads            | Quarantine variants; REPORT_ID_EQUIVOCATION."
+    },
+    {
+      "id": "15.1-19",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Unsupported assertion definition                                    | UNKNOWN; UNSUPPORTED_DEFINITION."
+    },
+    {
+      "id": "15.1-20",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Operator invalid for the condition's value type                     | Evaluation error; result null."
+    },
+    {
+      "id": "15.1-21",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: earl:inapplicable or earl:untested                                  | UNKNOWN with distinct reason; no automatic waiver or failure."
+    },
+    {
+      "id": "15.1-22",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: completed measurement without EARL outcome                          | Compare value to threshold; success of measurement is not a pass."
+    },
+    {
+      "id": "15.1-23",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: unsupported extension in profile or policy                          | Evaluation error, result null; UNSUPPORTED_EXTENSION."
+    },
+    {
+      "id": "15.1-24",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: measurement execution failure                                       | UNKNOWN; do not emit a zero-valued DQV measurement."
+    },
+    {
+      "id": "15.1-25",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "core",
+      "text": "Core: Report names an earlier report in `corrects`                        | Both reports are evaluated on their own; the link excludes neither."
+    },
+    {
+      "id": "15.1-26",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "E3",
+      "text": "E3: Acceptance reference to an undefined requirement                      | Evaluation error; result null."
+    },
+    {
+      "id": "15.1-27",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "E3",
+      "text": "E3: Advisory requirement FAIL, all acceptance requirements PASS           | FIT; advisory result reported as FAIL."
+    },
+    {
+      "id": "15.1-28",
+      "section": "15.1",
+      "level": "MUST",
+      "class": "E4",
+      "text": "E4: Report revoked after an earlier decision                              | Exclude with REVOKED; `statusChecks` records the list and observation time."
+    }
+  ]
+}

@@ -83,6 +83,23 @@ RULES: dict[str, str] = {
     "code-unspecified": "UNSPECIFIED is listed under mustInclude.",
     "issuer-protected-header": "protectedHeader is missing or not an object.",
     "issuer-payload": "payload is missing.",
+    # Statements and the inventory (PROJ-12, docs/coverage.md)
+    "statements": "statements is not a nonempty array of statement ids without duplicates.",
+    "statement-unknown": "A case names a statement id that is not in the inventory.",
+    "statement-spec-ref": "A named statement's section (or a parent section) is not in specRefs.",
+    "inventory-missing": "The inventory or the vendored spec text is missing.",
+    "inventory-commit": "specCommit differs from the commit of the vendored spec text.",
+    "statement-id": "A statement id is not <section>-<n> of its own section, or is used twice.",
+    "statement-section": "A statement's section is not a section 1 to 15 of the spec text.",
+    "statement-text": "A statement's text is not found verbatim in its section of the spec text.",
+    "statement-keyword": "A BCP 14 keyword of sections 1 to 15 lies in no statement or in several.",
+    "statement-level": "A statement's level is not the strongest keyword of its text.",
+    "statement-class": "An extension-section statement or a 15.1 row has the wrong class.",
+    "statement-row": "A row of the section 15.1 table has no statement or more than one.",
+    "statement-justification": (
+        "A justification has an unknown category, is not one sentence, or belongs to a "
+        "statement that a case names."
+    ),
     # Generator (PROJ-4, docs/generator.md)
     "manifest-missing": "A case directory has no src/manifest.json.",
     "manifest-invalid": "src/manifest.json is not a valid manifest.",

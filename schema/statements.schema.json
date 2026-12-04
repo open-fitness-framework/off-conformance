@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/statements.schema.json",
+  "title": "OFF normative-statement inventory (inventory/statements.json)",
+  "description": "The normative statements of sections 1 to 15 of the vendored OFF specification text: every sentence, list item or table cell with an uppercase BCP 14 keyword and every row of the Section 15.1 table. See docs/coverage.md (PROJ-12). Annotations x-rule and x-message name the rule of off-conformance check.",
+  "type": "object",
+  "required": [
+    "specCommit",
+    "statements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "specCommit": {
+      "description": "The full off-specification commit of the vendored spec text (vendor/off-specification/SOURCE.md).",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "x-rule": "inventory-commit",
+      "x-message": "must be the full 40-character commit id of the vendored spec text"
+    },
+    "statements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    }
+  },
+  "$defs": {
+    "statement": {
+      "type": "object",
+      "required": [
+        "id",
+        "section",
+        "level",
+        "class",
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "<section>-<n>, numbered from 1 in document order within the section; never reused for different text.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*-[1-9][0-9]*$",
+          "x-rule": "statement-id",
+          "x-message": "{value} is not of the form <section>-<n>, e.g. \"8.1-3\""
+        },
+        "section": {
+          "description": "The section number as in specRefs, e.g. 8.1.",
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))*$",
+          "x-rule": "statement-section",
+          "x-message": "{value} is not a section number of the form <n>[.<n>...]"
+        },
+        "level": {
+          "description": "MUST (MUST, MUST NOT, REQUIRED and the Section 15.1 rows), SHOULD (SHOULD, SHOULD NOT) or MAY; the strongest keyword of the text.",
+          "enum": [
+            "MUST",
+            "SHOULD",
+            "MAY"
+          ],
+          "x-rule": "statement-level"
+        },
+        "class": {
+          "description": "core, or the extension E1 to E5 the statement belongs to.",
+          "enum": [
+            "core",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ],
+          "x-rule": "statement-class"
+        },
+        "text": {
+          "description": "The exact text, a substring of the section's own text in the vendored spec text; for a Section 15.1 row, from the first character of 'Case and scope' to the last character of 'Expected outcome'.",
+          "type": "string",
+          "minLength": 1,
+          "x-rule": "statement-text"
+        },
+        "justification": {
+          "description": "Why no case can test the statement; never together with a case that names it.",
+          "type": "object",
+          "required": [
+            "category",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "x-rule": "statement-justification",
+          "properties": {
+            "category": {
+              "enum": [
+                "issuer-process",
+                "definition-semantics",
+                "out-of-band",
+                "not-observable",
+                "editorial"
+              ],
+              "x-rule": "statement-justification"
+            },
+            "reason": {
+              "description": "One sentence.",
+              "type": "string",
+              "minLength": 1,
+              "x-rule": "statement-justification"
+            }
+          }
+        }
+      }
+    }
+  }
+}
