@@ -14,7 +14,7 @@ Next free ID: PROJ-15
 | PROJ-6 | Core evaluator cases from Section 15.1 | Product | Deployed | [PROJ-6-core-evaluator-cases](PROJ-6-core-evaluator-cases/) |
 | PROJ-7 | Verifier cases: signature and JWS adversarial set | Product | Deployed | [PROJ-7-verifier-cases](PROJ-7-verifier-cases/) |
 | PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Deployed | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
-| PROJ-9 | Issuer cases and output validation | Product | Planned | [PROJ-9-issuer-cases](PROJ-9-issuer-cases/) |
+| PROJ-9 | Issuer cases and output validation | Product | Architected | [PROJ-9-issuer-cases](PROJ-9-issuer-cases/) |
 | PROJ-10 | Time, matching, admission and inventory cases | Product | Roadmap | |
 | PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Roadmap | |
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Roadmap | |
