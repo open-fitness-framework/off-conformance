@@ -1,0 +1,76 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "EvaluationRequest",
+  "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-20",
+  "subject": {
+    "assetId": "https://data.aurelia-pharma.example/studies/AUR-301/sdtm",
+    "representationId": "https://data.aurelia-pharma.example/studies/AUR-301/sdtm/xpt-define-2.1",
+    "snapshotId": "https://data.aurelia-pharma.example/studies/AUR-301/sdtm/snapshots/2026-11-05",
+    "digestKind": "manifest",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "02168875c57649862a042a02a1d1671e987e48a17367aabbbd64eaa2e003ee52"
+    }
+  },
+  "scope": {
+    "kind": "whole"
+  },
+  "purpose": "https://aurelia-pharma.example/purposes/fda-nda-sdtm-submission",
+  "profile": {
+    "id": "https://aurelia-pharma.example/profiles/fda-sdtm-submission-readiness/1.0.0.json",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "@digest:profile.json"
+    }
+  },
+  "trustPolicy": {
+    "id": "https://aurelia-pharma.example/policies/regulatory-submission/4.json",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "@digest:trust-policy.json"
+    }
+  },
+  "evaluatedAt": "2026-11-20T09:00:00Z",
+  "requiredExtensions": [
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E1",
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E2",
+    "https://www.open-fitness-framework.org/spec/0.3/extensions/E4"
+  ],
+  "reportResources": [
+    {
+      "id": "https://conformiq.example/reports/2026-11-0917.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/conformiq-2026-11-0917.jwt"
+      }
+    },
+    {
+      "id": "https://corecheck.example/reports/aur-301-2026-11-10.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/corecheck-aur-301-2026-11-10.jwt"
+      }
+    },
+    {
+      "id": "https://clinaudit.example/reports/aur-301-2026-11.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/clinaudit-aur-301-2026-11.jwt"
+      }
+    },
+    {
+      "id": "https://aurelia-pharma.example/data-management/reports/aur-301-lock.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/data-management-aur-301-lock.jwt"
+      }
+    },
+    {
+      "id": "https://conformiq.example/reports/2026-11-1288.jwt",
+      "digest": {
+        "algorithm": "sha-256",
+        "value": "@digest:reports/conformiq-2026-11-1288.jwt"
+      }
+    }
+  ]
+}

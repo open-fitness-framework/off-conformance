@@ -1,0 +1,102 @@
+{
+  "keys": {
+    "conformiq": "keys/TEST-ONLY-conformiq.private.jwk.json",
+    "corecheck": "keys/TEST-ONLY-corecheck.private.jwk.json",
+    "clinaudit": "keys/TEST-ONLY-clinaudit.private.jwk.json",
+    "dm": "keys/TEST-ONLY-dm.private.jwk.json"
+  },
+  "artifacts": [
+    {
+      "id": "https://defs.subdata-wg.example/source-data-error-rate/1.0",
+      "source": "definitions/source-data-error-rate-1.0.json",
+      "output": "definitions/source-data-error-rate-1.0.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/profiles/fda-sdtm-submission-readiness/1.0.0.json",
+      "source": "profile.json",
+      "output": "profile.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/policies/regulatory-submission/4.json",
+      "source": "trust-policy.json",
+      "output": "trust-policy.json"
+    },
+    {
+      "id": "https://conformiq.example/reports/2026-11-0917.jwt",
+      "source": "reports/conformiq-2026-11-0917.credential.json",
+      "output": "reports/conformiq-2026-11-0917.jwt",
+      "credentialOutput": "reports/conformiq-2026-11-0917.credential.json",
+      "commit": false,
+      "sign": {
+        "key": "conformiq",
+        "kid": "https://conformiq.example/issuer#2026"
+      }
+    },
+    {
+      "id": "https://corecheck.example/reports/aur-301-2026-11-10.jwt",
+      "source": "reports/corecheck-aur-301-2026-11-10.credential.json",
+      "output": "reports/corecheck-aur-301-2026-11-10.jwt",
+      "credentialOutput": "reports/corecheck-aur-301-2026-11-10.credential.json",
+      "commit": false,
+      "sign": {
+        "key": "corecheck",
+        "kid": "https://corecheck.example/issuer#svc-1"
+      }
+    },
+    {
+      "id": "https://clinaudit.example/reports/aur-301-2026-11.jwt",
+      "source": "reports/clinaudit-aur-301-2026-11.credential.json",
+      "output": "reports/clinaudit-aur-301-2026-11.jwt",
+      "credentialOutput": "reports/clinaudit-aur-301-2026-11.credential.json",
+      "commit": false,
+      "sign": {
+        "key": "clinaudit",
+        "kid": "https://clinaudit.example/issuer#audit-2026"
+      }
+    },
+    {
+      "id": "https://aurelia-pharma.example/data-management/reports/aur-301-lock.jwt",
+      "source": "reports/data-management-aur-301-lock.credential.json",
+      "output": "reports/data-management-aur-301-lock.jwt",
+      "credentialOutput": "reports/data-management-aur-301-lock.credential.json",
+      "commit": false,
+      "sign": {
+        "key": "dm",
+        "kid": "https://aurelia-pharma.example/data-management#dm-1"
+      }
+    },
+    {
+      "id": "https://conformiq.example/reports/2026-11-1288.jwt",
+      "source": "reports/conformiq-2026-11-1288.credential.json",
+      "output": "reports/conformiq-2026-11-1288.jwt",
+      "credentialOutput": "reports/conformiq-2026-11-1288.credential.json",
+      "commit": false,
+      "sign": {
+        "key": "conformiq",
+        "kid": "https://conformiq.example/issuer#2026"
+      }
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-13.json",
+      "source": "requests/aur-301-2026-11-13.json",
+      "output": "requests/aur-301-2026-11-13.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-20.json",
+      "source": "requests/aur-301-2026-11-20.json",
+      "output": "requests/aur-301-2026-11-20.json"
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/decisions/aur-301-2026-11-13",
+      "source": "decisions/aur-301-2026-11-13.json",
+      "output": "expected-decisions/aur-301-2026-11-13.json",
+      "index": false
+    },
+    {
+      "id": "https://aurelia-pharma.example/regops/decisions/aur-301-2026-11-20",
+      "source": "decisions/aur-301-2026-11-20.json",
+      "output": "expected-decisions/aur-301-2026-11-20.json",
+      "index": false
+    }
+  ]
+}

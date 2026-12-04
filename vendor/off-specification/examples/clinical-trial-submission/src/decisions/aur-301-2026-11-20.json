@@ -1,0 +1,189 @@
+{
+  "specVersion": "0.3-draft",
+  "type": "FitnessDecision",
+  "id": "https://aurelia-pharma.example/regops/decisions/aur-301-2026-11-20",
+  "request": {
+    "id": "https://aurelia-pharma.example/regops/evaluations/aur-301-2026-11-20.json",
+    "digest": {
+      "algorithm": "sha-256",
+      "value": "@digest:requests/aur-301-2026-11-20.json"
+    }
+  },
+  "evaluator": {
+    "id": "https://aurelia-pharma.example/regops/agent/off-evaluator",
+    "version": "2.1.0"
+  },
+  "decidedAt": "2026-11-20T09:00:19Z",
+  "evaluationStatus": "completed",
+  "result": "FIT",
+  "requirementResults": [
+    {
+      "id": "trc-content",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-1288",
+          "assertion": "trc",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-0917",
+          "reasons": [
+            "REVOKED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "define-xml",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-1288",
+          "assertion": "define",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-0917",
+          "reasons": [
+            "REVOKED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conformance",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-1288",
+          "assertion": "conformance",
+          "predicate": "PASS"
+        },
+        {
+          "report": "https://corecheck.example/reports/aur-301-2026-11-10",
+          "assertion": "conformance",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": [
+        {
+          "report": "https://conformiq.example/reports/2026-11-0917",
+          "reasons": [
+            "REVOKED"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-accuracy",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://clinaudit.example/reports/aur-301-2026-11",
+          "assertion": "errorRate",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": []
+    },
+    {
+      "id": "database-lock",
+      "outcome": "PASS",
+      "reasons": [
+        "PREDICATE_SATISFIED"
+      ],
+      "acceptedTrace": [
+        {
+          "report": "https://aurelia-pharma.example/data-management/reports/aur-301-lock",
+          "assertion": "lock",
+          "predicate": "PASS"
+        }
+      ],
+      "excludedTrace": []
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Submitted-only evidence set; no discovery was performed by the evaluator.",
+    "source-accuracy rests on a sampled audit; the evaluator does not reassess the sampling plan or the estimate."
+  ],
+  "statusChecks": [
+    {
+      "report": "https://conformiq.example/reports/2026-11-0917",
+      "status": "revoked",
+      "observedAt": "2026-11-20T08:59:37Z",
+      "statusList": {
+        "id": "https://conformiq.example/status/2026-11",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "9f7ac74c7748c1d5f54fe56fff5c910a99824a103529d6ef83ff32ad6f0f5137"
+        }
+      }
+    },
+    {
+      "report": "https://conformiq.example/reports/2026-11-1288",
+      "status": "clear",
+      "observedAt": "2026-11-20T08:59:37Z",
+      "statusList": {
+        "id": "https://conformiq.example/status/2026-11",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "9f7ac74c7748c1d5f54fe56fff5c910a99824a103529d6ef83ff32ad6f0f5137"
+        }
+      }
+    },
+    {
+      "report": "https://corecheck.example/reports/aur-301-2026-11-10",
+      "status": "clear",
+      "observedAt": "2026-11-20T08:59:38Z",
+      "statusList": {
+        "id": "https://corecheck.example/status/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "4f256b214622dc6ae174716a2cb755be911e45f283df1a622e2f45e39adcd315"
+        }
+      }
+    },
+    {
+      "report": "https://clinaudit.example/reports/aur-301-2026-11",
+      "status": "clear",
+      "observedAt": "2026-11-20T08:59:38Z",
+      "statusList": {
+        "id": "https://clinaudit.example/status/2026",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "a880f4ba28eefbcb580f424b1db284d89277d9ed355025ce5c315dd25a446fac"
+        }
+      }
+    },
+    {
+      "report": "https://aurelia-pharma.example/data-management/reports/aur-301-lock",
+      "status": "clear",
+      "observedAt": "2026-11-20T08:59:39Z",
+      "statusList": {
+        "id": "https://aurelia-pharma.example/data-management/status/1",
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "916299883ab1f91836437357106bba4b2c5665f28895533ce4921e5bf9f54c24"
+        }
+      }
+    }
+  ]
+}
