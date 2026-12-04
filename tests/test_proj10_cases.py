@@ -27,7 +27,7 @@ from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import encode_dss_signature
 
 from fake_adapter import evaluate
-from helpers import copy_sources, is_e2e
+from helpers import copy_sources, is_e2e, statement_sections
 from off_conformance.compare import compare_evaluator
 from off_conformance.generator import generate_suite
 from off_conformance.selection import Case
@@ -414,7 +414,11 @@ def test_spec_refs_and_description(row: str) -> None:
     sentences, every section it names is in specRefs; disputed cases name off-specification#35."""
     case = _case(row)
     sections = [ref["section"] for ref in case["specRefs"]]
-    assert all(set(ref) == {"section"} for ref in case["specRefs"])
+    # a §15.1 row only for a row statement the case names (PROJ-12)
+    assert all(
+        set(ref) == {"section"} or ref["section"] in statement_sections(case)
+        for ref in case["specRefs"]
+    )
     assert len(sections) == len(set(sections))
     if row not in WITHDRAWN:  # a withdrawn case keeps its references but claims no rule
         (rule,) = [rule for rule in _rules() if rule["row"] == row]

@@ -138,3 +138,25 @@ def copy_sources(source: Path, target: Path) -> None:
 def ref(ident: str, data: bytes) -> Json:
     """An ArtifactRef for ``data``."""
     return {"id": ident, "digest": {"algorithm": "sha-256", "value": sha256(data)}}
+
+
+INVENTORY = Path(__file__).parent.parent / "inventory" / "statements.json"
+"""The committed statement inventory (PROJ-12)."""
+
+
+def statement_sections(case: Json) -> set[str]:
+    """The sections of the inventory statements a case names (PROJ-12). A case adds such a
+    section to its ``specRefs`` when the statement decides its expected result."""
+    inventory = json.loads(INVENTORY.read_bytes())
+    sections = {s["id"]: s["section"] for s in inventory["statements"]}
+    return {sections[ident] for ident in case.get("statements", [])}
+
+
+def assert_deciding_sections(case: Json, expected: list[str]) -> None:
+    """``specRefs`` starts with the ``expected`` sections of the case's own feature; every
+    further reference is the section of a statement the case names (PROJ-12), without repeats."""
+    sections = [ref["section"] for ref in case["specRefs"]]
+    assert sections[: len(expected)] == expected, sections
+    extra = sections[len(expected) :]
+    assert len(set(sections)) == len(sections), sections
+    assert set(extra) <= statement_sections(case), (extra, case.get("statements"))

@@ -26,7 +26,7 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
-from helpers import copy_sources, is_e2e
+from helpers import copy_sources, is_e2e, statement_sections
 from off_conformance.compare import compare_issuer
 from off_conformance.generator import generate_suite
 from off_conformance.keys import CURVE_ORDER, derive_key
@@ -260,7 +260,10 @@ def test_spec_refs_and_description(number: str) -> None:
     and why the expected credential follows, in one or two sentences."""
     case = _case(number)
     sections = [ref["section"] for ref in case["specRefs"]]
-    assert sorted(sections) == sorted(("6.1", "8.1", *TABLE[number][1]))
+    required = {"6.1", "8.1", *TABLE[number][1]}
+    assert len(set(sections)) == len(sections)
+    assert required <= set(sections)
+    assert set(sections) - required <= statement_sections(case)  # PROJ-12 statements
     description = case["description"]
     assert "§" in description
     assert description.endswith(".")

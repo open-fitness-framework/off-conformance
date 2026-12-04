@@ -192,7 +192,7 @@ def test_every_row_case_names_its_row_statement() -> None:
         for ident in named:
             section = sections[ident]
             assert any(section == c or section.startswith(c + ".") for c in cited), case["id"]
-    assert linked == 181
+    assert linked == 265
 
 
 def test_statements_follow_spec_refs_in_case_json() -> None:
@@ -211,7 +211,9 @@ def test_case_schema_describes_statements() -> None:
     assert "statements" not in schema["required"]
     doc = (REPO / "docs" / "case-format.md").read_text(encoding="utf-8")
     assert "| `statements` | Optional |" in doc
-    case = _load(REPO / "cases" / "core-verifier" / "verifier-high-s-001" / "case.json")
+    case = _load(
+        REPO / "cases" / "core-validator" / "validator-carrier-credential-001" / "case.json"
+    )
     assert "statements" not in case
     assert schema_problems("case.schema.json", case) == []
 
