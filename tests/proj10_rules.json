@@ -1,0 +1,258 @@
+{
+  "feature": "PROJ-10",
+  "description": "The rules covered by PROJ-10: one entry per row of the case tables of features/PROJ-10-time-matching-admission-inventory/spec.md, with the deciding section of the OFF specification and the case that covers it.",
+  "rules": [
+    {
+      "row": "A1",
+      "section": "6.1",
+      "rule": "validFrom is inclusive: a credential valid from evaluatedAt is valid",
+      "case": "evaluator-valid-from-equals-001"
+    },
+    {
+      "row": "A2",
+      "section": "10.2",
+      "rule": "A credential whose validFrom is after evaluatedAt is excluded with NOT_YET_VALID",
+      "case": "evaluator-not-yet-valid-001"
+    },
+    {
+      "row": "A3",
+      "section": "6.1",
+      "rule": "validUntil is exclusive: a credential valid until after evaluatedAt is valid",
+      "case": "evaluator-before-valid-until-001"
+    },
+    {
+      "row": "A4",
+      "section": "10.2",
+      "rule": "An assessment older than the effective maximum age is excluded with STALE_ASSESSMENT",
+      "case": "evaluator-age-over-maximum-001"
+    },
+    {
+      "row": "A5",
+      "section": "6.2",
+      "rule": "issuedAt must not exceed evaluatedAt for admission; otherwise INVALID_TIME",
+      "case": "evaluator-issued-after-evaluated-001"
+    },
+    {
+      "row": "A6",
+      "section": "6.2",
+      "rule": "A body with startedAt after endedAt is invalid; the unauthenticated report is excluded with INVALID_TIME by its reportResources id",
+      "case": "evaluator-body-time-order-001"
+    },
+    {
+      "row": "B1",
+      "section": "4.1",
+      "rule": "Parameter equality is JCS equality; member order is insignificant",
+      "case": "evaluator-parameters-member-order-001"
+    },
+    {
+      "row": "B2",
+      "section": "4.1",
+      "rule": "An omitted and an explicitly supplied parameter differ without a definition normalization: PARAMETERS_MISMATCH",
+      "case": "evaluator-parameters-omitted-vs-explicit-001"
+    },
+    {
+      "row": "B3",
+      "section": "4.2",
+      "rule": "Units must match without conversion: UNIT_MISMATCH",
+      "case": "evaluator-record-unit-mismatch-001"
+    },
+    {
+      "row": "B4",
+      "section": "4.2",
+      "rule": "Types must match without integer-to-decimal coercion: INVALID_VALUE",
+      "case": "evaluator-record-value-type-001"
+    },
+    {
+      "row": "B5",
+      "section": "7.1",
+      "rule": "A value outside the definition's range: INVALID_VALUE",
+      "case": "evaluator-record-out-of-range-001"
+    },
+    {
+      "row": "B6",
+      "section": "7.1",
+      "rule": "A record whose kind differs from the definition's kind: INVALID_VALUE",
+      "case": "evaluator-record-kind-mismatch-001"
+    },
+    {
+      "row": "B7",
+      "section": "7.1",
+      "rule": "A record without the definition's required details: INVALID_VALUE",
+      "case": "evaluator-required-details-missing-001"
+    },
+    {
+      "row": "B8",
+      "section": "4.2",
+      "rule": "Trailing fractional zeroes have no numerical effect",
+      "case": "evaluator-trailing-zeros-001"
+    },
+    {
+      "row": "B9",
+      "section": "4.2",
+      "rule": "Comparisons use exact decimal arithmetic, no floating-point tolerance",
+      "case": "evaluator-exact-arithmetic-001"
+    },
+    {
+      "row": "B10",
+      "section": "10.3",
+      "rule": "A parameter mismatch is listed under every requirement of the same definition the record does not match",
+      "case": "evaluator-parameters-mismatch-two-requirements-001"
+    },
+    {
+      "row": "B11",
+      "section": "5.2",
+      "rule": "Invalid parameters make the profile invalid only for a supported definition; otherwise UNSUPPORTED_DEFINITION",
+      "case": "evaluator-unsupported-definition-invalid-parameters-001"
+    },
+    {
+      "row": "C1",
+      "section": "8.2",
+      "rule": "A definition outside the issuer's allowedDefinitions: UNAUTHORIZED_DEFINITION",
+      "case": "evaluator-unauthorized-definition-001"
+    },
+    {
+      "row": "C2",
+      "section": "5.3",
+      "rule": "A method outside the policy's allowedMethods: METHOD_NOT_ALLOWED",
+      "case": "evaluator-method-not-allowed-001"
+    },
+    {
+      "row": "C3",
+      "section": "5.3",
+      "rule": "Profile and policy methods intersect; an empty intersection admits nothing",
+      "case": "evaluator-method-intersection-empty-001"
+    },
+    {
+      "row": "C4",
+      "section": "5.3",
+      "rule": "The smaller of profile and policy maximum age applies",
+      "case": "evaluator-profile-max-age-smaller-001"
+    },
+    {
+      "row": "C5",
+      "section": "5.3",
+      "rule": "A coverage kind outside the effective coverage set: COVERAGE_NOT_ALLOWED",
+      "case": "evaluator-coverage-empty-set-001"
+    },
+    {
+      "row": "C6",
+      "section": "8.2",
+      "rule": "A profile's allowedIssuers narrows the accepted issuers (code disputed, off-specification#35)",
+      "case": "evaluator-profile-allowed-issuers-001"
+    },
+    {
+      "row": "C7",
+      "section": "10.4",
+      "rule": "No majority vote: satisfying and violating observations give CONFLICT",
+      "case": "evaluator-no-majority-vote-001"
+    },
+    {
+      "row": "C8",
+      "section": "10.4",
+      "rule": "No newest-wins: newer evidence does not displace older contrary evidence",
+      "case": "evaluator-no-newest-wins-001"
+    },
+    {
+      "row": "C9",
+      "section": "10.4",
+      "rule": "Different values that both satisfy the condition are no conflict",
+      "case": "evaluator-two-satisfying-values-001"
+    },
+    {
+      "row": "D1",
+      "section": "10.1",
+      "rule": "Report order must not affect the result",
+      "case": "evaluator-report-order-three-001"
+    },
+    {
+      "row": "D2",
+      "section": "10.2",
+      "rule": "A forged variant with the same id must not poison the valid report",
+      "case": "evaluator-forged-same-id-001"
+    },
+    {
+      "row": "D3",
+      "section": "10.1",
+      "rule": "Identical reports do not count as additional evidence",
+      "case": "evaluator-same-payload-two-jws-001"
+    },
+    {
+      "row": "D4",
+      "section": "10.2",
+      "rule": "A pinned report that cannot be resolved is excluded with REPORT_UNAVAILABLE",
+      "case": "evaluator-report-unavailable-001"
+    },
+    {
+      "row": "D5",
+      "section": "4.3",
+      "rule": "A report whose bytes do not match the pinned digest: DIGEST_MISMATCH",
+      "case": "evaluator-report-digest-mismatch-001"
+    },
+    {
+      "row": "D6",
+      "section": "9",
+      "rule": "An empty report inventory gives UNKNOWN with NO_ADMISSIBLE_EVIDENCE",
+      "case": "evaluator-no-reports-001"
+    },
+    {
+      "row": "E1",
+      "section": "10.1",
+      "rule": "An unresolved profile: evaluation error INVALID_PROFILE",
+      "case": "evaluator-profile-unavailable-001"
+    },
+    {
+      "row": "E2",
+      "section": "4.3",
+      "rule": "A profile whose bytes do not match the pinned digest: evaluation error INVALID_PROFILE",
+      "case": "evaluator-profile-digest-mismatch-001"
+    },
+    {
+      "row": "E3",
+      "section": "5.1",
+      "rule": "Requirement ids are unique; a duplicate makes the profile invalid: INVALID_PROFILE",
+      "case": "evaluator-invalid-profile-001"
+    },
+    {
+      "row": "E4",
+      "section": "10.1",
+      "rule": "An unresolved authorized policy: evaluation error POLICY_UNAVAILABLE",
+      "case": "evaluator-policy-unavailable-001"
+    },
+    {
+      "row": "E5",
+      "section": "8.2",
+      "rule": "An invalid policy (empty trustedIssuers): evaluation error POLICY_UNAVAILABLE",
+      "case": "evaluator-invalid-policy-001"
+    },
+    {
+      "row": "E6",
+      "section": "8.2",
+      "rule": "The pinned policy must be authorized by the application (code disputed, off-specification#35)",
+      "case": "evaluator-policy-not-authorized-001"
+    },
+    {
+      "row": "E7",
+      "section": "4.2",
+      "rule": "An invalid timestamp in the request: evaluation error INVALID_REQUEST",
+      "case": "evaluator-invalid-request-001"
+    },
+    {
+      "row": "E8",
+      "section": "9",
+      "rule": "The request purpose must equal the profile's purpose.id (code disputed, off-specification#35)",
+      "case": "evaluator-purpose-mismatch-001"
+    },
+    {
+      "row": "E9",
+      "section": "7.1",
+      "rule": "Requirement parameters violating parameterSchema of a supported definition: INVALID_PROFILE",
+      "case": "evaluator-requirement-parameters-schema-001"
+    },
+    {
+      "row": "E10",
+      "section": "5.2",
+      "rule": "An expected unit incompatible with a supported definition: INVALID_PROFILE",
+      "case": "evaluator-expected-unit-mismatch-001"
+    }
+  ]
+}
