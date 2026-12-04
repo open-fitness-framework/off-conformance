@@ -554,7 +554,7 @@ def test_signed_reports_are_what_the_cases_claim(generated: Path) -> None:
                 continue
             issuer, jwk = keys[header["kid"]]
             assert issuer == credential["issuer"]
-            output = str(jwt.relative_to(case_dir))
+            output = jwt.relative_to(case_dir).as_posix()
             assert _verifies(jws, jwk) is (output not in forged), jwt
 
 
