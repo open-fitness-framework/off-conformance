@@ -9,8 +9,9 @@ import base64
 import binascii
 import json
 import re
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from typing import Any
 
 from cryptography.exceptions import InvalidSignature
@@ -164,8 +165,10 @@ def compare_evaluator(case: Case, decision: Mapping[str, Any]) -> Comparison:
     """Compare a ``FitnessDecision`` with an evaluator case (AC-24 to AC-26, OFF §11).
 
     Fixed checks: ``type`` is ``FitnessDecision``, ``specVersion`` is the tracked version and
-    ``request`` equals the case's ``inputs.request``. Never compared: decision ``id``,
-    ``decidedAt``, ``evaluator``, ``limitations`` and error messages.
+    ``request`` equals the case's ``inputs.request``. On every decision the two checks of §11
+    run as well: ``decidedAt`` against the request's ``evaluatedAt`` (11-1) and extension codes
+    against the request's ``requiredExtensions`` (11-6). Never compared: decision ``id``,
+    ``evaluator``, ``limitations`` and error messages.
     """
     result = Comparison()
     expected = case.expected
@@ -201,7 +204,109 @@ def compare_evaluator(case: Case, decision: Mapping[str, Any]) -> Comparison:
         _requirement(result, wanted, actual)
     for rid in sorted(set(actual_results) - expected_ids):
         result.notes.append(f"additional requirement result {rid}")
+    request_value = _request(case)
+    check_decided_at(result, request_value, decision)
+    check_extension_codes(result, request_value, decision)
     return result
+
+
+# ---------------------------------------------------------------- checks on every decision (§11)
+
+EXTENSION_BASE = "https://www.open-fitness-framework.org/spec/0.3/extensions/"
+"""The provisional extension identifiers of §2.2: this base followed by ``E1`` to ``E5``."""
+
+EXTENSION_CODES: dict[str, tuple[str, ...]] = {
+    "E2": ("MISSING_EVIDENCE", "EVIDENCE_UNAVAILABLE"),
+    "E4": ("REVOKED", "SUSPENDED", "STATUS_UNAVAILABLE", "STALE_STATUS", "STATUS_REQUIRED"),
+}
+"""The codes of the E-prefixed rows of the §11 code table, by extension."""
+
+_TIMESTAMP = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})Z")
+
+
+def timestamp(value: object) -> datetime | None:
+    """``value`` as a UTC instant if it is a valid §4.2 timestamp, else ``None``.
+
+    §4.2: ``YYYY-MM-DDTHH:MM:SSZ``, a real calendar date, seconds 00 to 59, no fractions.
+    """
+    if not isinstance(value, str):
+        return None
+    match = _TIMESTAMP.fullmatch(value)
+    if match is None:
+        return None
+    year, month, day, hour, minute, second = (int(part) for part in match.groups())
+    try:
+        return datetime(year, month, day, hour, minute, second, tzinfo=UTC)
+    except ValueError:
+        return None
+
+
+def _request(case: Case) -> Mapping[str, Any] | None:
+    """The case's request as a JSON object, or ``None`` if its indexed bytes are missing or
+    not a strict JSON object (read from the generated case, never from the adapter's copy)."""
+    try:
+        value = parse_json(_index_file(case, case.inputs["request"]))
+    except (OSError, LookupError, ValueError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def check_decided_at(
+    result: Comparison, request: Mapping[str, Any] | None, decision: Mapping[str, Any]
+) -> None:
+    """11-1: ``decidedAt`` is a valid timestamp that does not precede the request's
+    ``evaluatedAt``. Skipped when the request has no valid ``evaluatedAt``."""
+    evaluated_at = (request or {}).get("evaluatedAt")
+    evaluated = timestamp(evaluated_at)
+    if evaluated is None:
+        return
+    decided_at = decision.get("decidedAt")
+    decided = timestamp(decided_at)
+    if decided is None or decided < evaluated:
+        result.fail(
+            "decidedAt must be a valid timestamp not before the request's evaluatedAt "
+            f"{evaluated_at} (§11, 11-1)",
+            _text(decided_at),
+        )
+
+
+def _code_places(decision: Mapping[str, Any]) -> Iterator[tuple[str, object]]:
+    for error in decision.get("errors") or []:
+        if isinstance(error, Mapping):
+            yield "errors", error.get("code")
+    for item in decision.get("requirementResults") or []:
+        if not isinstance(item, Mapping):
+            continue
+        where = f"requirement {item.get('id')}"
+        for code in item.get("reasons") or []:
+            yield f"{where}: reasons", code
+        for entry in item.get("excludedTrace") or []:
+            if isinstance(entry, Mapping):
+                for code in entry.get("reasons") or []:
+                    yield f"{where}: excludedTrace", code
+
+
+def check_extension_codes(
+    result: Comparison, request: Mapping[str, Any] | None, decision: Mapping[str, Any]
+) -> None:
+    """11-6: an E2 or E4 code appears only when the pinned request declares that extension in
+    ``requiredExtensions``. ``X_`` codes are not extension codes."""
+    declared = (request or {}).get("requiredExtensions")
+    declared_set = set(declared) if isinstance(declared, list) else set()
+    owner = {code: name for name, names in EXTENSION_CODES.items() for code in names}
+    found: dict[str, list[str]] = {}
+    for where, code in _code_places(decision):
+        name = owner.get(code) if isinstance(code, str) else None
+        if name is not None and EXTENSION_BASE + name not in declared_set:
+            places = found.setdefault(str(code), [])
+            if where not in places:
+                places.append(where)
+    for code in sorted(found):
+        result.fail(
+            f"extension code {code} may appear only when the request declares "
+            f"{EXTENSION_BASE}{owner[code]} (§11, 11-6)",
+            f"it in {'; '.join(found[code])}",
+        )
 
 
 # ---------------------------------------------------------------- verifier (§8)

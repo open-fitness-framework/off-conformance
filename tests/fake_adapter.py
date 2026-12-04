@@ -42,6 +42,11 @@ from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 from cryptography.hazmat.primitives.asymmetric.utils import decode_dss_signature
 
+from off_conformance.compare import timestamp
+
+FIXED_DECIDED_AT = "2026-01-01T00:00:00Z"
+"""``decidedAt`` when the request has no valid ``evaluatedAt`` (the 11-1 check is skipped)."""
+
 INFO: dict[str, Any] = {
     "protocolVersion": 1,
     "name": "fake-adapter",
@@ -71,7 +76,20 @@ def _must(code_set: dict[str, Any] | None) -> list[str]:
     return list((code_set or {}).get("mustInclude", []))
 
 
-def evaluate(case: dict[str, Any]) -> dict[str, Any]:
+def _decided_at(case_dir: Path, case: dict[str, Any]) -> str:
+    """The request's ``evaluatedAt`` when it is a valid timestamp (the earliest ``decidedAt``
+    §11 allows, EC-1 of PROJ-15), else a fixed time."""
+    try:
+        request = json.loads(_index_file(case_dir, case, case["inputs"]["request"]))
+    except (SystemExit, OSError, ValueError):
+        return FIXED_DECIDED_AT
+    value = request.get("evaluatedAt") if isinstance(request, dict) else None
+    if isinstance(value, str) and timestamp(value) is not None:
+        return value
+    return FIXED_DECIDED_AT
+
+
+def evaluate(case: dict[str, Any], case_dir: Path | None = None) -> dict[str, Any]:
     expected = case["expected"]
     results = []
     for wanted in expected.get("requirementResults", []):
@@ -96,7 +114,7 @@ def evaluate(case: dict[str, Any]) -> dict[str, Any]:
         "id": f"https://fake.example/decisions/{case['id']}",
         "request": case["inputs"]["request"],
         "evaluator": {"id": "https://fake.example/evaluator", "version": "1.0.0"},
-        "decidedAt": "2026-01-01T00:00:00Z",
+        "decidedAt": FIXED_DECIDED_AT if case_dir is None else _decided_at(case_dir, case),
         "evaluationStatus": expected["evaluationStatus"],
         "result": expected["result"],
         "requirementResults": results,
@@ -147,7 +165,9 @@ def _correct(command: str, case_dir: Path | None) -> tuple[object, bytes | None]
     case = json.loads((case_dir / "case.json").read_bytes())
     if command == "sign":
         return None, sign(case_dir, case)
-    answer = {"evaluate": evaluate, "verify": verify, "validate": validate}[command]
+    if command == "evaluate":
+        return evaluate(case, case_dir), None
+    answer = {"verify": verify, "validate": validate}[command]
     return answer(case), None
 
 
