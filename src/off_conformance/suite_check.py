@@ -17,6 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from off_conformance.case_rules import CASE_FILE, CaseDir, LoadedCase, check_case, load_case
+from off_conformance.examples import EXAMPLES_DIR, VENDOR_DIR, is_published_key
 from off_conformance.findings import Finding, pointer, quote, sorted_findings
 from off_conformance.generator import CaseBuild, Kind, build_case, stale_files
 from off_conformance.layout import CLASSES, UnknownCaseError, find_cases, select_cases
@@ -219,7 +220,9 @@ def _read_for_scan(path: Path) -> bytes | None:
 def _guard(suite: Path, builds: Sequence[CaseBuild], fixtures: bool) -> Iterator[Finding]:
     """Committed (not git-ignored) files must not contain JWS or private JWKs (AC-30)."""
     for build in builds:
-        copies = {file.path for file in build.files if file.kind is Kind.FIXTURE_COPY}
+        copies = {
+            file.path for file in build.files if file.kind in (Kind.FIXTURE_COPY, Kind.EXAMPLE_COPY)
+        }
         for path in _walk_files(build.case.path):
             if is_signed_path(path) or is_key_path(path) or path in copies:
                 continue
@@ -231,6 +234,28 @@ def _guard(suite: Path, builds: Sequence[CaseBuild], fixtures: bool) -> Iterator
             data = _read_for_scan(suite / "fixtures" / path)
             if data is not None:
                 yield from _scan("fixtures", f"fixtures/{path}", data)
+    if fixtures:
+        yield from _guard_vendor(suite)
+
+
+def _guard_vendor(suite: Path) -> Iterator[Finding]:
+    """The vendored folder may hold the published TEST-ONLY keys of the examples, nothing else
+    with a private member, and no JWS (PROJ-11 AC-4)."""
+    vendor = suite.joinpath(*VENDOR_DIR)
+    if not vendor.is_dir():
+        return
+    examples_prefix = "/".join(EXAMPLES_DIR[len(VENDOR_DIR) :]) + "/"
+    base = "/".join(VENDOR_DIR)
+    for path in _walk_files(vendor):
+        data = _read_for_scan(vendor / path)
+        if data is None:  # pragma: no cover - a file that cannot be opened is skipped
+            continue
+        published = path.startswith(examples_prefix) and is_published_key(
+            path[len(examples_prefix) :]
+        )
+        for finding in _scan(VENDOR_DIR[0], f"{base}/{path}", data):
+            if not (published and finding.rule == "committed-private-jwk"):
+                yield finding
 
 
 def _materialize(root: Path, build: CaseBuild) -> CaseDir:

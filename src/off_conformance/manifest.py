@@ -3,13 +3,16 @@
 ``{"artifacts": [ ... ]}`` lists every artifact of the case. Each entry has an ``output`` path in
 the case directory and either a ``source`` (a path under ``src/`` or ``fixtures:<path>``) or a
 ``key`` (a private test key, ``core-issuer`` cases only), and optionally ``id``, ``raw``,
-``index`` and ``sign``. This module validates a manifest and returns its entries.
+``index``, ``sign`` and ``select``. A source ``examples:<path>`` names a file of the vendored OFF
+examples or one of their signed reports (PROJ-11). This module validates a manifest and returns
+its entries.
 """
 
 import re
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 
+from off_conformance.examples import EXAMPLE_PREFIX, is_published_key
 from off_conformance.jsonio import Json
 from off_conformance.keys import key_name_problem, private_key_path
 from off_conformance.operations import (
@@ -30,7 +33,7 @@ SIGNED_SUFFIXES = (".jws", ".jwt")
 FIXTURE_PREFIX = "fixtures:"
 NONCE_MODES = ("rfc6979", "short-r", "short-s")
 
-_ENTRY_MEMBERS = ("id", "source", "key", "output", "raw", "index", "sign")
+_ENTRY_MEMBERS = ("id", "source", "key", "output", "raw", "index", "sign", "select")
 _SIGN_MEMBERS = ("key", "kid", "nonce", "operations", "credentialOutput")
 _SEGMENT = re.compile(r"[A-Za-z0-9_-][A-Za-z0-9._-]*")
 _ABSOLUTE_URI = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*:\S+")
@@ -61,11 +64,28 @@ class Entry:
     raw: bool
     indexed: bool
     sign: Sign | None
+    example: bool = False
+    select: str | None = None
 
     @property
     def is_fixture_copy(self) -> bool:
         """A copy of a shared fixture (not committed)."""
         return self.fixture and self.sign is None
+
+    @property
+    def is_example_report(self) -> bool:
+        """A signed report of a vendored example, rebuilt by the generator (git-ignored)."""
+        return self.example and self.source is not None and is_signed_path(self.source)
+
+    @property
+    def is_example_key(self) -> bool:
+        """A copy of a published TEST-ONLY key of a vendored example (git-ignored)."""
+        return self.example and self.source is not None and is_published_key(self.source)
+
+    @property
+    def is_example_copy(self) -> bool:
+        """Any other copy of a vendored example file (git-ignored, listed in .gitignore)."""
+        return self.example and not self.is_example_report and not self.is_example_key
 
 
 def is_signed_path(path: str) -> bool:
@@ -210,11 +230,16 @@ class _Validator:
         if has_source == has_key:
             self.problem(at, "an artifact has exactly one of source and key")
         source, fixture, key = self.source(value, at) if has_source else (None, False, None)
+        example = has_source and isinstance(value["source"], str)
+        example = example and str(value["source"]).startswith(EXAMPLE_PREFIX)
         if has_key and not has_source:
             key = self.key_output(value, at, raw, output)
         sign = self.sign(value["sign"], f"{at}/sign") if "sign" in value else None
         if "sign" in value and (raw or has_key):
             self.problem(f"{at}/sign", "sign cannot be combined with raw or key")
+        select = self.select(value, at, example, source)
+        if example:
+            self.example_source(value, at, source, output)
         if len(self.problems) > before or output is None:
             return None
         return Entry(
@@ -227,7 +252,50 @@ class _Validator:
             raw,
             indexed,
             sign,
+            example,
+            select,
         )
+
+    def select(
+        self, value: Mapping[str, Json], at: str, example: bool, source: str | None
+    ) -> str | None:
+        if "select" not in value:
+            return None
+        select = value["select"]
+        if not isinstance(select, str) or (select and not select.startswith("/")):
+            self.problem(f"{at}/select", "select must be a JSON Pointer")
+            return None
+        if not example:
+            self.problem(f"{at}/select", "select is only allowed with an examples: source")
+        elif source is not None and (is_signed_path(source) or is_published_key(source)):
+            self.problem(f"{at}/select", "select needs a JSON file, not a report or a key")
+        return select
+
+    def example_source(
+        self, value: Mapping[str, Json], at: str, source: str | None, output: str | None
+    ) -> None:
+        """Rules of ``examples:`` sources: byte copies, signed reports and published keys."""
+        if value.get("raw") is True:
+            self.problem(f"{at}/raw", "examples: sources are always copied byte for byte")
+        if "sign" in value:
+            self.problem(
+                f"{at}/sign",
+                "an example's signed report is named directly as the source, "
+                "e.g. examples:appendix-a/report.jwt",
+            )
+        if source is None or output is None or not is_published_key(source):
+            return
+        if self.case_class != "core-issuer":
+            self.problem(
+                f"{at}/source", "private key outputs are only allowed in core-issuer cases"
+            )
+        expected = f"keys/{source.rsplit('/', 1)[-1]}"
+        if output != expected:
+            self.problem(
+                f"{at}/output",
+                f"the published key {source} must be written to {expected}",
+                "output-path",
+            )
 
     def source(self, value: Mapping[str, Json], at: str) -> tuple[str | None, bool, None]:
         source = value["source"]
@@ -235,7 +303,12 @@ class _Validator:
             self.problem(f"{at}/source", "source must be a string")
             return None, False, None
         fixture = source.startswith(FIXTURE_PREFIX)
-        path = source[len(FIXTURE_PREFIX) :] if fixture else source
+        if fixture:
+            path = source[len(FIXTURE_PREFIX) :]
+        elif source.startswith(EXAMPLE_PREFIX):
+            path = source[len(EXAMPLE_PREFIX) :]
+        else:
+            path = source
         problem = path_syntax_problem(path)
         if problem is not None:
             self.problem(f"{at}/source", f"source path {path!r} {problem}")
@@ -270,13 +343,13 @@ def _path_problems(entries: list[Entry]) -> Iterator[Problem]:
     seen: dict[str, str] = {name: "" for name in (*RESERVED_OUTPUTS, "src")}
     for path, at, entry in _output_paths(entries):
         problem = output_problem(path)
-        signed = entry.sign is not None and at.endswith("/output")
+        signed = (entry.sign is not None or entry.is_example_report) and at.endswith("/output")
         if problem is None:
             if signed and not is_signed_path(path):
                 problem = f"signed output {path!r} must end in .jws or .jwt"
             elif not signed and is_signed_path(path):
                 problem = f"output {path!r} ends in .jws or .jwt but is not signed"
-            elif entry.key is None and is_key_path(path):
+            elif entry.key is None and not entry.is_example_key and is_key_path(path):
                 problem = f"output {path!r}: keys/TEST-ONLY-* is reserved for key outputs"
         if problem is not None:
             yield Problem(at, "output-path", problem)

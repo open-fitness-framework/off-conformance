@@ -16,7 +16,7 @@ Next free ID: PROJ-15
 | PROJ-8 | Validator cases: strict JSON, typed values, times and URIs | Product | Deployed | [PROJ-8-validator-json-values](PROJ-8-validator-json-values/) |
 | PROJ-9 | Issuer cases and output validation | Product | Deployed | [PROJ-9-issuer-cases](PROJ-9-issuer-cases/) |
 | PROJ-10 | Time, matching, admission and inventory cases | Product | Deployed | [PROJ-10-time-matching-admission-inventory](PROJ-10-time-matching-admission-inventory/) |
-| PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Architected | [PROJ-11-end-to-end-examples](PROJ-11-end-to-end-examples/) |
+| PROJ-11 | End-to-end cases: Appendix A and the guides | Product | In Progress | [PROJ-11-end-to-end-examples](PROJ-11-end-to-end-examples/) |
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Roadmap | |
 | PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
 | PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Deployed | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |

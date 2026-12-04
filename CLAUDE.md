@@ -15,6 +15,7 @@ This project runs through the **Software Factory**. off-conformance is the langu
 - `docs/design-system.md`: format and output guide (case ids, expectations, adapter protocol, runner CLI)
 - `docs/operations.md`: not deployed as a service; CI, release, deviations
 - `features/`: feature map and per feature `spec.md` (you), `design.md` + `qa-report.md` (factory)
+- `vendor/off-specification/`: the worked examples of the specification, vendored byte for byte at a pinned commit; updated only with `scripts/sync_examples.py` (PROJ-11)
 - `.factory/setup.json`: how to install and check
 - Accepted proposals: issues #2 (artifact index, self-contained cases, reproducible signed fixtures) and #3 (adapter inputs and result formats)
 - Specification: https://github.com/open-fitness-framework/off-specification (tracks `0.3-draft`)
@@ -23,6 +24,6 @@ This project runs through the **Software Factory**. off-conformance is the langu
 - Spec first, then implementation. No feature without `spec.md`.
 - All checks in `.factory/setup.json` must be green (ruff format and lint, mypy strict, pytest with coverage).
 - Expected results come from the specification, never from an implementation. Nothing from `off-core`.
-- Never commit JWS or private key material: signed fixtures are generated deterministically (RFC 6979), test keys are derived from their names.
+- Never commit JWS or private key material: signed fixtures are generated deterministically (RFC 6979), test keys are derived from their names. The single exception: the published TEST-ONLY keys of the vendored `off-specification` examples (`vendor/off-specification/examples/*/src/keys/TEST-ONLY-*.private.jwk.json`, PROJ-11).
 - No network access in the tooling. Spec ambiguities become issues on the specification repo; the case is marked `disputed`.
 - Commits: `type(PROJ-X): description`, in English.
