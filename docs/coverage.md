@@ -87,6 +87,27 @@ Schema: [`schema/statements.schema.json`](../schema/statements.schema.json).
 - A case names every statement whose rule its expected result follows from, as read from the specification text (never from an implementation). A case with a §15.1 `row` names that row's statement.
 - The section of each named statement, or a parent section of it, is in `specRefs` (`statement-spec-ref`); every id is in the inventory (`statement-unknown`); the array is nonempty and has no duplicates (`statements`).
 - A case that tests only descriptive normative text (grammars, tables, sentences without an uppercase keyword) names none. The report lists such cases for information.
+- When a statement decides the expected result but its section is not yet cited, the section is added to `specRefs` (for a §15.1 row: `{"section": "15.1", "row": …}`); `specRefs` lists every section the expected result follows from.
+
+**Mapping conventions** (applied to the whole suite, so that equivalent cases name the same statements):
+
+| Cases | Statements they name |
+|---|---|
+| Every issuer case (a signed credential is expected) | `8.1-1` direct JWS, `8.1-2` no `vc` wrapper, `8.1-3` JOSE signature encoding, `4.1-5` no payload members beyond §6.1 |
+| Every verifier case that expects acceptance | `8.1-1`, `8.1-3`, `8.2-2` issuer and key matched in the trust policy; plus the rule the case varies (e.g. `8.1-4`/`8.1-5` for header member order) |
+| Verifier cases that expect rejection | the rule that rejects (`8.1-6` malformed or outside the fixed shape, `8.1-7` algorithm allowlist, `8.1-3` signature encoding, `4.1-5` extra payload members, …) |
+| Every evaluator case | `11-3` and `11-4`: the expected reason and error codes are listed codes, never replaced by UNSPECIFIED |
+| Evaluator cases with a decisive comparison (PREDICATE_SATISFIED or PREDICATE_VIOLATED) | `5.2-1`; with an admitted violating observation also `10.3-2` |
+| Evaluator cases with CONFLICT | `2-4` conservative conflict rule, `5.3-1`, `5.3-2`, `10.3-2`, `15.1-9` |
+| Evaluator cases excluding a record for its method, issuer or definition authorization | `3-1` |
+| Evaluator cases with missing, invalid, future or inconsistent times | `4.2-7` |
+| A case that repeats another case's scenario (order, duplicates) | the statements of that scenario; a case cites at most one §15.1 row, so a case with its own row (e.g. `15.1-17`) does not also name the row of the repeated scenario |
+| Validator cases rejecting a value that violates its defined form (grammar, token, fixed value) | `4.1-1` malformed values, unless a more specific statement names the form (`4.2-6` timestamps, `4.1-6` absolute URIs, `4.1-8` HTTPS, `4.1-10` integers in free JSON, `4.2-1` iri) |
+| Validator cases rejecting a member that is not specified for the object or its form | `4.1-4` (`4.1-5` for the credential payload) |
+| Validator cases rejecting an extension member without its declaration | `2.1-1`, and `2.2-1` for a profile, report body or trust policy |
+| Validator cases accepting the boundary of a rule (e.g. a manual assessment without tools) | that rule |
+
+Cases that only accept a complete valid object (carriers, `full-*`, `e2e-*` of the validator class) and validator cases that reject a structural rule stated without a keyword (missing required members, empty arrays, duplicate local ids, field combinations of the record forms) name none.
 
 ## 4. `off-conformance coverage`
 
@@ -110,28 +131,28 @@ Reads `inventory/statements.json` and the `case.json` of every case as it is on 
 ```
 off-conformance coverage (OFF 0.3-draft)
 Spec text: off-specification commit 8c3a7b8ca497ec5735e658ee5a4fca634bc27d3b
-Gate: 91.4 % of core MUST statements covered, covered-disputed or justified (117 of 128)
+Gate: 94.5 % of core MUST statements covered, covered-disputed or justified (121 of 128)
 
 Statements: 157
 By class:
-  core: 142 (covered 83, covered-disputed 3, justified 44, gap 12)
+  core: 142 (covered 87, covered-disputed 3, justified 44, gap 8)
   …
 By level:
   …
 By status:
   …
 
-Gaps (26):
-  2-4  §2  MUST  core  gap  A core evaluator MUST implement both test and measurement record forms, …
+Gaps (22):
+  2.2-2  §2.2  MUST  core  gap  The evaluation request MUST declare the union of the extensions needed by …
   …
 
-Covered and justified statements (131):
+Covered and justified statements (135):
   2-1  §2  MUST  core  justified  editorial: The sentence defines the keywords of …
   4.1-1  §4.1  MUST  core  covered  validator-json-bom-001, …
   …
 
 Cases without statements (…; they test descriptive text only; information, not a finding):
-  validator-decimal-exponent-001  §4.2, §5.1, §5.2
+  validator-carrier-credential-001  §4.1, §6.1
   …
 ```
 
@@ -139,7 +160,7 @@ Every statement appears with id, section, level, class and status, followed by i
 
 **`--report-dir <dir>`** also writes `coverage.json` (schema [`schema/coverage.schema.json`](../schema/coverage.schema.json)) and `coverage.txt`, which is byte-identical to stdout. The directory must not be the suite directory or lie inside `cases/`, `fixtures/` or `schema/`.
 
-**`--fail-under <p>`** (a number from 0 to 100, e.g. `91.4`): exit `1` when the gate value is below `p`, with a message on stderr; the report is written anyway.
+**`--fail-under <p>`** (a number from 0 to 100, e.g. `94.5`): exit `1` when the gate value is below `p`, with a message on stderr; the report is written anyway.
 
 **Exit codes:** `0` the report was written (gaps alone never fail without `--fail-under`); `1` the gate value is below `--fail-under`; `2` usage error (invalid `--fail-under`, missing suite directory, forbidden report directory) or an inventory that is missing or invalid against its schema; `3` internal error.
 
