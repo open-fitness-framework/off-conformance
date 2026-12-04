@@ -12,10 +12,19 @@
     },
     {
       "section": "10.4"
+    },
+    {
+      "section": "4.2"
+    },
+    {
+      "section": "11"
     }
   ],
   "statements": [
-    "6.2-4"
+    "4.2-7",
+    "6.2-4",
+    "11-3",
+    "11-4"
   ],
   "extensions": [],
   "status": "active",
