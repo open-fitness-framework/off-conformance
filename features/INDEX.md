@@ -20,7 +20,7 @@ Next free ID: PROJ-16
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Deployed | [PROJ-12-statement-inventory-coverage](PROJ-12-statement-inventory-coverage/) |
 | PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
 | PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Deployed | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
-| PROJ-15 | Cases for the core coverage gaps (gate 100) | Product | Approved | [PROJ-15-core-coverage-gaps](PROJ-15-core-coverage-gaps/) |
+| PROJ-15 | Cases for the core coverage gaps (gate 100) | Product | Deployed | [PROJ-15-core-coverage-gaps](PROJ-15-core-coverage-gaps/) |
 
 **Build order:**
 ```
