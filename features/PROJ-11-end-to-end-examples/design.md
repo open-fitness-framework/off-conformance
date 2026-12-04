@@ -90,3 +90,11 @@ No. The suite is files; the tooling is a CLI.
 - **Decision:** mirror the complete `spec/0.3/examples/` folder including `build.py` | **Alternative:** only the four example directories | **Trade-off:** one Python file the suite never runs, excluded from linting; the README's reference to it stays valid (2026-12-04)
 - **Decision:** the issuer's report body is selected from the vendored credential (`select`) | **Alternative:** a hand-written copy of the body in `src/` | **Trade-off:** one small manifest feature, but no hand-copied bytes that could drift from the example (2026-12-04)
 - **Decision:** A7 and A8 list the one published clinical definition as supported | **Alternative:** no supported definitions | **Trade-off:** the case states what the files allow; the UNSUPPORTED_EXTENSION error comes from the declared extensions either way (2026-12-04)
+
+## Implementation
+- Built as planned: `vendor/off-specification/` (mirror of `spec/0.3/examples/` at `6caf96d88144d33ad4200ed0685f06462a8c3778`, 120 files, `SOURCE.md`, `SHA256SUMS`, `LICENSE`), `scripts/sync_examples.py`, the `examples:` source with `select` in the generator, the rules `example-unknown` and `example-report`, the vendor scan in `check`, and the 59 cases.
+- The examples publish **10** TEST-ONLY key files, not 12 as the issue comment said: there are 12 signed reports, and two clinical reports are signed with the same `conformiq` key. All 10 are committed unchanged.
+- The case's `.gitignore` of an e2e case has its own header line that names the vendored examples; the header of the existing cases is unchanged, so no other case changes.
+- The fake-adapter runs of the earlier features now use an adapter that declares the Appendix A completeness definition, because A1 requires domain support; without it A1 is skipped (EC-3), which is tested separately.
+- The tests of earlier features that list a class's cases exactly leave out the `-e2e-` cases, and their run totals add the PROJ-11 counts.
+- No example contradicts the current text in what the cases check (time order of the report bodies, codes of the documented decisions), so no case is `disputed` (EC-1).

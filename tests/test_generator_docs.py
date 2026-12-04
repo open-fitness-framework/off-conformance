@@ -66,7 +66,9 @@ def test_doc_examples_are_valid() -> None:
         EXAMPLES / "cases/core-verifier/verifier-invalid-time-001/src/manifest.json"
     ).read_text(encoding="utf-8")
     assert blocks[0] == manifest
-    for block in blocks[1:]:
+    issuer = REPO / "cases/core-issuer/issuer-e2e-appendix-a-report-001/src/manifest.json"
+    assert blocks[-1] == issuer.read_text(encoding="utf-8")  # PROJ-11, section 10
+    for block in blocks[1:-1]:
         sign = json.loads("{" + block + "}")["sign"]
         document = {
             "artifacts": [
