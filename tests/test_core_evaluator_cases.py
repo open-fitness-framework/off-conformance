@@ -344,6 +344,14 @@ def test_request_evaluated_at(ident: str) -> None:
     assert _request(ident)["evaluatedAt"] == EVALUATED_AT
 
 
+@pytest.mark.parametrize("ident", sorted(ID.values()))
+def test_report_resources_one_digest_per_id(ident: str) -> None:
+    """§9 (off-specification#29): entries of reportResources with the same id have one digest."""
+    digests: dict[str, Json] = {}
+    for ref in _request(ident)["reportResources"]:
+        assert digests.setdefault(ref["id"], ref["digest"]) == ref["digest"], ref["id"]
+
+
 @pytest.mark.parametrize("number", list(TABLE))
 def test_supported_definitions_cover_the_profile(number: str) -> None:
     """AC-6: every definition the profile uses is supported, except completeness in row 19."""

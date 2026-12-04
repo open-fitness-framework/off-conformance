@@ -25,7 +25,7 @@
       "id": "https://evaluator.example/requests/report-id-equivocation",
       "digest": {
         "algorithm": "sha-256",
-        "value": "cd8df376fb6958c5559b00ce2b6b6cd1ac368a02079fc0344e5e12218868fc77"
+        "value": "939f2dd45de16c23d84a3ae29a161c883290bc4abeb8729934bd83609f0693ec"
       }
     },
     "authorizedTrustPolicies": [

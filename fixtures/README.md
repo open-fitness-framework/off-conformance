@@ -71,7 +71,7 @@ Every request and every report binds this snapshot, unless a case changes it (§
 | `decisions/baseline-error.json` | Error decision `https://evaluator.example/decisions/baseline-error` for the baseline request: `result` null, one error INVALID_PROFILE with a message. |
 | `decisions/full.json` | Full variant of a decision: completed NOT_ASSESSABLE, requirement `completeness` UNKNOWN with NO_ADMISSIBLE_EVIDENCE and `X_NO_TRUSTED_REPORT`, an `excludedTrace` entry without `assertion` with UNTRUSTED_ISSUER, two `limitations`. |
 
-Requests pin signed reports as `<report id>.jwt`; decision traces use the report id itself.
+Requests pin signed reports as `<report id>.jwt` (two variants of one report id, as in `evaluator-report-id-equivocation-001`, add `-pass` and `-fail`, because entries of `reportResources` with the same id must have the same digest, §9); decision traces use the report id itself.
 
 ## Illustrative digests
 
