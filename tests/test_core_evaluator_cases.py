@@ -252,11 +252,12 @@ def _all_cases() -> list[Json]:
 # AC-3 ------------------------------------------------------------------------------------------
 
 
-def test_core_evaluator_has_exactly_the_29_cases() -> None:
-    """AC-3: the 29 ids of the table, all active, nothing else in the class directory."""
+def test_core_evaluator_has_the_29_cases() -> None:
+    """AC-3: the 29 ids of the table, all active (the class directory also holds the PROJ-10
+    cases; tests/test_proj10_cases.py checks that the two sets make up the whole directory)."""
     names = sorted(path.name for path in CLASS_DIR.iterdir() if not path.name.startswith("."))
-    assert names == sorted(ID.values())
-    for ident in names:
+    assert set(ID.values()) <= set(names)
+    for ident in sorted(ID.values()):
         case = _case(ident)
         assert case["id"] == ident
         assert case["class"] == "core-evaluator"
@@ -468,7 +469,10 @@ def _sources() -> list[Path]:
 def test_fixture_world_uses_example_names_only() -> None:
     """AC-1: every URI host is a reserved .example name (apart from the fixed vocabularies)."""
     for path in _sources():
-        for text in _strings(_load(path)):
+        document = _load(path)
+        if path.name == "case.json":
+            document.pop("issue", None)  # a disputed case links its specification issue
+        for text in _strings(document):
             for host in re.findall(r"https?://([^/#?\s]+)", text):
                 assert host.endswith(".example") or host in ALLOWED_HOSTS, (path, text)
 
@@ -527,11 +531,14 @@ def generated() -> Path:
 
 
 def test_signed_reports_are_what_the_cases_claim(generated: Path) -> None:
-    """Every report verifies with the policy key of its kid, except the forged variant (row 10,
-    17a), and issuer-x has no entry in the policy (row 11)."""
-    forged = "https://issuer-a.example/reports/forged-fail"
+    """Every report verifies with the policy key of its kid, except the variants the forger key
+    signs (rows 10, 17a; PROJ-10 D2), and issuer-x has no entry in the policy (row 11)."""
     for case_dir in sorted((generated / "cases" / "core-evaluator").iterdir()):
+        manifest = _load(case_dir / "src" / "manifest.json")["artifacts"]
+        forged = {e["output"] for e in manifest if e.get("sign", {}).get("key") == "forger"}
         policy = _load(case_dir / "trust-policy.json")
+        if not policy["trustedIssuers"]:
+            continue  # PROJ-10 E5: the invalid policy without issuers; the report is the baseline
         keys = {
             key["id"]: (entry["issuer"], key["key"])
             for entry in policy["trustedIssuers"]
@@ -547,7 +554,8 @@ def test_signed_reports_are_what_the_cases_claim(generated: Path) -> None:
                 continue
             issuer, jwk = keys[header["kid"]]
             assert issuer == credential["issuer"]
-            assert _verifies(jws, jwk) is (credential["id"] != forged), jwt
+            output = str(jwt.relative_to(case_dir))
+            assert _verifies(jws, jwk) is (output not in forged), jwt
 
 
 def test_equivocating_reports_share_issuer_and_id(generated: Path) -> None:
@@ -595,7 +603,8 @@ def test_all_cases_pass_with_the_fake_adapter(
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     totals = load_summary(report_dir)["classes"]["core-evaluator"]
-    assert totals["passed"] == 29
+    assert totals["passed"] == 29 + 39  # PROJ-6 and the active PROJ-10 cases
+    assert totals["disputedPassed"] == 3  # PROJ-10 C6, E6, E8
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 
 
