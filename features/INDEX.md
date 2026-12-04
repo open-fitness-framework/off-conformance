@@ -2,7 +2,7 @@
 
 > Central overview. `/init` created the feature map, `/write-spec` writes the specs, the factory maintains the status.
 
-Next free ID: PROJ-15
+Next free ID: PROJ-16
 
 | ID | Feature | Type | Status | Folder |
 |----|---------|------|--------|--------|
@@ -20,14 +20,15 @@ Next free ID: PROJ-15
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Deployed | [PROJ-12-statement-inventory-coverage](PROJ-12-statement-inventory-coverage/) |
 | PROJ-13 | Release: tag `0.3-draft.N`, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Roadmap | |
 | PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Deployed | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
+| PROJ-15 | Cases for the core coverage gaps (gate 100) | Product | Planned | [PROJ-15-core-coverage-gaps](PROJ-15-core-coverage-gaps/) |
 
 **Build order:**
 ```
 P0: PROJ-1 → PROJ-2 → PROJ-3 → PROJ-4 ∥ PROJ-5 → PROJ-6 → PROJ-7 ∥ PROJ-8 ∥ PROJ-14 ∥ PROJ-9
-P1: PROJ-10 ∥ PROJ-11 (need PROJ-6) → PROJ-12 · PROJ-13 (needs PROJ-4, PROJ-5; first release once the P0 cases exist)
+P1: PROJ-10 ∥ PROJ-11 (need PROJ-6) → PROJ-12 → PROJ-15 · PROJ-13 (needs PROJ-4, PROJ-5; first release once the P0 cases exist)
 Product features start as soon as PROJ-2 is done.
 ```
 
-Dependencies in detail: PROJ-3 ← 2 · PROJ-4 ← 3 · PROJ-5 ← 3 · PROJ-6 ← 4, 5 · PROJ-7 ← 6 (fixtures) · PROJ-8 ← 6 (fixtures) · PROJ-9 ← 4, 5 · PROJ-10 ← 6 · PROJ-11 ← 6 · PROJ-12 ← 6–11, 14 · PROJ-13 ← 4, 5 · PROJ-14 ← 6 (fixtures)
+Dependencies in detail: PROJ-3 ← 2 · PROJ-4 ← 3 · PROJ-5 ← 3 · PROJ-6 ← 4, 5 · PROJ-7 ← 6 (fixtures) · PROJ-8 ← 6 (fixtures) · PROJ-9 ← 4, 5 · PROJ-10 ← 6 · PROJ-11 ← 6 · PROJ-12 ← 6–11, 14 · PROJ-13 ← 4, 5 · PROJ-14 ← 6 (fixtures) · PROJ-15 ← 12
 
 **Status:** Roadmap (planned) → Planned (spec done) → Architected → In Progress → In Review → Approved (QA passed) → Deployed
