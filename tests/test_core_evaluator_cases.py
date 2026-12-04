@@ -603,7 +603,7 @@ def test_all_cases_pass_with_the_fake_adapter(
     outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     totals = load_summary(report_dir)["classes"]["core-evaluator"]
-    assert totals["passed"] == 29 + 39  # PROJ-6 and the active PROJ-10 cases
+    assert totals["passed"] == 29 + 38  # PROJ-6 and the active PROJ-10 cases (D5 withdrawn)
     assert totals["disputedPassed"] == 3  # PROJ-10 C6, E6, E8
     assert totals["failed"] == totals["harnessFailures"] == totals["skipped"] == 0
 

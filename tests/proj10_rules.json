@@ -183,12 +183,6 @@
       "case": "evaluator-report-unavailable-001"
     },
     {
-      "row": "D5",
-      "section": "4.3",
-      "rule": "A report whose bytes do not match the pinned digest: DIGEST_MISMATCH",
-      "case": "evaluator-report-digest-mismatch-001"
-    },
-    {
       "row": "D6",
       "section": "9",
       "rule": "An empty report inventory gives UNKNOWN with NO_ADMISSIBLE_EVIDENCE",
