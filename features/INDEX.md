@@ -18,7 +18,7 @@ Next free ID: PROJ-16
 | PROJ-10 | Time, matching, admission and inventory cases | Product | Deployed | [PROJ-10-time-matching-admission-inventory](PROJ-10-time-matching-admission-inventory/) |
 | PROJ-11 | End-to-end cases: Appendix A and the guides | Product | Deployed | [PROJ-11-end-to-end-examples](PROJ-11-end-to-end-examples/) |
 | PROJ-12 | Normative-statement inventory and coverage report | Product | Deployed | [PROJ-12-statement-inventory-coverage](PROJ-12-statement-inventory-coverage/) |
-| PROJ-13 | Release: version tag, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Planned | [PROJ-13-release](PROJ-13-release/) |
+| PROJ-13 | Release: version tag, `release` approval, GitHub Release with the generated archive and `SHA256SUMS` | Product | Architected | [PROJ-13-release](PROJ-13-release/) |
 | PROJ-14 | Validator cases: object validity per type (valid examples, members, extensions, type-specific rules) | Product | Deployed | [PROJ-14-validator-object-validity](PROJ-14-validator-object-validity/) |
 | PROJ-15 | Cases for the core coverage gaps (gate 100) | Product | Deployed | [PROJ-15-core-coverage-gaps](PROJ-15-core-coverage-gaps/) |
 
