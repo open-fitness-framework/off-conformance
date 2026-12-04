@@ -637,7 +637,7 @@ def test_all_cases_pass_with_the_fake_adapter(
     """AC-11: the fake adapter answering exactly the expected results passes every case."""
     adapter = Adapter(tmp_path / "adapter")
     report_dir = tmp_path / "reports"
-    outcome = run(capsys, REPO, adapter, "--jobs", "4", report_dir=report_dir)
+    outcome = run(capsys, _generated().parents[1], adapter, "--jobs", "4", report_dir=report_dir)
     assert outcome.code == 0, outcome.out + outcome.err
     classes = load_summary(report_dir)["classes"]
     assert classes["core-verifier"]["passed"] == 41
