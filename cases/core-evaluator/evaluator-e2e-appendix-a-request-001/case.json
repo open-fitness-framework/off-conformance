@@ -20,6 +20,10 @@
       "section": "15.2"
     }
   ],
+  "statements": [
+    "7.3-2",
+    "11-3"
+  ],
   "extensions": [],
   "status": "active",
   "requiresDomainSupport": [

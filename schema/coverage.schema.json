@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/open-fitness-framework/off-conformance/schema/coverage.schema.json",
+  "title": "Normative-statement coverage report (coverage.json)",
+  "description": "Written by off-conformance coverage --report-dir (PROJ-12, docs/coverage.md): the status of every statement of inventory/statements.json, the counts, the gate value and the cases that name no statement.",
+  "type": "object",
+  "required": [
+    "toolVersion",
+    "specVersion",
+    "specCommit",
+    "gate",
+    "counts",
+    "statements",
+    "casesWithoutStatements"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "toolVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "specVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "specCommit": {
+      "description": "The off-specification commit of the vendored spec text the inventory is checked against.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "gate": {
+      "description": "Share of the core MUST statements that are covered, covered-disputed or justified.",
+      "type": "object",
+      "required": [
+        "value",
+        "accounted",
+        "total"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "description": "Percentage with one decimal, rounded down; 100 when there is no core MUST statement.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "accounted": {
+          "description": "Core MUST statements that are covered, covered-disputed or justified.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "total": {
+          "description": "Core MUST statements.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "total",
+        "byClass",
+        "byLevel",
+        "byStatus"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "byClass": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/class"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/statusCounts"
+          }
+        },
+        "byLevel": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/level"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/statusCounts"
+          }
+        },
+        "byStatus": {
+          "$ref": "#/$defs/statusCounts"
+        }
+      }
+    },
+    "statements": {
+      "description": "Every statement of the inventory: the gaps first, then the others, each in inventory order.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/statement"
+      }
+    },
+    "casesWithoutStatements": {
+      "description": "Active and disputed cases without statements: they test descriptive text only (information, not a finding).",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "class",
+          "status",
+          "specRefs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "class": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "active",
+              "disputed"
+            ]
+          },
+          "specRefs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "section"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "section": {
+                  "type": "string"
+                },
+                "row": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "class": {
+      "enum": [
+        "core",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ]
+    },
+    "level": {
+      "enum": [
+        "MUST",
+        "SHOULD",
+        "MAY"
+      ]
+    },
+    "status": {
+      "enum": [
+        "covered",
+        "covered-disputed",
+        "justified",
+        "gap"
+      ]
+    },
+    "statusCounts": {
+      "type": "object",
+      "required": [
+        "total",
+        "covered",
+        "covered-disputed",
+        "justified",
+        "gap"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "covered-disputed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "justified": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gap": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "statement": {
+      "type": "object",
+      "required": [
+        "id",
+        "section",
+        "level",
+        "class",
+        "status",
+        "text",
+        "cases"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "section": {
+          "type": "string"
+        },
+        "level": {
+          "$ref": "#/$defs/level"
+        },
+        "class": {
+          "$ref": "#/$defs/class"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "text": {
+          "type": "string"
+        },
+        "cases": {
+          "description": "The active cases that name the statement; for covered-disputed, the disputed ones.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "issues": {
+          "description": "covered-disputed only: the off-specification issues of the disputed cases.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "justification": {
+          "description": "justified only.",
+          "type": "object",
+          "required": [
+            "category",
+            "reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "covered-disputed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "issues"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "issues"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "justified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "justification"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "justification"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

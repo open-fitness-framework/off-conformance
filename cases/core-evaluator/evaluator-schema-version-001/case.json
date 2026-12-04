@@ -18,6 +18,10 @@
       "section": "10.3"
     }
   ],
+  "statements": [
+    "7.1-4",
+    "15.1-7"
+  ],
   "extensions": [],
   "status": "active",
   "inputs": {
